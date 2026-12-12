@@ -1,0 +1,84 @@
+/*
+ * IGN TOP 25 style starter for JOSM — State of Leonida hiking map
+ * Palette imitates IGN France 1:25k cartography (non-official).
+ * Load in JOSM: Edit > Preferences > Map Paint Styles > + > this file.
+ */
+
+canvas {
+    background-color: #FDFDFB; /* IGN warm paper white */
+}
+
+/* ---------- Roads: IGN orange/yellow hierarchy ---------- */
+way[highway=motorway] {
+    width: 7; color: #E17000; casing-color: #B34700; casing-width: 9;
+    fill-color: #FFCC66;
+}
+way[highway=trunk] {
+    width: 6; color: #F5A623; casing-color: #C47A00; casing-width: 8;
+    text: auto; text-color: #6B4A00; text-size: 11;
+}
+way[highway=primary] {
+    width: 4.5; color: #FBC02D; casing-color: #B8860B; casing-width: 6;
+}
+way[highway=secondary] {
+    width: 3.5; color: #FFFFFF; casing-color: #D9A017; casing-width: 4.5;
+}
+way[highway=tertiary] {
+    width: 2.5; color: #FFFFFF; casing-color: #C9B037; casing-width: 3.5;
+}
+way[highway=residential],
+way[highway=unclassified] {
+    width: 2; color: #FFFFFF; casing-color: #BBBBB0; casing-width: 2.8;
+}
+way[highway=service] {
+    width: 1.3; color: #FFFFFF; casing-color: #CCCCCC; casing-width: 2;
+}
+way[highway=path],
+way[highway=footway] {
+    width: 1.2; color: #C4451C; dashes: 5,3;   /* IGN red-brown trail dashes */
+}
+way[highway=path][sac_scale~.*alpine.*] {
+    color: #8B0000; width: 1.5;
+}
+
+/* ---------- Water: IGN fine blue ---------- */
+way[natural=coastline] { width: 1.5; color: #4A90C4; }
+way[waterway=river]    { width: 2.5; color: #5B9BD5; }
+way[waterway=stream]   { width: 1.2; color: #7FB2DE; }
+area[natural=water]    { fill-color: #BBD8EE; color: #5B9BD5; width: 1; }
+area[natural=wetland]  { fill-color: #CFE3E1; color: #8FBFB8; width: 0.8;
+                         fill-image: crosshatch; }  /* Grassrivers marsh */
+
+/* ---------- Vegetation: IGN greens ---------- */
+area[landuse=forest],
+area[natural=wood]     { fill-color: #C5DEB8; color: #7BA05B; width: 0.8; }
+area[leisure=park],
+area[leisure=nature_reserve],
+area[boundary=national_park] { fill-color: #D9EBCC; color: #6E9B4F; width: 1; }
+area[landuse=meadow]   { fill-color: #E8F0D8; }
+
+/* ---------- Urban: IGN grey-orange blocks ---------- */
+area[building]         { fill-color: #E8A87C; color: #B0654A; width: 0.6; }
+area[landuse=residential] { fill-color: #F5E6D3; }
+area[landuse=industrial]  { fill-color: #E5DCD0; color: #A08C74; width: 0.8; }
+area[landuse=commercial]  { fill-color: #F0DCC8; }
+
+/* ---------- POI symbols (node fallback circles, refine later) ---------- */
+node[amenity=place_of_worship] { icon-image: "presets/religion.svg"; }
+node[highway=bus_stop]         { icon-image: "presets/bus.svg"; }
+node[tourism=hotel]            { icon-image: "presets/hotel.svg"; }
+node[shop]                     { symbol-shape: circle; symbol-fill-color: #D98E5F; symbol-size: 4; }
+node[place=city],
+node[place=town] {
+    text: auto; text-size: 14; text-color: #1A1A1A; text-bold: true;
+    font-style: normal;
+}
+node[place=village]            { text: auto; text-size: 11; text-color: #333333; }
+
+/* ---------- Names ---------- */
+way[highway][name][zoom>=15] {
+    text: auto; text-size: 10; text-color: #555555; text-offset: 8;
+}
+way[natural=water][name] {
+    text: auto; text-size: 11; text-color: #3A6E9F; text-italic: true;
+}
