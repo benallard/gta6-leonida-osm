@@ -1,56 +1,57 @@
-# Leonida Hiking Map (TOP 25 style) — project workspace
+# Leonida OSM — TOP 25 hiking map of GTA VI's State of Leonida
 
-Goal: trace the State of Leonida (GTA VI) in OSM/JOSM data, then render a
-printable 1:25k IGN-TOP25-style sheet (main sheet + Keys strip).
+**OSM / OpenStreetMap data and JOSM workflow for GTA VI's State of Leonida.**
+A community-generated `.osm` dataset (coastline, islands, railways, the
+Vice City Metro, the interstate network), a JOSM MapCSS style, and
+`osm_to_top25.py` — a Python renderer that turns any `.osm` file into a
+printable **1:25 000 IGN TOP 25-style hiking-map PDF** with index page,
+1 km grid, scale bar and auto-generated legend. Unofficial fan project,
+not affiliated with Rockstar Games or Take-Two. **Do not upload to the
+real OpenStreetMap.**
 
-## 1. Install JOSM
+Status: work in progress. Done: coastline & islands, full railway network,
+interstate corridors. Next: metro details, trails, landuse, county import.
 
-- Download from https://josm.openstreetmap.de (Java required).
-- Useful plugins (Edit > Preferences > Plugins):
-  - `piclayer` — calibrate the YANIS/GTADB map image as tracing background
-  - ` contour` — generate contours from a GeoTIFF DEM (use the LeonidaHeightmap output)
-  - `measurement`, `utilsplugin2`, `todolist`
+## What's in the repo
 
-## 2. Background layers (in order, bottom to top)
+| Path | What it is |
+|---|---|
+| `leonida.osm` | The dataset — single source of truth (edit in JOSM) |
+| `osm_to_top25.py` | Renderer: `.osm` → multi-sheet TOP 25-style vector PDF (`pip3 install reportlab`) |
+| `ign-top25.mapcss` | JOSM style: IGN colours, hatched rail, plum metro, wetland hatch |
+| `CONVENTIONS.md` | Tagging rules: road classes vs shields (`network`/`ref`), rail, water, admin |
+| `scripts/gtabd_to_geojson.py` | api.gtadb.org (landmarks, geocode) → GeoJSON for JOSM |
+| `make_tiles.sh`, `make_gtadb_tiles.py`, `gcp_tools.py` | Tile pipeline: R* poster + GTADB basemap → local TMS |
+| `yanis18.jpeg`, `gtadb.vrt`, `*_tiles/` | Community basemap and tile pyramids |
 
-1. **Base image**: download the YANIS v18 reconstruction image (see
-   leonidabay.com or map.gtadb.org) and load it via PicLayer
-   (Imagery > PicLayer > Create new picture from file). Calibrate with
-   3 reference points using known landmark distances.
-2. **GTADB tiles** (optional): if api.gtadb.org exposes XYZ tiles for GTA VI,
-   add them as a Custom Tile Map Layer (Imagery > Image preferences > +),
-   pattern: their documented tile URL.
-3. **DEM**: generate a GeoTIFF from MelonHell/LeonidaHeightmap, load with the
-   `contour` plugin to draw 5 m / 25 m contours (IGN-style équidistance).
+## Quick start
 
-## 3. Data sources
+1. `pip3 install reportlab`
+2. Render what's mapped so far:
+   `python3 osm_to_top25.py leonida.osm -o top25.pdf --title "Leonida"`
+3. To trace: open `leonida.osm` in [JOSM](https://josm.openstreetmap.de),
+   load the `ign-top25.mapcss` style (Map Paint Styles > +) and serve the
+   basemap tiles via the TMS pipeline above.
 
-- Landmarks/POIs: https://api.gtadb.org (geocoding, landmarks, elevation, routes)
-- Community geometry: GTADB CC BY 4.0 datasets (credit: "GTADB and contributors, CC BY 4.0")
-- Elevation: MelonHell/LeonidaHeightmap (map-derived land, modeled ocean)
+## JOSM setup notes
 
-## 4. Mapping conventions (OSM tags)
+- Plugins: `piclayer`, `contour`, `measurement`, `utilsplugin2`, `OpenData`.
+- Background layers, bottom to top: YANIS/GTADB tiles (TMS or PicLayer),
+  GTADB GeoJSON reference points, your data on top.
+- Contours: build a GeoTIFF from [LeonidaHeightmap](https://github.com/MelonHell/LeonidaHeightmap),
+  render 5 m bands with the `contour` plugin (IGN équidistance).
 
-- Roads: `highway=motorway/trunk/primary/secondary/residential/service`
-  (Overseas Highway = `highway=trunk`, scenic: add `scenic=yes`)
-- Trails/hiking paths: `highway=path` + `sac_scale` when known
-- Water: `natural=water` + `water=lake/river`, Keys coast: `natural=coastline`
-- Forest/park: `landuse=forest`, `leisure=nature_reserve` (Mount Kalaga NP)
-- Marsh (Grassrivers): `natural=wetland` + `wetland=marsh`
-- Buildings (Vice City): `building=yes` + `building:levels` where visible
+## Data sources
 
-## 5. Render to PDF
+- Landmarks/geocoding/elevation: [api.gtadb.org](https://api.gtadb.org)
+- Community geometry: GTADB, CC BY 4.0 — "GTADB and contributors, CC BY 4.0"
+- District/county polygons (deferred): gtamap.io `data/areas/gta6.json` (87 districts, 5 counties)
+- Elevation: MelonHell/LeonidaHeightmap
+- Scale reference: ~1.48 m/px on the GTADB metric grid (±2%)
 
-Two routes:
-
-- **Quick (JOSM)**: apply `ign-top25.mapcss` (see this folder) as a custom
-  MapCSS style (Edit > Preferences > Map Paint Styles > +), then
-  File > Export to SVG/selection and print to PDF.
-- **Proper (QGIS/Atlas)**: export GeoJSON from JOSM, build the IGN style in
-  QGIS print layout with the Atlas plugin for the main sheet + Keys strip.
-
-## Legal note
+## Legal
 
 Personal use and free distribution with credit: tolerated fan-project practice.
-No selling of prints; no Rockstar imagery as a base layer. Add a disclaimer
-"Unofficial fan project, not affiliated with Rockstar Games or Take-Two".
+No selling of prints; no Rockstar imagery as a base layer in published
+artifacts. Keep the disclaimer: "Unofficial fan project, not affiliated
+with Rockstar Games or Take-Two."
