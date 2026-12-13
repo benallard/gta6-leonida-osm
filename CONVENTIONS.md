@@ -32,6 +32,19 @@ References: `ign-top25.mapcss` (style), README.md (setup).
   `restriction=no_left_turn`, …) — matters for Vice City interchanges.
 - Trails/hiking paths: `highway=path` + `sac_scale` when known.
 
+## 1b. Railways
+
+- Mainline/freight network: `railway=rail` + `usage=main|branch`,
+  `service=` unset. Yards: `service=yard|siding|spur`.
+  Add `electrified=*`, `maxspeed` where visible.
+- Vice City Metro: `railway=subway` for the whole system, surface or not
+  (class follows the system). Underground: `tunnel=yes`.
+  Street-running lines: `railway=light_rail` instead — decide per line.
+- Lines: `type=route_master` + `route=subway` relations, one per line,
+  `ref=<M1>`, `direction=*` per track, same scheme as road routes.
+- Render: mainline = IGN hatched black/white; metro = thin solid dark,
+  dashed where `tunnel=yes`.
+
 ## 2. Water & coast
 
 - Lakes/sea: `natural=water` + `water=lake|river|pond` (Lake Leonida).

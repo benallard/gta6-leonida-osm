@@ -19,12 +19,17 @@ Sheets are whole kilometres, aligned to the grid, so sheet edges are grid lines.
 What is understood (standard OSM tagging):
   areas  : natural=water/wood/scrub/heath/wetland/beach/sand/bare_rock,
            landuse=forest/residential/commercial/industrial/farmland/meadow/grass,
-           leisure=park/garden, building=*, aeroway=aerodrome, multipolygon relations
+           leisure=park/garden, building=*, multipolygon relations,
+           aeroway=aerodrome/apron/helipad/taxiway/runway on closed ways
+           (also area:aeroway=*), place=island/islet on closed ways/relations
   lines  : highway=*, railway=rail, waterway=river/stream/canal, aeroway=runway/taxiway,
            boundary=administrative, natural=coastline
-  labels : name=* on places, peaks (ele=*), roads, waterways and named areas
+  labels : name=* on places (nodes, closed ways and multipolygons alike, so
+           place=island / place=islet areas get their label), peaks (ele=*),
+           roads, waterways and named areas
 Coastline: close your coastline ways into rings; the inside is painted as land and
-everything else as sea. If there are no coastline rings, the paper stays white.
+everything else as sea. Closed place=island / place=islet ways without a coastline tag
+are drawn as land too (and switch the sea on). If neither exists, the paper stays white.
 
 Not done: contours (no elevation data), hachures, tree symbols, label curving.
 
@@ -65,6 +70,10 @@ AREAS = {   # key: (legend label, fill, outline, outline_mm, z-order)
     "rock": ("Bare rock", "#dcd6cf", None, 0, 12),
     "urban": ("Built-up area", "#f2d7c9", None, 0, 13),
     "airfield": ("Airfield", "#e8e4ee", "#9a90ab", 0.15, 14),
+    "island": ("Island / islet", LAND, WATERCOL, 0.2, 4),
+    "apron": ("Apron", "#d9d9d9", "#8a8a8a", 0.12, 15),
+    "taxiway": ("Taxiway (area)", "#bdbdbd", "#6a6a6a", 0.12, 16),
+    "runway": ("Runway (area)", "#8c8c8c", "#000000", 0.15, 17),
     "water": ("Water", "#a6d8f2", WATERCOL, 0.12, 20),
     "building": ("Building", "#3c3c3c", None, 0, 30),
 }
@@ -145,8 +154,17 @@ def area_key(t):
         return "park"
     if lu in ("meadow", "grass", "village_green", "recreation_ground", "cemetery") or nat == "grassland":
         return "grass"
-    if t.get("aeroway") in ("aerodrome", "apron"):
+    aw = t.get("aeroway") or t.get("area:aeroway")
+    if aw == "runway":
+        return "runway"
+    if aw == "taxiway":
+        return "taxiway"
+    if aw in ("apron", "helipad"):
+        return "apron"
+    if aw == "aerodrome":
         return "airfield"
+    if t.get("place") in ("island", "islet"):
+        return "island"
     return None
 
 
@@ -215,9 +233,23 @@ class Feat:
 
     def __init__(self, kind, key, rings=None, pts=None, name=None, tags=None):
         self.kind, self.key, self.rings, self.pts, self.name, self.tags = kind, key, rings, pts, name, tags or {}
-        allp = [p for r in rings for p in r] if rings else pts
+        allp = [p for r in rings for p in r] if rings else (pts or [])
+        if not allp:
+            self.bbox = (0.0, 0.0, 0.0, 0.0)
+            return
         xs, ys = [p[0] for p in allp], [p[1] for p in allp]
         self.bbox = (min(xs), min(ys), max(xs), max(ys))
+
+
+def label_point(pts, closed=True):
+    """A point to hang a label on: centroid of a ring (if inside), else bbox centre / middle vertex."""
+    if closed and len(pts) >= 4:
+        cx, cy = ring_centroid(pts)
+        if point_in_ring(cx, cy, pts):
+            return cx, cy
+        xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+        return (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
+    return pts[len(pts) // 2]
 
 
 def load(path):
@@ -251,14 +283,16 @@ def load(path):
         if not rt and outer and outer[0] in ways:
             rt = ways[outer[0]][1]
             skip.update(outer)
-        key = area_key(rt)
-        if not key:
-            continue
         ro, _ = assemble([ways[o][0] for o in outer if o in ways])
         ri, _ = assemble([ways[i][0] for i in inner if i in ways])
         rings = [[nodes[n] for n in ring if n in nodes] for ring in ro + ri]
         rings = [x for x in rings if len(x) >= 4]
-        if rings:
+        if not rings:
+            continue
+        if rt.get("place") in PLACES and rt.get("name"):
+            points.append((label_point(max(rings, key=len)), rt))
+        key = area_key(rt)
+        if key:
             feats.append(Feat("area", key, rings=rings, name=rt.get("name"), tags=rt))
 
     coast = []
@@ -268,10 +302,12 @@ def load(path):
         pts = [nodes[n] for n in refs if n in nodes]
         if len(pts) < 2:
             continue
+        closed = refs[0] == refs[-1] and len(pts) >= 4
+        if tg.get("place") in PLACES and tg.get("name"):
+            points.append((label_point(pts, closed), tg))
         if tg.get("natural") == "coastline":
             coast.append(refs)
             continue
-        closed = refs[0] == refs[-1] and len(pts) >= 4
         ak, lk = area_key(tg), line_key(tg)
         if ak and (closed or tg.get("area") == "yes"):
             feats.append(Feat("area", ak, rings=[pts], name=tg.get("name"), tags=tg))
@@ -288,7 +324,12 @@ def load(path):
     if copen:
         print(f"WARNING: {len(copen)} open coastline piece(s); close them into rings to get a sea fill",
               file=sys.stderr)
-    landfeat = Feat("land", "land", rings=land) if land else None
+    if land:
+        landfeat = Feat("land", "land", rings=land)
+    elif any(f.key == "island" for f in feats):
+        landfeat = Feat("land", "land", rings=[])      # no mainland ring: sea on, islands are the land
+    else:
+        landfeat = None
     return feats, landfeat, points
 
 
@@ -510,7 +551,7 @@ def draw_body(c, feats, landfeat, v, index=False):
     if landfeat:
         c.setFillColor(HexColor(SEA))
         c.rect(v.ox * mm, v.oy * mm, v.fw * mm, v.fh * mm, stroke=0, fill=1)
-        if v.hits(landfeat.bbox, pad):
+        if landfeat.rings and v.hits(landfeat.bbox, pad):
             p = c.beginPath()
             for ring in landfeat.rings:
                 pts = [v.pt(x, y) for x, y in ring]
@@ -867,7 +908,7 @@ def main():
     geom = (pw, ph, fw_mm, fh_mm, ox, oy, k, cw, ch, fo, None)
 
     # data extent -> sheet grid
-    allbb = [f.bbox for f in feats] + ([landfeat.bbox] if landfeat else [])
+    allbb = [f.bbox for f in feats] + ([landfeat.bbox] if landfeat and landfeat.rings else [])
     minx = min(b[0] for b in allbb)
     miny = min(b[1] for b in allbb)
     maxx = max(b[2] for b in allbb)
@@ -886,7 +927,7 @@ def main():
         for i in range(i0, i1 + 1):
             v = View(i * cw * 1000.0 - fo, j * ch * 1000.0 - fo, (i + 1) * cw * 1000.0 - fo,
                      (j + 1) * ch * 1000.0 - fo, k, 0, 0)
-            if any(v.hits(f.bbox, 0) for f in feats) or (landfeat and v.hits(landfeat.bbox, 0)):
+            if any(v.hits(f.bbox, 0) for f in feats) or (landfeat and landfeat.rings and v.hits(landfeat.bbox, 0)):
                 cand[(i, j)] = sname(i, j)
     if not cand:
         sys.exit("No sheets cover the data")

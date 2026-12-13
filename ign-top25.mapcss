@@ -41,6 +41,25 @@ way[highway=path][sac_scale~.*alpine.*] {
     color: #8B0000; width: 1.5;
 }
 
+/* ---------- Railways: IGN hatch vs metro ---------- */
+way[railway=rail][usage!=main][service],
+way[railway=rail] {
+    width: 2; color: #333333; dashes: 8,4; dashes-background-color: #FFFFFF;
+}
+way[railway=rail][service] {
+    width: 1; color: #777777; dashes: 4,3;
+}
+way[railway=subway] {
+    width: 1.6; color: #7A4A8C;   /* thin plum: distinct from mainline hatch */
+}
+way[railway=subway][tunnel=yes],
+way[railway=light_rail][tunnel=yes] {
+    dashes: 4,4; color: #9A7AA8;
+}
+way[railway=light_rail] {
+    width: 1.6; color: #7A4A8C; dashes: 6,2;
+}
+
 /* ---------- Water: IGN fine blue ---------- */
 way[natural=coastline] { width: 1.5; color: #4A90C4; }
 way[waterway=river]    { width: 2.5; color: #5B9BD5; }
