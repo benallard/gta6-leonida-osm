@@ -22,7 +22,8 @@ What is understood (standard OSM tagging):
            leisure=park/garden, building=*, multipolygon relations,
            aeroway=aerodrome/apron/helipad/taxiway/runway on closed ways
            (also area:aeroway=*), place=island/islet on closed ways/relations
-  lines  : highway=*, railway=rail, waterway=river/stream/canal, aeroway=runway/taxiway,
+  lines  : highway=*, railway=rail (usage=main/branch), railway=subway (dashed when
+           tunnel=yes), waterway=river/stream/canal, aeroway=runway/taxiway,
            boundary=administrative, natural=coastline
   labels : name=* on places (nodes, closed ways and multipolygons alike, so
            place=island / place=islet areas get their label), peaks (ele=*),
@@ -95,6 +96,9 @@ LINES = {   # key: dict(label, fill, casing, w (mm), dash (mm), z, extra)
     "motorway": dict(label="Motorway", fill="#e8312a", casing="#000000", w=1.5, dash=None, z=60),
     "rail": dict(label="Railway", fill="#000000", casing=None, w=0.5, dash=None, z=65,
                  extra=("#ffffff", 0.3, (1.8, 1.8))),
+    "subway": dict(label="Metro / subway", fill="#7a4a8c", casing=None, w=0.25, dash=None, z=66),
+    "subway_tunnel": dict(label="Metro / subway (in tunnel)", fill="#9a7aa8", casing=None, w=0.25,
+                          dash=(1.2, 0.9), z=66),
     "boundary": dict(label="Boundary", fill="#8a2be2", casing=None, w=0.3, dash=(2.5, 1.0), z=70),
 }
 CASING_EXTRA = 0.2      # mm added to a road's width for the casing
@@ -183,7 +187,10 @@ def line_key(t):
         if hw in ("path", "footway", "bridleway", "cycleway", "steps", "pedestrian"):
             return "path"
         return None
-    if t.get("railway") in ("rail", "light_rail", "narrow_gauge"):
+    rw = t.get("railway")
+    if rw == "subway":
+        return "subway_tunnel" if t.get("tunnel") in ("yes", "true", "1") else "subway"
+    if rw in ("rail", "light_rail", "narrow_gauge"):
         return "rail"
     ww = t.get("waterway")
     if ww in ("river", "canal"):
@@ -241,14 +248,25 @@ class Feat:
         self.bbox = (min(xs), min(ys), max(xs), max(ys))
 
 
+def label_point_poly(outer, inners=()):
+    """Point inside `outer` and outside every ring in `inners`: the centroid if it qualifies,
+    else the nearest qualifying point of a 7x7 grid, else the bbox centre."""
+    cx, cy = ring_centroid(outer)
+    xs, ys = [p[0] for p in outer], [p[1] for p in outer]
+    x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys)
+    grid = [(x0 + (i + 0.5) / 7 * (x1 - x0), y0 + (j + 0.5) / 7 * (y1 - y0))
+            for i in range(7) for j in range(7)]
+    grid.sort(key=lambda p: (p[0] - cx) ** 2 + (p[1] - cy) ** 2)
+    for x, y in [(cx, cy)] + grid:
+        if point_in_ring(x, y, outer) and not any(point_in_ring(x, y, h) for h in inners):
+            return x, y
+    return (x0 + x1) / 2, (y0 + y1) / 2
+
+
 def label_point(pts, closed=True):
-    """A point to hang a label on: centroid of a ring (if inside), else bbox centre / middle vertex."""
+    """A point to hang a label on: inside a closed ring, else the middle vertex."""
     if closed and len(pts) >= 4:
-        cx, cy = ring_centroid(pts)
-        if point_in_ring(cx, cy, pts):
-            return cx, cy
-        xs, ys = [p[0] for p in pts], [p[1] for p in pts]
-        return (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
+        return label_point_poly(pts)
     return pts[len(pts) // 2]
 
 
@@ -285,12 +303,15 @@ def load(path):
             skip.update(outer)
         ro, _ = assemble([ways[o][0] for o in outer if o in ways])
         ri, _ = assemble([ways[i][0] for i in inner if i in ways])
-        rings = [[nodes[n] for n in ring if n in nodes] for ring in ro + ri]
-        rings = [x for x in rings if len(x) >= 4]
-        if not rings:
+        outer_r = [[nodes[n] for n in ring if n in nodes] for ring in ro]
+        inner_r = [[nodes[n] for n in ring if n in nodes] for ring in ri]
+        outer_r = [x for x in outer_r if len(x) >= 4]
+        inner_r = [x for x in inner_r if len(x) >= 4]
+        rings = outer_r + inner_r
+        if not outer_r:
             continue
         if rt.get("place") in PLACES and rt.get("name"):
-            points.append((label_point(max(rings, key=len)), rt))
+            points.append((label_point_poly(max(outer_r, key=len), inner_r), rt))
         key = area_key(rt)
         if key:
             feats.append(Feat("area", key, rings=rings, name=rt.get("name"), tags=rt))
@@ -315,6 +336,18 @@ def load(path):
             feats.append(Feat("line", lk, pts=pts, name=tg.get("name"), tags=tg))
 
     crings, copen = assemble(coast)
+
+    def lonlat(p):
+        return math.degrees(p[0] / R), math.degrees(2 * math.atan(math.exp(p[1] / R)) - math.pi / 2)
+    if coast:
+        print(f"Coastline: {len(coast)} way(s) -> {len(crings)} closed ring(s), {len(copen)} open piece(s)",
+              file=sys.stderr)
+        for o in copen[:10]:
+            ends = [nodes[o[0]], nodes[o[-1]]] if o[0] in nodes and o[-1] in nodes else []
+            for p in ends:
+                lo, la = lonlat(p)
+                print(f"  open end near lon {lo:.5f}, lat {la:.5f}  (game x {p[0]:.0f}, y {p[1]:.0f})",
+                      file=sys.stderr)
     land = [[nodes[n] for n in ring if n in nodes] for ring in crings]
     land = [x for x in land if len(x) >= 4]
     for o in copen:
@@ -391,7 +424,7 @@ def draw_area_group(c, feats, v, key, wscale=1.0):
     c.setFillColor(HexColor(fill))
     if outline:
         c.setStrokeColor(HexColor(outline))
-        c.setLineWidth(ow * wscale * mm)
+        c.setLineWidth(max(ow * wscale, 0.1) * mm)
         c.setLineJoin(1)
         c.setDash([], 0)
     for f in feats:
@@ -561,8 +594,9 @@ def draw_body(c, feats, landfeat, v, index=False):
                 p.close()
             c.setFillColor(HexColor(LAND))
             c.setStrokeColor(HexColor(WATERCOL))
-            c.setLineWidth(0.2 * mm)
-            c.drawPath(p, stroke=0 if index else 1, fill=1, fillMode=FILL_EVEN_ODD)
+            c.setLineWidth((0.12 if index else 0.2) * mm)
+            c.setLineJoin(1)
+            c.drawPath(p, stroke=1, fill=1, fillMode=FILL_EVEN_ODD)
 
     vis = [f for f in feats if v.hits(f.bbox, pad)]
     byk = defaultdict(list)
@@ -588,7 +622,7 @@ def draw_body(c, feats, landfeat, v, index=False):
                 stroke_pts(c, [v.pt(x, y) for x, y in f.pts], (st["w"] + CASING_EXTRA), st["casing"])
         for f in g:
             pts = [v.pt(x, y) for x, y in f.pts]
-            stroke_pts(c, pts, st["w"] * wscale, st["fill"], st["dash"])
+            stroke_pts(c, pts, max(st["w"] * wscale, 0.1), st["fill"], st["dash"])
             if "extra" in st and not index:
                 col, w, dash = st["extra"]
                 stroke_pts(c, pts, w, col, dash)
@@ -696,9 +730,7 @@ def draw_labels(c, feats, points, v):
         if f.kind != "area" or not f.name or f.key == "building" or not v.hits(f.bbox, pad):
             continue
         ring = max(f.rings, key=len)
-        cx, cy = ring_centroid(ring)
-        if not point_in_ring(cx, cy, ring):
-            cx, cy = (f.bbox[0] + f.bbox[2]) / 2, (f.bbox[1] + f.bbox[3]) / 2
+        cx, cy = label_point_poly(ring, [r for r in f.rings if r is not ring])
         mx, my = v.mm(cx, cy)
         if not v.inside_mm(mx, my, 2.0):
             continue
