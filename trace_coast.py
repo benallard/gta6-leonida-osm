@@ -11,7 +11,17 @@ way (counter-clockwise rings), which is the OSM coastline convention.
 
 Then in JOSM:  File > Open coast.osm  (opens as its own layer, flagged upload=never),
 compare it with the backdrop, fix what is wrong by hand (move/delete nodes, Shift+Y
-simplify), and merge it (Ctrl+M) into your main layer when happy.
+simplify), and merge it into your main layer when happy (Layers panel: right-click
+the coast layer > Merge).
+
+Already traced islands / coastline?  Add  --existing your_main.osm  and the script
+  - matches every new ring to your old coastline/island objects (ways and
+    multipolygon relations tagged place=island/islet or natural=coastline),
+  - copies their names and other descriptive tags (place, name*, alt_name, wikidata,
+    wikipedia, description, note, gta:*) onto the new rings,
+  - prints what matched, what did not, and a JOSM search expression that selects the
+    old objects the new rings replace, so you can delete them before merging.
+  Your existing file is only read, never modified.
 
 Input (one of):
   source                  a georeferenced raster GDAL can read, e.g. gtadb.vrt from
@@ -45,6 +55,8 @@ import os
 import subprocess
 import sys
 import tempfile
+import xml.etree.ElementTree as ET
+from xml.sax.saxutils import quoteattr
 
 import numpy as np
 from PIL import Image, ImageDraw
@@ -118,6 +130,130 @@ def to_lonlat(x, y):
 
 
 # --------------------------------------------------------------------------
+KEEP_TAGS = ("place", "name", "alt_name", "official_name", "short_name", "wikidata",
+             "wikipedia", "description", "note", "gta:")
+
+
+def merc(lon, lat):
+    return R * math.radians(lon), R * math.log(math.tan(math.pi / 4 + math.radians(lat) / 2))
+
+
+def join_rings(segs):
+    """Join node-id lists end to end into closed rings (outer rings of a relation)."""
+    segs = [list(x) for x in segs if len(x) > 1]
+    rings = []
+    while segs:
+        cur = segs.pop()
+        while cur[0] != cur[-1]:
+            for i, x in enumerate(segs):
+                if x[0] == cur[-1]:
+                    cur = cur + x[1:]
+                elif x[-1] == cur[-1]:
+                    cur = cur + x[::-1][1:]
+                elif x[-1] == cur[0]:
+                    cur = x[:-1] + cur
+                elif x[0] == cur[0]:
+                    cur = x[::-1][:-1] + cur
+                else:
+                    continue
+                segs.pop(i)
+                break
+            else:
+                break
+        if cur[0] == cur[-1] and len(cur) >= 4:
+            rings.append(cur)
+    return rings
+
+
+def load_existing(path):
+    """Return (islands, chain): old island-like objects, and old open natural=coastline ways."""
+    root = ET.parse(path).getroot()
+    nodes = {n.get("id"): merc(float(n.get("lon")), float(n.get("lat")))
+             for n in root.findall("node") if n.get("lat") and n.get("action") != "delete"}
+    ways = {}
+    for w in root.findall("way"):
+        if w.get("action") == "delete":
+            continue
+        ways[w.get("id")] = ([nd.get("ref") for nd in w.findall("nd")],
+                             {t.get("k"): t.get("v") for t in w.findall("tag")})
+    islands, chain = [], []
+    for wid, (refs, tg) in ways.items():
+        coast = tg.get("natural") == "coastline"
+        isl = tg.get("place") in ("island", "islet")
+        if not (coast or isl):
+            continue
+        pts = [nodes[r] for r in refs if r in nodes]
+        if len(pts) < 2:
+            continue
+        if refs[0] == refs[-1] and len(pts) >= 4:
+            islands.append(dict(kind="way", id=wid, tags=tg, pts=np.array(pts), members=[]))
+        elif coast:
+            chain.append(wid)
+    for rel in root.findall("relation"):
+        if rel.get("action") == "delete":
+            continue
+        tg = {t.get("k"): t.get("v") for t in rel.findall("tag")}
+        if tg.get("type") != "multipolygon" or tg.get("place") not in ("island", "islet"):
+            continue
+        outer = [m.get("ref") for m in rel.findall("member") if m.get("type") == "way" and m.get("role") in ("outer", "")]
+        rings = join_rings([ways[o][0] for o in outer if o in ways])
+        pts = [np.array([nodes[r] for r in ring if r in nodes]) for ring in rings]
+        pts = [p for p in pts if len(p) >= 4]
+        if pts:
+            islands.append(dict(kind="relation", id=rel.get("id"), tags=tg,
+                                pts=max(pts, key=len), members=outer))
+    return islands, chain
+
+
+def match_existing(rings, path):
+    """Match old islands to new rings. Returns (extra_tags per ring index, report lines)."""
+    islands, chain = load_existing(path)
+    extra = {i: {} for i in range(len(rings))}
+    matched, unmatched, replaced = [], [], []
+    for it in sorted(islands, key=lambda d: d["kind"] != "way"):      # ways first, relations after
+        lo, hi = it["pts"].min(axis=0), it["pts"].max(axis=0)
+        best, bestf = None, 0.0
+        for i, (area, xy, _) in enumerate(rings):
+            if hi[0] < xy[:, 0].min() or lo[0] > xy[:, 0].max() or hi[1] < xy[:, 1].min() or lo[1] > xy[:, 1].max():
+                continue
+            # symmetric overlap: old vertices inside the new ring, or new vertices inside the old
+            # one (a sloppy old trace may lie outside the real coast, or inside it)
+            f = max(float(measure.points_in_poly(it["pts"], xy).mean()),
+                    float(measure.points_in_poly(xy, it["pts"]).mean()))
+            if f > bestf:
+                best, bestf = i, f
+        label = it["tags"].get("name") or "(unnamed)"
+        if best is not None and bestf >= 0.5:
+            for k, v in it["tags"].items():
+                if k.startswith(KEEP_TAGS) and k not in extra[best]:
+                    extra[best][k] = v
+            matched.append((label, it["kind"], it["id"], best))
+            replaced.append(("type:" + it["kind"], it["id"]))
+            for m in it["members"]:
+                replaced.append(("type:way", m))
+        else:
+            unmatched.append((label, it["kind"], it["id"]))
+    lines = []
+    lines.append(f"Existing data: {len(islands)} island-like object(s), {len(chain)} open coastline way(s)")
+    for label, kind, oid, i in matched:
+        lines.append(f"  matched  {label!r:28} {kind} {oid} -> new ring #{i + 1} ({rings[i][0] / 1e6:.3f} km2)")
+    for label, kind, oid in unmatched:
+        lines.append(f"  NO MATCH {label!r:28} {kind} {oid}  (no new ring covers it: keep it, check by hand)")
+    used = {m[3] for m in matched}
+    fresh = [i for i in range(len(rings)) if i not in used]
+    lines.append(f"  new rings without an old counterpart: {len(fresh)}" +
+                 (f" (#{', #'.join(str(i + 1) for i in fresh[:12])}{', ...' if len(fresh) > 12 else ''})" if fresh else ""))
+    seen = set()
+    sel = [f"({t} id:{i})" for t, i in replaced if not ((t, i) in seen or seen.add((t, i)))]
+    if sel:
+        lines.append("JOSM search (in your main layer) for the old islands/relations these rings replace:")
+        lines.append("  " + " OR ".join(sel))
+    if chain:
+        lines.append("JOSM search for the old open coastline chain (replaced by the new mainland ring):")
+        lines.append("  " + " OR ".join(f"(type:way id:{c})" for c in chain))
+    return extra, lines
+
+
 def trace(rgb, extent, a):
     h, w, _ = rgb.shape
     ulx, uly, lrx, lry = extent
@@ -161,7 +297,8 @@ def trace(rgb, extent, a):
     return rings, res
 
 
-def write_osm(rings, path, max_nodes, island_area):
+def write_osm(rings, path, max_nodes, island_area, extra=None):
+    extra = extra or {}
     nid = [0]
     wid = [0]
     nodes_xml, ways_xml = [], []
@@ -178,15 +315,21 @@ def write_osm(rings, path, max_nodes, island_area):
         n = len(ids)
         chunks = []
         start = 0
+        keep_whole = bool(extra.get(idx))                   # named rings stay a single way
+        step = n if keep_whole else max_nodes
         while start < n:
-            end = min(start + max_nodes, n)
+            end = min(start + step, n)
             chunks.append(cyc[start:end + 1])
             start = end
         for ch in chunks:
             wid[0] -= 1
             tags = ["    <tag k='natural' v='coastline' />"]
-            if len(chunks) == 1 and idx > 0:
+            ex = extra.get(idx, {})
+            if len(chunks) == 1 and idx > 0 and "place" not in ex:
                 tags.append(f"    <tag k='place' v='{'island' if area >= island_area else 'islet'}' />")
+            if len(chunks) == 1:
+                for k, v in ex.items():
+                    tags.append(f"    <tag k={quoteattr(k)} v={quoteattr(v)} />")
             ways_xml.append(f"  <way id='{wid[0]}' action='modify' visible='true'>\n" +
                             "\n".join(f"    <nd ref='{r}' />" for r in ch) + "\n" + "\n".join(tags) + "\n  </way>")
         n_nodes += n
@@ -224,6 +367,7 @@ def main():
     ap.add_argument("--min-area", type=float, default=5000.0)
     ap.add_argument("--island-area", type=float, default=250000.0, help="m2 above which a ring is place=island, else islet")
     ap.add_argument("--max-nodes", type=int, default=500)
+    ap.add_argument("--existing", help="your current .osm: match old islands/coastline and carry their names over")
     a = ap.parse_args()
     a.sea_color = tuple(int(v) for v in a.sea_color.split(","))
 
@@ -243,9 +387,14 @@ def main():
     rings, res = trace(rgb, extent, a)
     if not rings:
         sys.exit("No land found. Check --sea-color/--tol (try --colors) or use --blue.")
-    n_nodes, n_ways = write_osm(rings, a.out, a.max_nodes, a.island_area)
+    extra, report = ({}, [])
+    if a.existing:
+        extra, report = match_existing(rings, a.existing)
+    n_nodes, n_ways = write_osm(rings, a.out, a.max_nodes, a.island_area, extra)
     print(f"{len(rings)} ring(s): largest {rings[0][0] / 1e6:.2f} km2, smallest {rings[-1][0]:.0f} m2")
     print(f"Wrote {a.out}: {n_nodes} nodes, {n_ways} ways")
+    for line in report:
+        print(line)
     if a.preview:
         write_preview(rgb, rings, a.preview)
         print(f"Wrote {a.preview} (red = largest ring, yellow = islands)")
