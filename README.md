@@ -17,6 +17,8 @@ interstate corridors. Next: metro details, trails, landuse, county import.
 | Path | What it is |
 |---|---|
 | `leonida.osm` | The dataset — single source of truth (edit in JOSM) |
+| `landmarks_to_osm.py` | `landmarks.json` → JOSM-importable `.osm` layer (game plane → Web Mercator) |
+| `landmark_photos.py` | Copies GTADB landmark photos with GPS EXIF injected for JOSM's photo layer |
 | `osm_to_top25.py` | Renderer: `.osm` → multi-sheet TOP 25-style vector PDF (`pip3 install reportlab`) |
 | `ign-top25.mapcss` | JOSM style: IGN colours, hatched rail, plum metro, wetland hatch |
 | `CONVENTIONS.md` | Tagging rules: road classes vs shields (`network`/`ref`), rail, water, admin |
@@ -48,6 +50,16 @@ interstate corridors. Next: metro details, trails, landuse, county import.
 - District/county polygons (deferred): gtamap.io `data/areas/gta6.json` (87 districts, 5 counties)
 - Elevation: MelonHell/LeonidaHeightmap
 - Scale reference: ~1.48 m/px on the GTADB metric grid (±2%)
+
+## License
+
+Split licensing, mirroring upstream [GTADB](https://github.com/gtadb/gtadb.org):
+
+- **Data** (`leonida.osm`, `landmarks.json`, photos): [CC BY 4.0](LICENSE).
+  Attribution: "Benoît Allard, Leonida Map (CC BY 4.0)", including
+  "GTA VI Landmarks Data (CC BY 4.0) — https://map.gtadb.org" for anything
+  derived from the GTADB landmark snapshot.
+- **Code** (`*.py`, `*.sh`, `ign-top25.mapcss`): [MIT](LICENSE-CODE).
 
 ## Legal
 
