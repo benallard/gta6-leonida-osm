@@ -7,11 +7,14 @@ unit-sphere Web Mercator transform as leonida.osm / trace_coast.py), and
 prefixes filenames with the landmark name so JOSM's image layer popups
 identify them.
 
+By default only the in-game (ig) photos are copied; pass --rl to also
+include the real-life (rl) reference photos.
+
 Then, in JOSM: open the folder (File > Open, select all images, or drag
 the folder onto the map) to get one photo layer with thumbnails placed at
 the landmarks. "Photo layer > Select images" syncs with the data layer.
 
-Usage: python3 landmark_photos.py [gtadb_photos_dir] [landmarks.json] [out_dir]
+Usage: python3 landmark_photos.py [--rl] [gtadb_photos_dir] [landmarks.json] [out_dir]
 Defaults: ../gtadb.org/map/photos/6  landmarks.json  photos
 """
 
@@ -106,12 +109,14 @@ def inject_gps(jpeg_bytes, lat, lon):
 # --- main -------------------------------------------------------------------
 
 def main():
+    args = [a for a in sys.argv[1:] if a != "--rl"]
+    kinds = ("ig", "rl") if "--rl" in sys.argv[1:] else ("ig",)
     base = os.path.dirname(os.path.abspath(__file__))
-    photos_src = (sys.argv[1] if len(sys.argv) > 1
+    photos_src = (args[0] if len(args) > 0
                   else os.path.join(base, "..", "gtadb.org", "map", "photos", "6"))
-    src_json = (sys.argv[2] if len(sys.argv) > 2
+    src_json = (args[1] if len(args) > 1
                 else os.path.join(base, "..", "gtadb.org", "map", "data", "6", "landmarks.json"))
-    out_dir = sys.argv[3] if len(sys.argv) > 3 else os.path.join(base, "photos")
+    out_dir = args[2] if len(args) > 2 else os.path.join(base, "photos")
 
     with open(src_json, encoding="utf-8") as f:
         landmarks = json.load(f)
@@ -129,7 +134,7 @@ def main():
             missing_ig += 1
             continue
         lat, lon = to_latlon(*item[1])
-        for kind in ("ig", "rl"):
+        for kind in kinds:
             src = os.path.join(photos_src, f"{key},{kind}.jpg")
             if not os.path.exists(src):
                 no_photo += 1
