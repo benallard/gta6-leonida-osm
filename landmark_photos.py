@@ -109,7 +109,8 @@ def main():
     base = os.path.dirname(os.path.abspath(__file__))
     photos_src = (sys.argv[1] if len(sys.argv) > 1
                   else os.path.join(base, "..", "gtadb.org", "map", "photos", "6"))
-    src_json = sys.argv[2] if len(sys.argv) > 2 else os.path.join(base, "landmarks.json")
+    src_json = (sys.argv[2] if len(sys.argv) > 2
+                else os.path.join(base, "..", "gtadb.org", "map", "data", "6", "landmarks.json"))
     out_dir = sys.argv[3] if len(sys.argv) > 3 else os.path.join(base, "photos")
 
     with open(src_json, encoding="utf-8") as f:
