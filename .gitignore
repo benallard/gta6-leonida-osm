@@ -12,3 +12,11 @@ ViceCityMetro-GTAVI-MapInfo.png
 
 landmarks.*
 photos/
+
+names.osm
+names_to_paste.osm
+
+*.osm
+*.json
+
+*.pyc
