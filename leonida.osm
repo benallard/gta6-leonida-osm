@@ -41976,15 +41976,439 @@
   <node id='-104762' action='modify' lat='0.02904832775' lon='-0.04474998057' />
   <node id='-104763' action='modify' lat='0.02867818295' lon='-0.04459441245' />
   <node id='-104764' action='modify' lat='0.02826512282' lon='-0.044460302' />
-  <node id='-104765' action='modify' lat='0.02776086758' lon='-0.04446566641' />
-  <node id='-104766' action='modify' lat='0.02735853628' lon='-0.0445514971' />
-  <node id='-104767' action='modify' lat='0.02702057798' lon='-0.04481435359' />
-  <node id='-104768' action='modify' lat='0.02688094607' lon='-0.04494799635' />
-  <node id='-104769' action='modify' lat='0.02676482541' lon='-0.04506164373' />
-  <node id='-104804' action='modify' lat='0.03225892746' lon='-0.04753008619' />
-  <node id='-104805' action='modify' lat='0.0323353704' lon='-0.04742011562' />
-  <node id='-104806' action='modify' lat='0.03222406561' lon='-0.0473427452' />
-  <node id='-104807' action='modify' lat='0.03214762266' lon='-0.04745271577' />
+  <node id='-820000216' action='modify' lat='-0.02335619674' lon='-0.07815342972'>
+    <tag k='name' v='Gulf of Leonida' />
+    <tag k='place' v='sea' />
+  </node>
+  <node id='-820000217' action='modify' lat='-0.07321267573' lon='-0.03233935023'>
+    <tag k='name' v='Leonida Straits' />
+    <tag k='natural' v='strait' />
+  </node>
+  <node id='-820000218' action='modify' lat='-0.04491575961' lon='0.0170679904'>
+    <tag k='name' v='Atlantic Ocean' />
+    <tag k='place' v='ocean' />
+  </node>
+  <node id='-820000219' action='modify' lat='-0.00689906137' lon='0.0'>
+    <tag k='name' v='Vice-Dale County' />
+    <tag k='place' v='county' />
+  </node>
+  <node id='-820000220' action='modify' lat='-0.03492290282' lon='-0.04726126541'>
+    <tag k='name' v='Mariana County' />
+    <tag k='place' v='county' />
+  </node>
+  <node id='-820000221' action='modify' lat='0.06600909079' lon='-0.03539452051'>
+    <tag k='name' v='Lummox County' />
+    <tag k='place' v='county' />
+  </node>
+  <node id='-820000222' action='modify' lat='0.03670875326' lon='-0.00865796271'>
+    <tag k='name' v='Leonard County' />
+    <tag k='place' v='county' />
+  </node>
+  <node id='-820000223' action='modify' lat='0.02837238877' lon='-0.05186063967'>
+    <tag k='name' v='Kelly County' />
+    <tag k='place' v='county' />
+  </node>
+  <node id='-820000224' action='modify' lat='-0.03046815806' lon='-0.04251636408'>
+    <tag k='name' v='Watson Bay' />
+    <tag k='place' v='town' />
+  </node>
+  <node id='-820000225' action='modify' lat='0.03272562402' lon='0.00052102286'>
+    <tag k='name' v='Waning Sands' />
+    <tag k='place' v='town' />
+  </node>
+  <node id='-820000226' action='modify' lat='-0.00351420939' lon='-0.00604476355'>
+    <tag k='name' v='Vice City' />
+    <tag k='place' v='city' />
+  </node>
+  <node id='-820000227' action='modify' lat='0.00798422622' lon='0.01215959569'>
+    <tag k='name' v='Vice Beach' />
+    <tag k='place' v='city' />
+  </node>
+  <node id='-820000228' action='modify' lat='-0.0582656176' lon='-0.05733856627'>
+    <tag k='name' v='Southwind' />
+    <tag k='place' v='town' />
+  </node>
+  <node id='-820000229' action='modify' lat='0.03564245323' lon='-0.05839588336'>
+    <tag k='name' v='Port Gellhorn' />
+    <tag k='place' v='town' />
+  </node>
+  <node id='-820000230' action='modify' lat='0.05964812409' lon='-0.00803812516'>
+    <tag k='name' v='Millport' />
+    <tag k='place' v='town' />
+  </node>
+  <node id='-820000231' action='modify' lat='-0.02961386034' lon='-0.0246443815'>
+    <tag k='name' v='Hamlet' />
+    <tag k='place' v='town' />
+  </node>
+  <node id='-820000232' action='modify' lat='0.06200170881' lon='-0.04970108972'>
+    <tag k='name' v='Grayson' />
+    <tag k='place' v='town' />
+  </node>
+  <node id='-820000233' action='modify' lat='0.00209042866' lon='-0.06207410097'>
+    <tag k='name' v='Capri' />
+    <tag k='place' v='town' />
+  </node>
+  <node id='-820000234' action='modify' lat='0.00634569915' lon='-0.03594698441'>
+    <tag k='name' v='Buckskin' />
+    <tag k='place' v='town' />
+  </node>
+  <node id='-820000235' action='modify' lat='0.024417107' lon='-0.01139153612'>
+    <tag k='name' v='Belville' />
+    <tag k='place' v='town' />
+  </node>
+  <node id='-820000236' action='modify' lat='0.03459950938' lon='-0.02601521063'>
+    <tag k='name' v='Ambrosia' />
+    <tag k='place' v='town' />
+  </node>
+  <node id='-820000237' action='modify' lat='-0.0289302425' lon='-0.00120643743'>
+    <tag k='name' v='Stiltside' />
+    <tag k='place' v='village' />
+  </node>
+  <node id='-820000238' action='modify' lat='0.06685260828' lon='-0.02627033217'>
+    <tag k='name' v='Piedmont' />
+    <tag k='place' v='village' />
+  </node>
+  <node id='-820000239' action='modify' lat='0.07183466119' lon='-0.03198900727'>
+    <tag k='name' v='Moreau Point' />
+    <tag k='natural' v='cape' />
+  </node>
+  <node id='-820000240' action='modify' lat='0.0720879859' lon='-0.02909822868'>
+    <tag k='name' v='Buck Creek' />
+    <tag k='place' v='village' />
+  </node>
+  <node id='-820000241' action='modify' lat='0.07793601339' lon='-0.0350648388'>
+    <tag k='name' v='Bonanza' />
+    <tag k='place' v='village' />
+  </node>
+  <node id='-820000242' action='modify' lat='0.01979527521' lon='0.01314235261'>
+    <tag k='name' v='Washington Beach' />
+    <tag k='place' v='suburb' />
+  </node>
+  <node id='-820000243' action='modify' lat='0.0379789708' lon='0.00472064682'>
+    <tag k='name' v='Vinewood Beach' />
+    <tag k='place' v='suburb' />
+  </node>
+  <node id='-820000244' action='modify' lat='-0.01024618408' lon='-0.00747667811'>
+    <tag k='name' v='Tequesta' />
+    <tag k='place' v='suburb' />
+  </node>
+  <node id='-820000245' action='modify' lat='0.01681825851' lon='-0.00314051023'>
+    <tag k='name' v='Stockyard' />
+    <tag k='place' v='suburb' />
+  </node>
+  <node id='-820000246' action='modify' lat='-0.01928323552' lon='-0.01644994948'>
+    <tag k='name' v='Southside' />
+    <tag k='place' v='suburb' />
+  </node>
+  <node id='-820000247' action='modify' lat='0.00014013718' lon='-0.01564236404'>
+    <tag k='name' v='Salton' />
+    <tag k='place' v='suburb' />
+  </node>
+  <node id='-820000248' action='modify' lat='0.0414069411' lon='-0.00387533214'>
+    <tag k='name' v='Sabal Palms' />
+    <tag k='place' v='suburb' />
+  </node>
+  <node id='-820000249' action='modify' lat='0.00812256677' lon='-0.01225032553'>
+    <tag k='name' v='Rockridge' />
+    <tag k='place' v='suburb' />
+  </node>
+  <node id='-820000250' action='modify' lat='0.01086332667' lon='0.00473681649'>
+    <tag k='name' v='Rialto Islands' />
+    <tag k='place' v='archipelago' />
+  </node>
+  <node id='-820000251' action='modify' lat='-0.00471795187' lon='0.00649751445'>
+    <tag k='name' v='Port Vice City' />
+    <tag k='place' v='suburb' />
+  </node>
+  <node id='-820000252' action='modify' lat='-0.019276049' lon='-0.0099272822'>
+    <tag k='name' v='Peacock Bay' />
+    <tag k='place' v='suburb' />
+  </node>
+  <node id='-820000253' action='modify' lat='0.00281082852' lon='0.01599180869'>
+    <tag k='name' v='Ocean Beach' />
+    <tag k='place' v='suburb' />
+  </node>
+  <node id='-820000254' action='modify' lat='0.04918994229' lon='-0.0095976005'>
+    <tag k='name' v='Mount Hailes' />
+    <tag k='place' v='suburb' />
+  </node>
+  <node id='-820000255' action='modify' lat='0.00084172142' lon='-0.01075642721'>
+    <tag k='name' v='Little Cuba' />
+    <tag k='place' v='suburb' />
+  </node>
+  <node id='-820000256' action='modify' lat='0.01481591382' lon='-0.00779378341'>
+    <tag k='name' v='La Perle' />
+    <tag k='place' v='suburb' />
+  </node>
+  <node id='-820000257' action='modify' lat='-0.00042130987' lon='-0.00462273045'>
+    <tag k='name' v='Downtown' />
+    <tag k='place' v='suburb' />
+  </node>
+  <node id='-820000258' action='modify' lat='0.02008093945' lon='-0.00134298135'>
+    <tag k='name' v='Decor District' />
+    <tag k='place' v='suburb' />
+  </node>
+  <node id='-820000259' action='modify' lat='0.00930205473' lon='-0.00651637907'>
+    <tag k='name' v='Crosstown' />
+    <tag k='place' v='suburb' />
+  </node>
+  <node id='-820000260' action='modify' lat='0.01257102399' lon='-0.00086148436'>
+    <tag k='name' v='Bayside' />
+    <tag k='place' v='suburb' />
+  </node>
+  <node id='-820000261' action='modify' lat='0.00848189288' lon='-0.02044206261'>
+    <tag k='name' v='Balsero' />
+    <tag k='place' v='suburb' />
+  </node>
+  <node id='-820000262' action='modify' lat='0.05551677419' lon='-0.06284074739'>
+    <tag k='name' v='Zephyr Islands' />
+    <tag k='place' v='archipelago' />
+  </node>
+  <node id='-820000263' action='modify' lat='0.02872722327' lon='-0.06849743873'>
+    <tag k='name' v='Wild Hog Point' />
+    <tag k='natural' v='cape' />
+  </node>
+  <node id='-820000264' action='modify' lat='0.00029913899' lon='-0.03660275457'>
+    <tag k='name' v='West Vice-Dale County' />
+    <tag k='place' v='locality' />
+  </node>
+  <node id='-820000265' action='modify' lat='0.01722160205' lon='-0.06207987434'>
+    <tag k='name' v='West Gellhorn' />
+    <tag k='place' v='locality' />
+  </node>
+  <node id='-820000266' action='modify' lat='-0.02999025439' lon='-0.01395083636'>
+    <tag k='name' v='Tortoise Head' />
+    <tag k='place' v='locality' />
+  </node>
+  <node id='-820000267' action='modify' lat='0.0653497278' lon='-0.01702037969'>
+    <tag k='name' v='Tallaloko' />
+    <tag k='place' v='locality' />
+  </node>
+  <node id='-820000268' action='modify' lat='0.01857895638' lon='-0.01766447175'>
+    <tag k='name' v='South Leonard County' />
+    <tag k='place' v='locality' />
+  </node>
+  <node id='-820000269' action='modify' lat='0.00652266726' lon='-0.05096771428'>
+    <tag k='name' v='South Kelly County' />
+    <tag k='place' v='locality' />
+  </node>
+  <node id='-820000270' action='modify' lat='0.05511163418' lon='-0.05160192487'>
+    <tag k='name' v='South Grayson' />
+    <tag k='place' v='locality' />
+  </node>
+  <node id='-820000271' action='modify' lat='0.01886551894' lon='-0.04690463425'>
+    <tag k='name' v='South Gellhorn' />
+    <tag k='place' v='locality' />
+  </node>
+  <node id='-820000272' action='modify' lat='-0.04685791663' lon='-0.02556964625'>
+    <tag k='name' v='Shoeless Keys' />
+    <tag k='place' v='archipelago' />
+  </node>
+  <node id='-820000273' action='modify' lat='-0.05364019441' lon='-0.07238624559'>
+    <tag k='name' v='Riquezas Keys' />
+    <tag k='place' v='archipelago' />
+  </node>
+  <node id='-820000274' action='modify' lat='0.05163156228' lon='-0.00203648075'>
+    <tag k='name' v='Richard Barebone State Park' />
+    <tag k='place' v='locality' />
+  </node>
+  <node id='-820000275' action='modify' lat='-0.05642137725' lon='-0.05217235507'>
+    <tag k='name' v='Permit Keys' />
+    <tag k='place' v='archipelago' />
+  </node>
+  <node id='-820000276' action='modify' lat='-0.03848831545' lon='-0.03434977983'>
+    <tag k='name' v='Pelican Valley' />
+    <tag k='place' v='locality' />
+  </node>
+  <node id='-820000277' action='modify' lat='0.05241309626' lon='-0.01941618655'>
+    <tag k='name' v='North Leonard County' />
+    <tag k='place' v='locality' />
+  </node>
+  <node id='-820000278' action='modify' lat='0.04813711715' lon='-0.03347122749'>
+    <tag k='name' v='North Kelly Vineyards' />
+    <tag k='place' v='locality' />
+  </node>
+  <node id='-820000279' action='modify' lat='0.06299434661' lon='-0.04416567094'>
+    <tag k='name' v='North Grayson' />
+    <tag k='place' v='locality' />
+  </node>
+  <node id='-820000280' action='modify' lat='0.0332879693' lon='-0.05049340381'>
+    <tag k='name' v='North Gellhorn' />
+    <tag k='place' v='locality' />
+  </node>
+  <node id='-820000281' action='modify' lat='0.03317478159' lon='-0.01174457402'>
+    <tag k='name' v='North Belville' />
+    <tag k='place' v='locality' />
+  </node>
+  <node id='-820000282' action='modify' lat='0.07022308481' lon='-0.03194049824'>
+    <tag k='name' v='Moreau' />
+    <tag k='place' v='locality' />
+  </node>
+  <node id='-820000283' action='modify' lat='0.05961937802' lon='-0.01557409208'>
+    <tag k='name' v='Millport Forest' />
+    <tag k='place' v='locality' />
+  </node>
+  <node id='-820000284' action='modify' lat='0.04715975046' lon='-0.0491531174'>
+    <tag k='name' v='Manifest Canyon' />
+    <tag k='place' v='locality' />
+  </node>
+  <node id='-820000285' action='modify' lat='0.03792866516' lon='-0.03752891762'>
+    <tag k='name' v='Frogswater' />
+    <tag k='place' v='locality' />
+  </node>
+  <node id='-820000286' action='modify' lat='0.07477125145' lon='-0.01385561494'>
+    <tag k='name' v='Frampton Islands' />
+    <tag k='place' v='archipelago' />
+  </node>
+  <node id='-820000287' action='modify' lat='0.07469040314' lon='-0.04787122149'>
+    <tag k='name' v='Featherstone Islands' />
+    <tag k='place' v='archipelago' />
+  </node>
+  <node id='-820000288' action='modify' lat='0.02346489288' lon='-0.03535948621'>
+    <tag k='name' v='Emerald Springs' />
+    <tag k='place' v='locality' />
+  </node>
+  <node id='-820000289' action='modify' lat='0.06894388479' lon='-0.01333549039'>
+    <tag k='name' v='East Moreau' />
+    <tag k='place' v='locality' />
+  </node>
+  <node id='-820000290' action='modify' lat='-0.00047071721' lon='-0.05404713907'>
+    <tag k='name' v='East Capri' />
+    <tag k='place' v='locality' />
+  </node>
+  <node id='-820000291' action='modify' lat='0.02522738731' lon='-0.00225297473'>
+    <tag k='name' v='East Belville' />
+    <tag k='place' v='locality' />
+  </node>
+  <node id='-820000292' action='modify' lat='0.02005488831' lon='-0.07627056088'>
+    <tag k='name' v='Crude Islands' />
+    <tag k='place' v='archipelago' />
+  </node>
+  <node id='-820000293' action='modify' lat='0.01239585251' lon='-0.03390960534'>
+    <tag k='name' v='Buckskin Swamp' />
+    <tag k='place' v='locality' />
+  </node>
+  <node id='-820000294' action='modify' lat='-0.01047974605' lon='-0.04079788694'>
+    <tag k='name' v='Breakwater Quarry' />
+    <tag k='place' v='locality' />
+  </node>
+  <node id='-820000295' action='modify' lat='-0.01917633601' lon='-0.02375774432'>
+    <tag k='name' v='Bluegrass' />
+    <tag k='place' v='locality' />
+  </node>
+  <node id='-820000296' action='modify' lat='-0.01837593714' lon='-0.04547182137'>
+    <tag k='name' v='Big Pine' />
+    <tag k='place' v='locality' />
+  </node>
+  <node id='-820000297' action='modify' lat='0.05942534202' lon='-0.03208961858'>
+    <tag k='name' v='Mount Kalaga National Park' />
+    <tag k='place' v='locality' />
+  </node>
+  <node id='-820000298' action='modify' lat='-0.05551677419' lon='-0.04251456745'>
+    <tag k='name' v='Leonida Keys' />
+    <tag k='place' v='archipelago' />
+  </node>
+  <node id='-820000299' action='modify' lat='-0.02977915033' lon='-0.03972529849'>
+    <tag k='name' v='Grassrivers' />
+    <tag k='place' v='locality' />
+  </node>
+  <node id='-820000300' action='modify' lat='-0.04313440092' lon='-0.05274817517'>
+    <tag k='name' v='Leonida Bay' />
+    <tag k='natural' v='bay' />
+  </node>
+  <node id='-820000301' action='modify' lat='0.00866694583' lon='-0.02517169258'>
+    <tag k='name' v='Tisha-Wocka' />
+    <tag k='place' v='neighbourhood' />
+  </node>
+  <node id='-820000302' action='modify' lat='-0.02336697652' lon='-0.01013928461'>
+    <tag k='name' v='Peacock Estates' />
+    <tag k='place' v='neighbourhood' />
+  </node>
+  <node id='-820000303' action='modify' lat='0.05578896359' lon='-0.02377121905'>
+    <tag k='name' v='Switchback Point' />
+    <tag k='natural' v='cape' />
+  </node>
+  <node id='-820000304' action='modify' lat='0.05630729126' lon='-0.03877847418'>
+    <tag k='name' v='Stone Hills' />
+    <tag k='place' v='locality' />
+  </node>
+  <node id='-820000305' action='modify' lat='0.05720111453' lon='-0.0308095193'>
+    <tag k='ele' v='402' />
+    <tag k='name' v='Mount Kalaga' />
+    <tag k='natural' v='peak' />
+  </node>
+  <node id='-820000306' action='modify' lat='0.07246168476' lon='-0.02243542422'>
+    <tag k='name' v='Moreau Cove' />
+    <tag k='natural' v='bay' />
+  </node>
+  <node id='-820000307' action='modify' lat='0.03135749006' lon='-0.06631183764'>
+    <tag k='name' v='Wild Hog Inlet' />
+    <tag k='natural' v='bay' />
+  </node>
+  <node id='-820000308' action='modify' lat='0.03558316443' lon='-0.00529107702'>
+    <tag k='name' v='Tybee Channel' />
+    <tag k='natural' v='strait' />
+  </node>
+  <node id='-820000309' action='modify' lat='-0.015998995' lon='-0.05374261019'>
+    <tag k='name' v='Tola Bay' />
+    <tag k='natural' v='bay' />
+  </node>
+  <node id='-820000310' action='modify' lat='-0.03033880067' lon='-0.01181643925'>
+    <tag k='name' v='Peregrine Pass' />
+    <tag k='natural' v='strait' />
+  </node>
+  <node id='-820000311' action='modify' lat='-0.03528043224' lon='-0.01039350784'>
+    <tag k='name' v='Peregrine Bay' />
+    <tag k='natural' v='bay' />
+  </node>
+  <node id='-820000312' action='modify' lat='0.06087881535' lon='-0.00183256318'>
+    <tag k='name' v='Millport Basin' />
+    <tag k='natural' v='bay' />
+  </node>
+  <node id='-820000313' action='modify' lat='-0.0150153398' lon='0.00504224369'>
+    <tag k='name' v='Manatee Bay' />
+    <tag k='natural' v='bay' />
+  </node>
+  <node id='-820000314' action='modify' lat='-0.05863841825' lon='-0.06870045798'>
+    <tag k='name' v='Gooseneck Channel' />
+    <tag k='natural' v='strait' />
+  </node>
+  <node id='-820000315' action='modify' lat='-0.04861951229' lon='-0.02440992122'>
+    <tag k='name' v='Gambit Bay' />
+    <tag k='natural' v='bay' />
+  </node>
+  <node id='-820000316' action='modify' lat='0.03496063206' lon='-0.06060304401'>
+    <tag k='name' v='Fotheringham Inlet' />
+    <tag k='natural' v='bay' />
+  </node>
+  <node id='-820000317' action='modify' lat='0.03916025513' lon='-0.06716972874'>
+    <tag k='name' v='Draper Bay' />
+    <tag k='natural' v='bay' />
+  </node>
+  <node id='-820000318' action='modify' lat='-0.001128284' lon='0.00543929905'>
+    <tag k='name' v='Catalan Bay' />
+    <tag k='natural' v='bay' />
+  </node>
+  <node id='-820000319' action='modify' lat='0.00532970457' lon='-0.07057883524'>
+    <tag k='name' v='Capri Sound' />
+    <tag k='natural' v='bay' />
+  </node>
+  <node id='-820000320' action='modify' lat='-0.03997323027' lon='-0.02464617814'>
+    <tag k='name' v='Cannon Sound' />
+    <tag k='natural' v='bay' />
+  </node>
+  <node id='-820000321' action='modify' lat='-0.03580504826' lon='-0.0205238093'>
+    <tag k='name' v='Bright Maw Pass' />
+    <tag k='natural' v='strait' />
+  </node>
+  <node id='-820000322' action='modify' lat='0.02569091795' lon='-0.0739852468'>
+    <tag k='name' v='Borrachero Sound' />
+    <tag k='natural' v='bay' />
+  </node>
+  <node id='-820000323' action='modify' lat='-0.01060101861' lon='-0.06175019263'>
+    <tag k='name' v='Bobcat Bight' />
+    <tag k='natural' v='bay' />
+  </node>
   <way id='-654' action='modify'>
     <nd ref='-26194' />
     <nd ref='-26195' />
@@ -45903,7 +46327,6 @@
     <nd ref='-27294' />
     <nd ref='-34635' />
     <nd ref='-27296' />
-    <nd ref='-104768' />
     <nd ref='-34640' />
     <nd ref='-82646' />
     <nd ref='-27297' />
@@ -45924,7 +46347,6 @@
     <nd ref='-34647' />
     <nd ref='-34648' />
     <nd ref='-34649' />
-    <nd ref='-104769' />
     <nd ref='-34650' />
     <nd ref='-34651' />
     <nd ref='-34652' />
@@ -94374,21 +94796,6 @@
     <nd ref='-104762' />
     <nd ref='-104763' />
     <nd ref='-104764' />
-    <nd ref='-104765' />
-    <nd ref='-104766' />
-    <nd ref='-104767' />
-    <nd ref='-104768' />
-    <nd ref='-104769' />
-    <tag k='highway' v='unclassified' />
-  </way>
-  <way id='-98579' action='modify'>
-    <nd ref='-104804' />
-    <nd ref='-104805' />
-    <nd ref='-104806' />
-    <nd ref='-104807' />
-    <nd ref='-104804' />
-    <tag k='amenity' v='fuel' />
-    <tag k='building' v='yes' />
   </way>
   <relation id='-60' action='modify'>
     <member type='way' ref='-3736' role='outer' />
