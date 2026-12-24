@@ -64,6 +64,17 @@ def find_ogr2ogr():
     return sorted(hits)[-1] if hits else None
 
 
+def gdal_env(ogr):
+    """QGIS's GDAL tools need to be told where their data files are when run outside QGIS."""
+    env = dict(os.environ)
+    share = Path(ogr).resolve().parent.parent
+    for var, sub in (("GDAL_DATA", "share/gdal"), ("PROJ_LIB", "share/proj"), ("GDAL_DATA", "apps/gdal/share/gdal"),
+                     ("GDAL_DATA", "Resources/gdal"), ("PROJ_LIB", "Resources/proj")):
+        if var not in env and (share / sub).is_dir():
+            env[var] = str(share / sub)
+    return env
+
+
 def is_area(tags):
     return tags.get("area") == "yes" or any(
         (tags.get(k.split("=")[0]) == k.split("=")[1]) if "=" in k else k in tags for k in AREA_KEYS)
@@ -159,16 +170,10 @@ def convert(ogr, osm):
     tmp, joined = HERE / "leonida.new.gpkg", HERE / "leonida.new.osm"
     tmp.unlink(missing_ok=True)
     close_coast(osm, joined)
-    env = dict(os.environ)
-    share = Path(ogr).resolve().parent.parent
-    for var, sub in (("GDAL_DATA", "share/gdal"), ("PROJ_LIB", "share/proj"), ("GDAL_DATA", "apps/gdal/share/gdal"),
-                     ("GDAL_DATA", "Resources/gdal"), ("PROJ_LIB", "Resources/proj")):
-        if var not in env and (share / sub).is_dir():
-            env[var] = str(share / sub)
     # JOSM gives new objects negative ids; GDAL only reads those with its own index switched off
     cmd = [ogr, "-f", "GPKG", str(tmp), str(joined), "points", "lines", "multipolygons",
            "--config", "OSM_USE_CUSTOM_INDEXING", "NO", "--config", "OSM_CONFIG_FILE", str(CONF)]
-    result = subprocess.run(cmd, env=env)
+    result = subprocess.run(cmd, env=gdal_env(ogr))
     joined.unlink()
     if result.returncode or not tmp.exists():
         sys.exit("ogr2ogr failed, leonida.gpkg is unchanged.")
