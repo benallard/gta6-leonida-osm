@@ -117,6 +117,7 @@ def read_project():
                     styled[m.group(1)].add((k, v))
                 for k, vs in re.findall(r'"([^"]+)"\s+IN\s*\(([^)]*)\)', f, re.I):
                     styled[m.group(1)].update((k, v) for v in re.findall(r"'([^']*)'", vs))
+                styled[m.group(1)].update((k, None) for k in re.findall(r'"([^"]+)"\s+IS\s+NOT\s+NULL', f, re.I))
     return styled
 
 
@@ -190,7 +191,7 @@ def report(features, styled):
         kinds = {(k, v) for k, v in tags.items() if k not in DETAILS and k not in NOTES}
         if not kinds:
             nokind += 1
-        elif not kinds & styled[table] and not (
+        elif not (kinds | {(k, None) for k, _ in kinds}) & styled[table] and not (
                 table != "lines" and any((ICONS / k.replace(":", "_") / f"{v}.svg").is_file() for k, v in kinds)):
             missing[table, " ".join(f"{k}={v}" for k, v in sorted(kinds))] += 1
     if missing or nokind:
