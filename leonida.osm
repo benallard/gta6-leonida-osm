@@ -42008,7 +42008,7 @@
     <tag k='name' v='Kelly County' />
     <tag k='place' v='county' />
   </node>
-  <node id='-820000224' action='modify' lat='-0.03046815806' lon='-0.04251636408'>
+  <node id='-820000224' action='modify' lat='-0.02859662329' lon='-0.04492262339'>
     <tag k='name' v='Watson Bay' />
     <tag k='place' v='town' />
   </node>
@@ -42076,7 +42076,7 @@
     <tag k='name' v='Buck Creek' />
     <tag k='place' v='village' />
   </node>
-  <node id='-820000241' action='modify' lat='0.07793601339' lon='-0.0350648388'>
+  <node id='-820000241' action='modify' lat='0.07557431655' lon='-0.03539904148'>
     <tag k='name' v='Bonanza' />
     <tag k='place' v='village' />
   </node>
