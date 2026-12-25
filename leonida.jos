@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<josm-session version="0.1">
+    <viewport>
+        <center lat="0.024966011449415584" lon="-0.04292608380317688"/>
+        <scale meter-per-pixel="1.194328"/>
+    </viewport>
+    <projection>
+        <projection-choice>
+            <id>core:mercator</id>
+            <parameters/>
+        </projection-choice>
+        <code>EPSG:3857</code>
+    </projection>
+    <layers active="3">
+        <layer index="1" name="landmarks.osm" type="osm-data" version="0.1" visible="true">
+            <file>file:/Users/ben/Projects/leonida-map/landmarks.osm</file>
+        </layer>
+        <layer index="2" name="names_to_paste.osm" type="osm-data" version="0.1" visible="true">
+            <file>file:/Users/ben/Projects/leonida-map/names_to_paste.osm</file>
+        </layer>
+        <layer index="3" name="leonida.osm" type="osm-data" version="0.1" visible="true">
+            <file>file:/Users/ben/Projects/leonida-map/leonida.osm</file>
+        </layer>
+        <layer index="4" name="Local Leonida Map" opacity="0.35" type="imagery" version="0.1" visible="false">
+            <max-zoom>18</max-zoom>
+            <min-zoom>10</min-zoom>
+            <transparent>true</transparent>
+            <minimumTileExpire>3600</minimumTileExpire>
+            <name>Local Leonida Map</name>
+            <type>tms</type>
+            <url>http://localhost:8001/{zoom}/{x}/{y}.png</url>
+            <cookies/>
+            <customHttpHeaders>{}</customHttpHeaders>
+            <show-errors>true</show-errors>
+            <automatic-downloading>true</automatic-downloading>
+            <show-tile-borders>false</show-tile-borders>
+            <automatically-change-resolution>true</automatically-change-resolution>
+            <filters>
+                <sharpenlevel>2.0</sharpenlevel>
+            </filters>
+        </layer>
+        <layer index="5" name="Local Leonida" type="imagery" version="0.1" visible="true">
+            <max-zoom>18</max-zoom>
+            <min-zoom>10</min-zoom>
+            <transparent>true</transparent>
+            <minimumTileExpire>3600</minimumTileExpire>
+            <name>Local Leonida</name>
+            <type>tms</type>
+            <url>http://localhost:8000/{zoom}/{x}/{y}.png</url>
+            <cookies/>
+            <customHttpHeaders>{}</customHttpHeaders>
+            <show-errors>true</show-errors>
+            <automatic-downloading>true</automatic-downloading>
+            <show-tile-borders>false</show-tile-borders>
+            <automatically-change-resolution>true</automatically-change-resolution>
+        </layer>
+    </layers>
+</josm-session>
