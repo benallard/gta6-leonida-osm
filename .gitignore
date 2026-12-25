@@ -30,4 +30,4 @@ qgis/relief/
 __pycache__/
 qgis/leonida.new.*
 qgis/osmconf.ini
-qgis/leonida.qpkg
+qgis/leonida.gpkg
