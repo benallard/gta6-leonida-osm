@@ -25,3 +25,8 @@ names_to_paste.osm
 *.json
 
 *.pyc
+
+qgis/relief/
+__pycache__/
+qgis/leonida.new.*
+qgis/osmconf.ini
