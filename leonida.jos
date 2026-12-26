@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <josm-session version="0.1">
     <viewport>
-        <center lat="-0.019998464178296003" lon="-0.033130731582641626"/>
-        <scale meter-per-pixel="9.554628"/>
+        <center lat="-0.05317206096360751" lon="-0.04973892688751221"/>
+        <scale meter-per-pixel="4.777312"/>
     </viewport>
     <projection>
         <projection-choice>
@@ -11,17 +11,20 @@
         </projection-choice>
         <code>EPSG:3857</code>
     </projection>
-    <layers active="3">
-        <layer index="1" name="landmarks.osm" type="osm-data" version="0.1" visible="true">
+    <layers active="4">
+        <layer index="1" name="issues.geojson" type="osm-data" version="0.1" visible="true">
+            <file>file:/Users/ben/Projects/leonida-map/issues.geojson</file>
+        </layer>
+        <layer index="2" name="landmarks.osm" type="osm-data" version="0.1" visible="true">
             <file>file:/Users/ben/Projects/leonida-map/landmarks.osm</file>
         </layer>
-        <layer index="2" name="names_to_paste.osm" type="osm-data" version="0.1" visible="true">
+        <layer index="3" name="names_to_paste.osm" type="osm-data" version="0.1" visible="true">
             <file>file:/Users/ben/Projects/leonida-map/names_to_paste.osm</file>
         </layer>
-        <layer index="3" name="leonida.osm" type="osm-data" version="0.1" visible="true">
+        <layer index="4" name="leonida.osm" type="osm-data" version="0.1" visible="true">
             <file>file:/Users/ben/Projects/leonida-map/leonida.osm</file>
         </layer>
-        <layer index="4" name="Local Leonida Map" opacity="0.35" type="imagery" version="0.1" visible="false">
+        <layer index="5" name="Local Leonida Map" opacity="0.35" type="imagery" version="0.1" visible="true">
             <max-zoom>18</max-zoom>
             <min-zoom>10</min-zoom>
             <transparent>true</transparent>
@@ -39,7 +42,7 @@
                 <sharpenlevel>2.0</sharpenlevel>
             </filters>
         </layer>
-        <layer index="5" name="Local Leonida" type="imagery" version="0.1" visible="true">
+        <layer index="6" name="Local Leonida" type="imagery" version="0.1" visible="true">
             <max-zoom>18</max-zoom>
             <min-zoom>10</min-zoom>
             <transparent>true</transparent>
