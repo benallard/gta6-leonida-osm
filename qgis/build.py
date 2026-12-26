@@ -36,7 +36,7 @@ ICONS = HERE / "icons"
 AREA_KEYS = ["aeroway", "amenity", "area:aeroway", "boundary", "building", "geological", "golf",
              "historic", "landuse", "leisure", "man_made", "military", "natural", "office",
              "place", "shop", "sport", "tourism", "water", "wetland",
-             "power=substation", "power=plant",
+             "power=substation", "power=plant", "police", "tomb", "barrier=toll_booth",
              "highway=platform", "public_transport=platform", "railway=platform",
              "waterway=riverbank", "waterway=dam", "waterway=dock"]
 
