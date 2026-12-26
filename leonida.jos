@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <josm-session version="0.1">
     <viewport>
-        <center lat="-0.05317206096360751" lon="-0.04973892688751221"/>
-        <scale meter-per-pixel="4.777312"/>
+        <center lat="0.018335591241686405" lon="-0.05791426777839661"/>
+        <scale meter-per-pixel="1.194329"/>
     </viewport>
     <projection>
         <projection-choice>
@@ -24,7 +24,7 @@
         <layer index="4" name="leonida.osm" type="osm-data" version="0.1" visible="true">
             <file>file:/Users/ben/Projects/leonida-map/leonida.osm</file>
         </layer>
-        <layer index="5" name="Local Leonida Map" opacity="0.35" type="imagery" version="0.1" visible="true">
+        <layer index="5" name="Local Leonida Map" opacity="0.35" type="imagery" version="0.1" visible="false">
             <max-zoom>18</max-zoom>
             <min-zoom>10</min-zoom>
             <transparent>true</transparent>
