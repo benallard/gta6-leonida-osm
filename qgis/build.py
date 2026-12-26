@@ -1,17 +1,22 @@
 #!/usr/bin/env python3
 """
-build.py - turn ../leonida.osm into leonida.gpkg, the data file behind leonida.qgz.
+build.py - make leonida.qgz, the QGIS project with the poster, from ../leonida.osm and style.yaml.
 
-    python3 build.py                 (after every mapping session, then reload in QGIS)
+    python3 build.py        (after mapping or after changing style.yaml, then reopen it in QGIS)
 
 What it does:
   1. collects every tag key used in the .osm file and writes osmconf.ini, so each
      key becomes a column; nothing to maintain by hand
-  2. joins the coastline into land areas and runs ogr2ogr (comes with QGIS)
-  3. lists the tags that have neither a rule in leonida.qgz nor an icon in icons/.
+  2. joins the coastline into land areas and converts everything to leonida.gpkg
+  3. makes leonida.qgz from style.yaml (make_project.py)
+  4. lists the tags that have neither a rule in style.yaml nor an icon in icons/.
      QGIS draws those in pink.
 
-Needs only Python 3 and QGIS. Options: --osm FILE, --ogr2ogr PATH.
+leonida.qgz is overwritten every time: change style.yaml, not the project. The version before
+is kept as leonida.previous.qgz.
+
+Needs Python 3 and QGIS; it finds QGIS's own Python by itself and continues in there.
+Options: --osm FILE, --ogr2ogr PATH, --qgis-python PATH, --style-only (skip steps 1 and 2).
 """
 import argparse
 import glob
@@ -21,34 +26,13 @@ import shutil
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
-import zipfile
 from collections import Counter
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-PROJECT = HERE / "leonida.qgz"
 GPKG = HERE / "leonida.gpkg"
 CONF = HERE / "osmconf.ini"
 ICONS = HERE / "icons"
-
-# A closed way with one of these is an area; any other closed way is a line that happens
-# to end where it started (a roundabout, a metro loop). "key=value" works too.
-AREA_KEYS = ["aeroway", "amenity", "area:aeroway", "boundary", "building", "geological", "golf",
-             "historic", "landuse", "leisure", "man_made", "military", "natural", "office",
-             "place", "shop", "sport", "tourism", "water", "wetland",
-             "power=substation", "power=plant", "police", "tomb", "barrier=toll_booth",
-             "highway=platform", "public_transport=platform", "railway=platform",
-             "waterway=riverbank", "waterway=dam", "waterway=dock"]
-
-# Mapper's notes: no column.
-NOTES = {"created_by", "source", "note", "todo", "fixme", "FIXME", "odbl"}
-
-# These describe a feature but don't say what it is: never reported as "not styled".
-DETAILS = {"access", "area", "bridge", "cuisine", "ele", "junction", "layer", "link", "material", "name",
-           "network", "oneway", "operator", "ref", "surface", "tunnel", "type", "water"}
-
-# Columns leonida.qgz relies on even while nobody uses the tag yet.
-ALWAYS = {"name", "ref", "network", "ele", "layer", "bridge", "tunnel", "width"}
 
 
 def find_ogr2ogr():
@@ -67,7 +51,8 @@ def find_ogr2ogr():
 
 def gdal_env(ogr):
     """QGIS's GDAL tools need to be told where their data files are when run outside QGIS."""
-    env = dict(os.environ)
+    ours = os.environ.get("LEONIDA_BUILD", "").split(",")       # meant for QGIS's Python only
+    env = {k: v for k, v in os.environ.items() if k not in ours}
     share = Path(ogr).resolve().parent.parent
     for var, sub in (("GDAL_DATA", "share/gdal"), ("PROJ_LIB", "share/proj"), ("GDAL_DATA", "apps/gdal/share/gdal"),
                      ("GDAL_DATA", "Resources/gdal"), ("PROJ_LIB", "Resources/proj")):
@@ -76,14 +61,88 @@ def gdal_env(ogr):
     return env
 
 
-def is_area(tags):
+def in_qgis_python():
+    try:
+        import qgis.core    # noqa: F401
+        import yaml         # noqa: F401
+        return True
+    except ImportError:
+        return False
+
+
+def look_inside(app):
+    """A macOS app: its Pythons, and the settings they need. The app itself knows where its parts
+    are, but its Python doesn't when it is started from outside."""
+    pythons, paths, env, homes = [], [], {}, []
+    for folder, _, files in os.walk(app / "Contents"):
+        folder, files = Path(folder), set(files)
+        pythons += [folder / f for f in files
+                    if re.fullmatch(r"python(3(\.\d+)?)?", f) and os.access(folder / f, os.X_OK)]
+        if "__init__.py" in files:
+            # the Processing plugin has a folder called qgis as well, so look for what we need in it
+            if (folder.name == "qgis" and (folder / "core" / "__init__.py").is_file()
+                    or folder.name == "yaml" and "loader.py" in files):
+                if str(folder.parent) not in paths:
+                    paths.append(str(folder.parent))
+            elif folder.name == "encodings":                # <home>/lib/python3.x/encodings
+                homes.append(str(folder.parents[2]))
+        if "proj.db" in files:
+            env["PROJ_LIB"] = env["PROJ_DATA"] = str(folder)
+        if "gdalvrt.xsd" in files:
+            env["GDAL_DATA"] = str(folder)
+    env["PYTHONPATH"] = os.pathsep.join(paths)
+    env["QGIS_PREFIX_PATH"] = str(app / "Contents" / "MacOS")
+    pythons.sort(key=lambda p: (p.is_symlink(), str(p)))
+    return pythons, [env] + [dict(env, PYTHONHOME=h) for h in homes]
+
+
+def continue_in_qgis_python(given):
+    """Run this same command in the Python that comes with QGIS, and end with its result."""
+    if "LEONIDA_BUILD" in os.environ:
+        sys.exit("QGIS's Python can't load PyQGIS or PyYAML. Try another one with --qgis-python.")
+    tries = []                  # (program, extra settings)
+    if given:
+        app = next((p for p in Path(given).absolute().parents if p.suffix == ".app"), None)
+        tries += [(given, env) for env in (look_inside(app)[1] if app else [{}])]
+    else:
+        for pattern in (r"C:\Program Files\QGIS*\bin\python-qgis*.bat", r"C:\OSGeo4W*\bin\python-qgis*.bat",
+                        os.path.expanduser(r"~\AppData\Local\Programs\OSGeo4W*\bin\python-qgis*.bat")):
+            tries += [(p, {}) for p in sorted(glob.glob(pattern), reverse=True)]
+        for app in sorted(glob.glob("/Applications/QGIS*.app")
+                          + glob.glob(os.path.expanduser("~/Applications/QGIS*.app")), reverse=True):
+            pythons, envs = look_inside(Path(app))
+            if not pythons:
+                print(f"No Python program in {app}")
+            tries += [(p, env) for p in pythons for env in envs]
+        tries.append(("/usr/bin/python3", {}))
+    failed, searched = [], set()
+    for python, extra in tries:
+        searched.update(p for p in extra.get("PYTHONPATH", "").split(os.pathsep) if p)
+        # the names of the extra settings, so that gdal_env can take them out again
+        env = {**os.environ, **extra, "PYTHONUTF8": "1", "LEONIDA_BUILD": ",".join(extra)}
+        try:
+            test = subprocess.run([str(python), "-c", "import qgis.core, yaml"], env=env,
+                                  capture_output=True, text=True)
+        except OSError as e:
+            failed.append(f"  {python}: {e.strerror}")
+            continue
+        if test.returncode == 0:
+            sys.exit(subprocess.run([str(python), str(Path(__file__).resolve()), *sys.argv[1:]], env=env).returncode)
+        why = (test.stderr.strip().splitlines() or [f"stopped with code {test.returncode}"])[-1]
+        failed.append(f"  {python}{' (with PYTHONHOME)' if 'PYTHONHOME' in extra else ''}: {why}")
+    sys.exit("QGIS's Python not found. Tried:\n" + "\n".join(failed or ["  nothing, there is no QGIS app"])
+             + "\nPyQGIS and PyYAML are in: " + (", ".join(sorted(searched)) or "not found in the app")
+             + "\nIf you know where it is, give it with --qgis-python PATH.")
+
+
+def is_area(tags, area_tags):
     if tags.get("area") == "no":        # GDAL makes it a line, whatever the other tags
         return False
     return tags.get("area") == "yes" or any(
-        (tags.get(k.split("=")[0]) == k.split("=")[1]) if "=" in k else k in tags for k in AREA_KEYS)
+        (tags.get(k.split("=")[0]) == k.split("=")[1]) if "=" in k else k in tags for k in area_tags)
 
 
-def read_osm(path):
+def read_osm(path, area_tags):
     """Yield (table, tags) for everything tagged; the table is the one GDAL will put it in."""
     for el in ET.parse(path).getroot():
         if el.tag not in ("node", "way", "relation") or el.get("action") == "delete":
@@ -96,49 +155,26 @@ def read_osm(path):
         elif el.tag == "way":
             refs = [n.get("ref") for n in el.findall("nd")]
             closed = len(refs) > 3 and refs[0] == refs[-1]
-            yield ("multipolygons" if closed and is_area(tags) else "lines"), tags
+            yield ("multipolygons" if closed and is_area(tags, area_tags) else "lines"), tags
         elif tags.get("type") in ("multipolygon", "boundary"):
             yield "multipolygons", tags
 
 
-def read_project():
-    """{table: {(key, value), ...}} for the tags the rules in leonida.qgz ask for."""
-    styled = {"points": set(), "lines": set(), "multipolygons": set()}
-    if not PROJECT.exists():
-        return styled
-    with zipfile.ZipFile(PROJECT) as z:
-        qgs = next(n for n in z.namelist() if n.endswith(".qgs"))
-        root = ET.fromstring(z.read(qgs))
-    for layer in root.iter("maplayer"):
-        m = re.search(r"layername=(\w+)", layer.findtext("datasource") or "")
-        if not m or m.group(1) not in styled:
-            continue
-        for renderer in layer.findall("renderer-v2"):
-            for rule in renderer.iter("rule"):
-                f = rule.get("filter") or ""
-                for k, v in re.findall(r'"([^"]+)"\s*=\s*\'([^\']*)\'', f):
-                    styled[m.group(1)].add((k, v))
-                for k, vs in re.findall(r'"([^"]+)"\s+IN\s*\(([^)]*)\)', f, re.I):
-                    styled[m.group(1)].update((k, v) for v in re.findall(r"'([^']*)'", vs))
-                styled[m.group(1)].update((k, None) for k in re.findall(r'"([^"]+)"\s+IS\s+NOT\s+NULL', f, re.I))
-    return styled
-
-
-def write_conf(keys):
+def write_conf(keys, area_tags, notes):
     # a column name can only be there once, whatever its case
     unique = {}
     for k in sorted(keys):
         unique.setdefault(k.lower().replace(":", "_"), k)
     attributes = ",".join(unique.values())
     out = ["# Written by build.py on every run, don't edit.",
-           "closed_ways_are_polygons=" + ",".join(AREA_KEYS),
+           "closed_ways_are_polygons=" + ",".join(area_tags),
            "attribute_name_laundering=yes", ""]
     for table in ("points", "lines", "multipolygons", "multilinestrings", "other_relations"):
         out += [f"[{table}]", "osm_id=yes"]
         if table == "multipolygons":
             out.append("osm_way_id=yes")
-        out += ["attributes=" + attributes, "ignore=" + ",".join(sorted(NOTES)),
-                "unsignificant=" + ",".join(sorted(NOTES)), "other_tags=no", ""]
+        out += ["attributes=" + attributes, "ignore=" + ",".join(sorted(notes)),
+                "unsignificant=" + ",".join(sorted(notes)), "other_tags=no", ""]
     CONF.write_text("\n".join(out), encoding="utf-8")
     return len(unique)
 
@@ -188,14 +224,15 @@ def convert(ogr, osm):
         sys.exit("leonida.gpkg is in use: close the project in QGIS and run this again.")
 
 
-def report(features, styled):
+def report(features, styled, ignored, icon_keys):
     missing, nokind = Counter(), 0
     for table, tags in features:
-        kinds = {(k, v) for k, v in tags.items() if k not in DETAILS and k not in NOTES}
+        kinds = {(k, v) for k, v in tags.items() if k not in ignored}
         if not kinds:
             nokind += 1
         elif not (kinds | {(k, None) for k, _ in kinds}) & styled[table] and not (
-                table != "lines" and any((ICONS / k.replace(":", "_") / f"{v}.svg").is_file() for k, v in kinds)):
+                table != "lines" and any((ICONS / k.replace(":", "_") / f"{v}.svg").is_file()
+                                     for k, v in kinds if k in icon_keys)):
             missing[table, " ".join(f"{k}={v}" for k, v in sorted(kinds))] += 1
     if missing or nokind:
         print("\nNot styled yet (pink in QGIS):")
@@ -208,21 +245,29 @@ def report(features, styled):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="leonida.osm -> leonida.gpkg for leonida.qgz")
+    ap = argparse.ArgumentParser(description="leonida.osm + style.yaml -> leonida.qgz")
     ap.add_argument("--osm", type=Path, default=HERE.parent / "leonida.osm")
     ap.add_argument("--ogr2ogr", help="path to ogr2ogr if it isn't found by itself")
+    ap.add_argument("--qgis-python", help="path to QGIS's Python if it isn't found by itself")
+    ap.add_argument("--style-only", action="store_true", help="only style.yaml changed, not the map data")
     args = ap.parse_args()
-    ogr = args.ogr2ogr or find_ogr2ogr()
-    if not ogr:
-        sys.exit("ogr2ogr not found. It comes with QGIS; give its path with --ogr2ogr.")
+    if not in_qgis_python():
+        continue_in_qgis_python(args.qgis_python)
 
-    features = list(read_osm(args.osm))
-    styled = read_project()
-    keys = {k for _, tags in features for k in tags} | {k for s in styled.values() for k, _ in s} | ALWAYS
-    n = write_conf(keys - NOTES)
-    convert(ogr, args.osm)
-    print(f"{GPKG.name}: {len(features)} tagged objects, {n} tag keys as columns")
-    report(features, styled)
+    from make_project import load_style, make_project, styled_tags, used_keys
+    style = load_style()
+    area_tags, notes, details = (style["import"][k].split() for k in ("area tags", "notes", "details"))
+    features = list(read_osm(args.osm, area_tags))
+    if not args.style_only:
+        ogr = args.ogr2ogr or find_ogr2ogr()
+        if not ogr:
+            sys.exit("ogr2ogr not found. It comes with QGIS; give its path with --ogr2ogr.")
+        keys = {k for _, tags in features for k in tags} | used_keys(style)
+        n = write_conf(keys - set(notes), area_tags, notes)
+        convert(ogr, args.osm)
+        print(f"{GPKG.name}: {len(features)} tagged objects, {n} tag keys as columns")
+    make_project(style)
+    report(features, styled_tags(style), {*notes, *details}, style["icons"]["keys"])
 
 
 if __name__ == "__main__":

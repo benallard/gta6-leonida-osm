@@ -31,3 +31,5 @@ __pycache__/
 qgis/leonida.new.*
 qgis/osmconf.ini
 qgis/leonida.gpkg
+qgis/leonida.qgz
+qgis/leonida.previous.qgz

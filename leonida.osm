@@ -126704,7 +126704,6 @@
     <nd ref='-820032131' />
     <nd ref='-820034379' />
     <nd ref='-820034149' />
-    <tag k='natural' v='wetland' />
   </way>
   <way id='-136390' action='modify'>
     <nd ref='-820032154' />
@@ -128942,7 +128941,6 @@
     <nd ref='-820032100' />
     <nd ref='-820032101' />
     <nd ref='-820034306' />
-    <tag k='natural' v='wetland' />
   </way>
   <way id='-140794' action='modify'>
     <nd ref='-820034306' />
@@ -129503,7 +129501,6 @@
   <way id='-142492' action='modify'>
     <nd ref='-820035230' />
     <nd ref='-48738' />
-    <tag k='bridge' v='yes' />
     <tag k='highway' v='primary' />
     <tag k='oneway' v='yes' />
   </way>
@@ -129517,7 +129514,6 @@
   <way id='-142497' action='modify'>
     <nd ref='-48562' />
     <nd ref='-820035232' />
-    <tag k='bridge' v='yes' />
     <tag k='highway' v='primary' />
     <tag k='oneway' v='yes' />
   </way>

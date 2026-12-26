@@ -1,0 +1,412 @@
+# What the poster looks like. build.py turns this into leonida.qgz.
+#
+# tags     which objects: "landuse=forest natural=wood" means either one,
+#          "highway=path|footway" lists values, "building=*" is any value except "no".
+#          when / unless narrow it down: unless: tunnel=yes
+# level    drawing order within areas or lines: higher is on top
+# width, size   millimetres on paper; text sizes are points
+# colours  "#rrggbb", or a name from the list below
+# legend: no    keeps a rule out of the legend
+
+colours:
+  paper: "#ffffff"
+  sea: "#d6ecf8"
+  water: "#a6d8f2"
+  shore: "#2f86c8"        # coastline, banks, rivers
+  water text: "#1f6fb0"
+  ink: "#1d1d1b"
+  metro: "#7a4a8c"
+  not styled: "#ff1fa8"
+
+fonts:
+  sans: Arial
+  serif: Times New Roman
+
+# ---------------------------------------------------------------- areas
+# outline         with its own level it is drawn there, so other areas can't hide it
+# pattern         an SVG from patterns/
+# only on: Land   cuts off what is drawn beyond the shore
+areas:
+  - name: Land
+    tags: natural=coastline place=island|islet
+    level: 0
+    fill: paper
+    outline: {colour: shore, width: 0.2, level: 18}
+  - name: Built-up area
+    tags: landuse=residential|commercial|retail|industrial|construction|garages
+    level: 2
+    fill: "#f2d7c9"
+    only on: Land
+  - name: Farmland
+    tags: landuse=farmland|farmyard
+    level: 2
+    fill: "#f8f4de"
+    only on: Land
+  - name: Orchard
+    tags: landuse=orchard|vineyard|plant_nursery
+    level: 2
+    fill: "#f0f4d2"
+    pattern: {svg: orchard, colour: "#6fa050", size: 4}
+    only on: Land
+  - name: Meadow, grass
+    tags: landuse=meadow|grass|village_green|recreation_ground|cemetery natural=grassland leisure=horse_riding
+    level: 3
+    fill: "#e4f2ca"
+    only on: Land
+  - name: Park, nature reserve
+    tags: leisure=park|garden|nature_reserve boundary=national_park
+    level: 1
+    fill: "#d9edc3"
+    outline: {colour: "#7fb35e", width: 0.15}
+    only on: Land
+  - name: Forest
+    tags: landuse=forest natural=wood
+    level: 4
+    fill: "#d3e8bf"
+    pattern: {svg: forest, colour: "#a3cb88", size: 4.5}
+    only on: Land
+  - name: Scrub, heath
+    tags: natural=scrub|heath
+    level: 4
+    fill: "#dce9aa"
+    only on: Land
+  - name: Wetland
+    tags: natural=wetland
+    level: 4
+    fill: "#dceee6"
+    pattern: {svg: wetland, colour: "#4f9cc8", size: 6}
+  - name: Beach, sand
+    tags: natural=beach|sand
+    level: 5
+    fill: "#f9e9b0"
+    pattern: {svg: sand, colour: "#c9a45a", size: 3}
+  - name: Bare rock
+    tags: natural=bare_rock|scree|rock
+    level: 5
+    fill: "#dcd6cf"
+    only on: Land
+  - name: Golf course
+    tags: leisure=golf_course|miniature_golf golf=driving_range
+    level: 6
+    fill: "#e4f2ca"
+    only on: Land
+  - name: Fairway
+    tags: golf=fairway
+    level: 7
+    fill: "#cbe6a6"
+  - name: Green, tee
+    tags: golf=green|tee
+    level: 8
+    fill: "#a5d27c"
+  - name: Bunker
+    tags: golf=bunker
+    level: 9
+    fill: "#f5dc8c"
+  - name: Airfield, apron
+    tags: aeroway=aerodrome|airstrip|apron|helipad
+    level: 10
+    fill: "#e2e0e6"
+    outline: {colour: "#8a8a8a", width: 0.12}
+  - name: Taxiway (area)
+    tags: aeroway=taxiway
+    level: 11
+    fill: "#bdbdbd"
+    outline: {colour: "#6a6a6a", width: 0.12}
+  - name: Runway
+    tags: aeroway=runway
+    level: 12
+    fill: "#8c8c8c"
+    outline: {colour: "#000000", width: 0.15}
+  - name: Water
+    tags: natural=water waterway=riverbank|dock landuse=reservoir|basin
+    level: 20
+    fill: water
+    outline: {colour: shore, width: 0.24, level: 19}    # below the fill: no seam between river sections
+  - name: Race track, square
+    tags: highway=raceway|pedestrian place=square
+    level: 21
+    fill: "#d0ccd6"
+    outline: {colour: "#606060", width: 0.12}
+  - name: Pier, dam
+    tags: man_made=pier|breakwater waterway=dam
+    level: 22
+    fill: "#d8d3ca"
+    outline: {colour: "#555555", width: 0.12}
+  - name: Building
+    tags: building=* man_made=tower|lighthouse|antenna|water_tower tomb=mausoleum barrier=toll_booth
+    level: 30
+    fill: "#4a4442"
+  - name: Military area
+    tags: landuse=military
+    level: 2
+    fill: "#f8eef0"
+    outline: {colour: "#b8566c", width: 0.2}
+    hatch: {colour: "#d79aa6", width: 0.12, distance: 1.6}
+    only on: Land
+  - name: Quarry, landfill
+    tags: landuse=quarry|landfill
+    level: 5
+    fill: "#e0d8cd"
+    outline: {colour: "#a89a86", width: 0.12}
+    only on: Land
+  - name: Sports pitch
+    tags: leisure=pitch|track
+    level: 9
+    fill: "#9fd1a0"
+    outline: {colour: "#4f8a55", width: 0.1}
+  - name: Substation, power plant
+    tags: power=substation|plant
+    level: 9
+    fill: "#d8d2de"
+    outline: {colour: "#6d6478", width: 0.12}
+  - name: Police pound
+    tags: police=car_pound
+    level: 9
+    fill: "#dcdce4"
+    outline: {colour: "#777777", width: 0.12}
+    legend: no
+
+# ---------------------------------------------------------------- roads
+# Most important first: it is drawn on top. They use the levels 11 to 27.
+# edge: width of the dark edge, both sides together. Tunnels and bridges come by themselves.
+roads:
+  - {name: Motorway,       tags: highway=motorway|motorway_link,   colour: "#e8312a", width: 1.5, edge: 0.2}
+  - {name: Trunk road,     tags: highway=trunk|trunk_link,         colour: "#f0662d", width: 1.3, edge: 0.2}
+  - {name: Primary road,   tags: highway=primary|primary_link,     colour: "#f7a823", width: 1.1, edge: 0.2}
+  - {name: Secondary road, tags: highway=secondary|secondary_link, colour: "#fbe04a", width: 0.9, edge: 0.2}
+  - {name: Tertiary road,  tags: highway=tertiary|tertiary_link,   colour: "#fff6b0", width: 0.7, edge: 0.2}
+  - {name: Minor road,     tags: highway=unclassified|residential|living_street|road, colour: "#ffffff", width: 0.5, edge: 0.2}
+  - {name: Service road,   tags: highway=service, colour: "#ffffff", width: 0.3, edge: 0.16, edge colour: "#555555"}
+
+# ---------------------------------------------------------------- other lines
+# strokes            drawn on top of each other
+# dash               [line, gap]
+# bridge             widths of the black and the white line under it on a bridge
+# hidden under       leaves out what lies in such an area
+# width in metres    takes the real width from the tag "width", or this one if there is none
+lines:
+  - name: Track
+    tags: highway=track
+    strokes: [{colour: "#000000", width: 0.3, dash: [1.6, 0.8], level: 9}]
+  - name: Path
+    tags: highway=path|footway|bridleway|cycleway|steps|pedestrian
+    strokes: [{colour: "#c4451c", width: 0.25, dash: [1.2, 0.7], level: 9}]
+  - name: Race track
+    tags: highway=raceway leisure=track
+    strokes:
+      - {colour: "#606060", width: 0.9, level: 9}
+      - {colour: "#d0ccd6", width: 0.65, level: 10}
+  - name: Railway
+    tags: railway=rail|light_rail|narrow_gauge
+    unless: tunnel=yes
+    strokes:
+      - {colour: "#000000", width: 0.5, cap: flat, level: 34}
+      - {colour: "#ffffff", width: 0.28, dash: [1.8, 1.8], level: 35}
+    bridge: [1.0, 0.75]
+  - name: Railway in tunnel
+    tags: railway=rail|light_rail|narrow_gauge
+    when: tunnel=yes
+    strokes: [{colour: "#555555", width: 0.35, dash: [1.4, 1.0], level: 8}]
+  - name: Metro
+    tags: railway=subway
+    unless: tunnel=yes
+    strokes: [{colour: metro, width: 0.45, level: 36}]
+    bridge: [0.95, 0.7]
+  - name: Metro in tunnel
+    tags: railway=subway
+    when: tunnel=yes
+    strokes: [{colour: "#9a7aa8", width: 0.45, dash: [1.4, 1.0], level: 36}]
+  - name: River, canal
+    tags: waterway=river|canal
+    unless: tunnel=yes
+    strokes: [{colour: shore, width: 0.5, level: 1}]
+    hidden under: Water
+  - name: Stream
+    tags: waterway=stream|ditch|drain
+    unless: tunnel=yes
+    strokes: [{colour: shore, width: 0.2, level: 1}]
+    hidden under: Water
+  - name: Water in tunnel
+    tags: waterway=river|canal|stream|ditch|drain
+    when: tunnel=yes
+    strokes: [{colour: shore, width: 0.25, dash: [0.8, 0.8], level: 1}]
+    hidden under: Water
+  - name: Coastline
+    tags: natural=coastline
+    strokes: [{colour: shore, width: 0.2, level: 0}]
+  - name: Runway (line)
+    tags: aeroway=runway
+    strokes:
+      - {colour: "#000000", width: 1.75, level: 2}
+      - {colour: "#8c8c8c", width: 1.6, level: 3}
+  - name: Taxiway
+    tags: aeroway=taxiway
+    strokes:
+      - {colour: "#606060", width: 0.75, level: 2}
+      - {colour: "#b8b8b8", width: 0.6, level: 3}
+  - name: Pier (line)
+    tags: man_made=pier|breakwater
+    strokes:
+      - {colour: "#555555", width: 0.55, cap: flat, level: 4}
+      - {colour: "#d8d3ca", width: 0.35, cap: flat, level: 5}
+  - name: Fence, wall
+    tags: barrier=fence|wall
+    strokes: [{colour: "#777777", width: 0.12, level: 6}]
+  - name: Golf hole
+    tags: golf=hole
+    strokes: [{colour: "#5d8f3c", width: 0.15, dash: [1.0, 0.8], level: 6}]
+  - name: Boundary
+    tags: boundary=administrative
+    strokes: [{colour: "#8a2be2", width: 0.35, dash: [2.5, 1.0], level: 50}]
+  - name: Road under construction
+    tags: highway=construction
+    strokes:
+      - {colour: "#777777", width: 1.3, cap: flat, level: 9}
+      - {colour: "#ffffff", width: 1.1, cap: flat, level: 10}
+      - {colour: "#f0a080", width: 1.1, dash: [2.0, 1.4], level: 11}
+  - name: Stopway
+    tags: aeroway=stopway
+    width in metres: 40
+    strokes:
+      - {colour: "#000000", width: 1.75, cap: flat, level: 2}
+      - {colour: "#c4c4c4", width: 1.6, cap: flat, level: 3}
+  - name: Power line
+    tags: power=line|minor_line
+    strokes: [{colour: "#5b5566", width: 0.15, cap: flat, level: 40}]
+
+# ---------------------------------------------------------------- icons
+# Anything with a file icons/<key>/<value>.svg gets that icon, whether point or area.
+# The first key in the list that has one wins. disc: the white circle behind it.
+icons:
+  keys: [tourism, amenity, man_made, historic, aeroway, leisure, shop, natural, railway, waterway, highway]
+  size: 3
+  disc: 4
+  colour: ink
+  exceptions:
+    - {tags: amenity=hospital|clinic|doctors|pharmacy, colour: "#c8102e"}
+    - {tags: amenity=police,    colour: "#1f3f8f"}
+    - {tags: highway=bus_stop,  colour: "#1f5fa8", size: 1.5, disc: 1.9}
+    - {tags: aeroway=helipad,   size: 1.5, disc: 1.9}
+    - {tags: natural=peak,      colour: "#8b4513", size: 2, disc: 0}
+    - {tags: waterway=*,        colour: shore}
+
+# ---------------------------------------------------------------- points without an icon
+# hidden: yes        known, but nothing is drawn (it may still have a name)
+# instead of icon    no icon and no name, even if there is an SVG
+points:
+  - name: Shop, bar, restaurant
+    tags: >-
+      shop=* amenity=bar|pub|cafe|fast_food|restaurant|bank|car_wash|charging_station|nightclub|stripclub|atm
+      leisure=fitness_centre|sports_centre police=car_pound
+    instead of icon: yes
+    colour: "#b5541c"
+    size: 0.7
+    outline: {colour: "#ffffff", width: 0.12}
+  - name: Name only
+    tags: >-
+      place=city|town|suburb|quarter|neighbourhood|locality|archipelago|island|islet|sea|ocean|county|state
+      natural=bay|cape|strait
+    hidden: yes
+  - name: Village, hamlet
+    tags: place=village|hamlet|isolated_dwelling
+    colour: ink
+    size: 1
+  - name: Mini roundabout
+    tags: highway=mini_roundabout
+    colour: "#ffffff"
+    size: 0.9
+    outline: {colour: "#000000", width: 0.1}
+  - name: Pylon
+    tags: power=tower|pole
+    shape: square
+    colour: "#ffffff"
+    size: 0.8
+    outline: {colour: "#5b5566", width: 0.15}
+  - name: Too small for this scale
+    tags: barrier=entrance|gate|lift_gate aeroway=aircraft_crossing ford=yes railway=crossing|level_crossing
+    hidden: yes
+
+# ---------------------------------------------------------------- names
+# place      over: on the point; around: next to it; inside: in the area; along: follows the line
+# size       points; [6.5, 15] grows with the area
+# exceptions   another size for these names
+# priority   0 to 10: who wins when there isn't room for both
+# halo       width of the white edge
+# others: yes    everything the rules above it don't name
+labels:
+  points:
+    - {name: State,    tags: place=state,  size: 30, bold: yes, spacing: 0.6, place: over, priority: 9.3, halo: 0.8}
+    - {name: County,   tags: place=county, size: 17, bold: yes, spacing: 0.6, place: over, priority: 9.9, halo: 0.8, upper: yes, colour: "#8a6aa8"}
+    - {name: City,     tags: place=city,   size: 19, bold: yes, spacing: 0.6, place: over, priority: 10, halo: 0.8, upper: yes}
+    - {name: Town,     tags: place=town,   size: 12.5, bold: yes, spacing: 0.6, place: over, priority: 9.9, halo: 0.8, upper: yes}
+    - {name: Suburb,   tags: place=suburb, size: 8, bold: yes, spacing: 0.6, place: over, priority: 9.6, halo: 0.8, upper: yes}
+    - {name: Quarter,  tags: place=quarter, size: 7, bold: yes, spacing: 0.6, place: over, priority: 9.3, halo: 0.8}
+    - {name: Neighbourhood, tags: place=neighbourhood, size: 7, bold: yes, spacing: 0.6, place: over, priority: 9.3, halo: 0.8}
+    - {name: Locality, tags: place=locality, size: 7, bold: yes, spacing: 0.6, place: over, priority: 9.3, halo: 0.8, colour: "#4a4a4a"}
+    - {name: Archipelago, tags: place=archipelago, size: 9, italic: yes, spacing: 0.6, place: over, priority: 9.3, halo: 0.8}
+    - {name: Island,   tags: place=island|islet, size: 7, italic: yes, spacing: 0.6, place: over, priority: 9.3, halo: 0.8}
+    - {name: Ocean,    tags: place=sea|ocean, size: 26, font: serif, italic: yes, colour: water text, place: over, priority: 8, halo: 0.8}
+    - {name: Strait,   tags: natural=strait, size: 10, exceptions: {Leonida Straits: 20}, font: serif, italic: yes, colour: water text, place: over, priority: 8, halo: 0.8}
+    - {name: Bay,      tags: natural=bay, size: 10, font: serif, italic: yes, colour: water text, place: over, priority: 8, halo: 0.8}
+    - {name: Peak,     tags: natural=peak|volcano, size: 7.5, bold: yes, colour: "#6b3410", second line: ele, place: around, distance: 1.8, priority: 9, halo: 0.8}
+    - {name: Others,   others: yes, size: 5.5, place: around, distance: 2.2, priority: 5, halo: 0.8}
+  areas:
+    - {name: Island,   tags: place=island|islet natural=coastline, size: [6.5, 15], font: serif, italic: yes, place: inside, priority: 8, halo: 0.7}
+    - {name: Water,    tags: natural=water, size: [6.5, 17], font: serif, italic: yes, colour: water text, place: inside, priority: 9, halo: 0.7}
+    - {name: Others,   others: yes, size: 5.5, place: around, distance: 2.2, priority: 4, halo: 0.7}
+  lines:
+    - {name: Interstate shield, tags: network=US:I,  text: ref, size: 5.5, bold: yes, colour: "#ffffff", shield: {fill: "#1f4fa0", edge: "#ffffff"}, priority: 7, repeat: 90}
+    - {name: US route shield,   tags: network=US:US, text: ref, size: 5.5, bold: yes, colour: "#000000", shield: {fill: "#ffffff", edge: "#000000"}, priority: 7, repeat: 90}
+    - {name: Other road number, tags: highway=*, unless: "network=US:I|US:US", text: ref, size: 5.5, bold: yes, colour: "#000000", shield: {fill: "#fff6b0", edge: "#555555"}, priority: 7, repeat: 90}
+    - {name: Road name,     tags: highway=*,  size: 5.5, place: along, priority: 5, repeat: 120, halo: 0.7}
+    - {name: Waterway name, tags: waterway=*, size: 7.5, font: serif, italic: yes, colour: water text, place: along, priority: 5, repeat: 150, halo: 0.7}
+
+# ---------------------------------------------------------------- relief (made by relief.py)
+relief:
+  contours:
+    colour: "#b17158"
+    index: {name: "Contour, every 25 m", every: 25, width: 0.22, opacity: 0.9}
+    others: {name: "Contour, every 5 m", width: 0.09, opacity: 0.75}
+    shortest: 150                    # metres; leaves out tiny rings
+    label: {size: 5, colour: "#9a5a3f", halo: 0.4, repeat: 70, shortest: 800}
+  # brightness of the hillshade (0 dark, 180 flat ground, 255 bright): colour, opacity
+  hillshade:
+    20: ["#3e3446", 0.69]
+    120: ["#483e50", 0.33]
+    176: ["#50465a", 0]
+    255: ["#ffffff", 0]
+
+# ---------------------------------------------------------------- the sheet, millimetres
+poster:
+  page: [594, 841]                   # A1
+  scale: 25000
+  centre: [-3581, 569]               # game metres
+  map: {x: 22, y: 22, width: 550, height: 730}
+  grid: {every: 1000, false origin: 16384, colour: "#4a78b8", opacity: 0.55, width: 0.12}
+  title: {text: LEONIDA, x: 22, y: 764, size: 54, colour: "#c8102e"}
+  subtitle: {text: "1:25 000   ·   1 cm = 250 m   ·   grid 1 km", x: 22, y: 786, size: 12}
+  scale bar: {x: 21, y: 794}
+  legend: {x: 200, y: 761, columns: 6, size: 8.5}
+  credits:
+    x: 22
+    y: 810
+    size: 6.5
+    text: |-
+      Map data: Benoît Allard, Leonida Map (CC BY 4.0), including GTA VI Landmarks Data (CC BY 4.0), map.gtadb.org. Place names, shops and relief: GTADB and gtageolib (CC BY 4.0). Icons: Maki, Temaki (CC0).
+      Unofficial fan project, not affiliated with Rockstar Games or Take-Two. Not for sale.
+
+# ---------------------------------------------------------------- reading leonida.osm
+import:
+  # A closed way with one of these is an area. Any other closed way is a line that ends where
+  # it started, like a roundabout. area=yes and area=no on the way itself decide first.
+  area tags: >-
+    aeroway amenity area:aeroway boundary building geological golf historic landuse leisure man_made
+    military natural office place police shop sport tomb tourism water wetland
+    power=substation power=plant barrier=toll_booth highway=platform public_transport=platform
+    railway=platform waterway=riverbank waterway=dam waterway=dock
+  # mapper's notes: ignored
+  notes: created_by source note todo fixme FIXME odbl
+  # they describe a thing but don't say what it is: never listed as "not styled"
+  details: >-
+    access area bridge cuisine ele junction layer link material name network oneway operator ref
+    surface tunnel type water
