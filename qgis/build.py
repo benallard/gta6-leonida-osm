@@ -44,7 +44,7 @@ AREA_KEYS = ["aeroway", "amenity", "area:aeroway", "boundary", "building", "geol
 NOTES = {"created_by", "source", "note", "todo", "fixme", "FIXME", "odbl"}
 
 # These describe a feature but don't say what it is: never reported as "not styled".
-DETAILS = {"access", "bridge", "cuisine", "ele", "junction", "layer", "link", "material", "name",
+DETAILS = {"access", "area", "bridge", "cuisine", "ele", "junction", "layer", "link", "material", "name",
            "network", "oneway", "operator", "ref", "surface", "tunnel", "type", "water"}
 
 # Columns leonida.qgz relies on even while nobody uses the tag yet.
@@ -77,6 +77,8 @@ def gdal_env(ogr):
 
 
 def is_area(tags):
+    if tags.get("area") == "no":        # GDAL makes it a line, whatever the other tags
+        return False
     return tags.get("area") == "yes" or any(
         (tags.get(k.split("=")[0]) == k.split("=")[1]) if "=" in k else k in tags for k in AREA_KEYS)
 
