@@ -323,7 +323,7 @@ points:
     size: 0.8
     outline: {colour: "#5b5566", width: 0.15}
   - name: Too small for this scale
-    tags: barrier=entrance|gate|lift_gate aeroway=aircraft_crossing ford=yes railway=crossing|level_crossing
+    tags: barrier=entrance|gate|lift_gate aeroway=aircraft_crossing ford=yes railway=crossing|level_crossing aeroway=threshold
     hidden: yes
 
 # ---------------------------------------------------------------- names
