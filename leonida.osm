@@ -55732,6 +55732,15 @@
   <node id='-820028407' action='modify' lat='-0.04915951945' lon='-0.03541991249' />
   <node id='-820028408' action='modify' lat='-0.04920109368' lon='-0.03535688058' />
   <node id='-820028409' action='modify' lat='-0.04917829491' lon='-0.03531128302' />
+  <node id='-820028572' action='modify' lat='0.03378510548' lon='-0.00109166175' />
+  <node id='-820028573' action='modify' lat='0.03401041099' lon='-0.00164687902' />
+  <node id='-820028574' action='modify' lat='0.03397822449' lon='-0.00176757842' />
+  <node id='-820028575' action='modify' lat='0.03379583431' lon='-0.00186413795' />
+  <node id='-820028576' action='modify' lat='0.03377705885' lon='-0.00193655759' />
+  <node id='-820028577' action='modify' lat='0.03330499014' lon='-0.00216722757' />
+  <node id='-820028578' action='modify' lat='0.03320843064' lon='-0.00212967664' />
+  <node id='-820028579' action='modify' lat='0.03300458279' lon='-0.00223160058' />
+  <node id='-820028580' action='modify' lat='0.03269076438' lon='-0.00156641275' />
   <way id='-654' action='modify'>
     <nd ref='-26194' />
     <nd ref='-26195' />
@@ -119702,6 +119711,20 @@
     <nd ref='-820028373' />
     <tag k='natural' v='coastline' />
     <tag k='place' v='islet' />
+  </way>
+  <way id='-130618' action='modify'>
+    <nd ref='-820028572' />
+    <nd ref='-820028573' />
+    <nd ref='-820028574' />
+    <nd ref='-820028575' />
+    <nd ref='-820028576' />
+    <nd ref='-820028577' />
+    <nd ref='-820028578' />
+    <nd ref='-820028579' />
+    <nd ref='-820028580' />
+    <nd ref='-820028572' />
+    <tag k='leisure' v='track' />
+    <tag k='sport' v='karting' />
   </way>
   <relation id='-60' action='modify'>
     <member type='way' ref='-3736' role='outer' />
