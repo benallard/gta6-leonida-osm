@@ -222,7 +222,7 @@ def make_project(style):
             s.setSvgFillColor(colour(p["colour"]))
             s.setSvgStrokeColor(colour(p["colour"]))
             s.setSubSymbol(no_line())
-            s.setRenderingPass(level)
+            s.setRenderingPass(p.get("level", level))
             parts.append(s)
         if "hatch" in e:
             h = e["hatch"]

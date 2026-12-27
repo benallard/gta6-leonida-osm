@@ -24,7 +24,7 @@ fonts:
 
 # ---------------------------------------------------------------- areas
 # outline         with its own level it is drawn there, so other areas can't hide it
-# pattern         an SVG from patterns/
+# pattern         an SVG from patterns/, with its own optional level
 # only on: Land   cuts off what is drawn beyond the shore
 areas:
   - name: Land
@@ -86,12 +86,12 @@ areas:
     fill: "#dcd6cf"
     only on: Land
   - name: Golf course
-    tags: leisure=golf_course|miniature_golf golf=driving_range
+    tags: leisure=golf_course|miniature_golf
     level: 6
     fill: "#e4f2ca"
     only on: Land
   - name: Fairway
-    tags: golf=fairway
+    tags: golf=fairway|driving_range
     level: 7
     fill: "#cbe6a6"
   - name: Green, tee
@@ -102,6 +102,10 @@ areas:
     tags: golf=bunker
     level: 9
     fill: "#f5dc8c"
+  - name: Tree Groups # Only in the golf course for now.
+    tags: natural=tree_group
+    level: 10
+    fill: "#4f8a55"
   - name: Airfield, apron
     tags: aeroway=aerodrome|airstrip|apron|helipad
     level: 10
@@ -133,7 +137,7 @@ areas:
     fill: "#d8d3ca"
     outline: {colour: "#555555", width: 0.12}
   - name: Building
-    tags: building=* man_made=tower|lighthouse|antenna|water_tower tomb=mausoleum barrier=toll_booth
+    tags: building=* aeroway=hangar man_made=tower|lighthouse|antenna|water_tower tomb=mausoleum barrier=toll_booth
     level: 30
     fill: "#4a4442"
   - name: Military area
@@ -316,6 +320,12 @@ points:
     colour: "#ffffff"
     size: 0.9
     outline: {colour: "#000000", width: 0.1}
+  - name: Tree
+    tags: natural=tree
+    colour: "#4f8a55"
+    size: 0.8
+    outline: {colour: "#ffffff", width: 0.1}
+    legend: no
   - name: Pylon
     tags: power=tower|pole
     shape: square
