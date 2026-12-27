@@ -1711,8 +1711,8 @@
   <node id='-29188' action='modify' lat='0.03682138428' lon='-0.01671554804' />
   <node id='-29189' action='modify' lat='0.03645660393' lon='-0.01712324381' />
   <node id='-29190' action='modify' lat='0.03611328124' lon='-0.01847507715' />
-  <node id='-29191' action='modify' lat='0.03624202725' lon='-0.01969816446' />
-  <node id='-29192' action='modify' lat='0.03645660393' lon='-0.02072813272' />
+  <node id='-29191' action='modify' lat='0.03658132662' lon='-0.01964586138' />
+  <node id='-29192' action='modify' lat='0.03707351188' lon='-0.02055110693' />
   <node id='-29193' action='modify' lat='0.03761531798' lon='-0.02162935495' />
   <node id='-29194' action='modify' lat='0.03824293598' lon='-0.02252519399' />
   <node id='-29195' action='modify' lat='0.03990858739' lon='-0.02303213149' />
@@ -3567,7 +3567,7 @@
   <node id='-35785' action='modify' lat='0.01127064489' lon='-0.01758456498' />
   <node id='-35786' action='modify' lat='0.01044184232' lon='-0.01763016254' />
   <node id='-35787' action='modify' lat='0.01011997724' lon='-0.01762748033' />
-  <node id='-35788' action='modify' lat='0.0098678496' lon='-0.01759261161' />
+  <node id='-35788' action='modify' lat='0.00997916127' lon='-0.01761406928' />
   <node id='-35789' action='modify' lat='0.00920266177' lon='-0.01747459441' />
   <node id='-35790' action='modify' lat='0.00876546171' lon='-0.0173217085' />
   <node id='-35791' action='modify' lat='0.00843018559' lon='-0.01713931829' />
@@ -3611,7 +3611,7 @@
   <node id='-35846' action='modify' lat='0.01093536877' lon='-0.01764089137' />
   <node id='-35847' action='modify' lat='0.01035064721' lon='-0.01768112451' />
   <node id='-35848' action='modify' lat='0.00999391342' lon='-0.01765698463' />
-  <node id='-35849' action='modify' lat='0.00914633538' lon='-0.01749336988' />
+  <node id='-35849' action='modify' lat='0.00919327404' lon='-0.01750812203' />
   <node id='-35850' action='modify' lat='0.00880837705' lon='-0.01739412814' />
   <node id='-35851' action='modify' lat='0.00838458803' lon='-0.01716345817' />
   <node id='-35852' action='modify' lat='0.0080466297' lon='-0.01691401273' />
@@ -4193,7 +4193,7 @@
   <node id='-36506' action='modify' lat='0.04849433856' lon='-0.02144158423' />
   <node id='-36507' action='modify' lat='0.04833340608' lon='-0.02185464442' />
   <node id='-36508' action='modify' lat='0.04822075334' lon='-0.02220333159' />
-  <node id='-36509' action='modify' lat='0.04808127852' lon='-0.02280951083' />
+  <node id='-36509' action='modify' lat='0.04809200735' lon='-0.02276927769' />
   <node id='-36511' action='modify' lat='0.04788279244' lon='-0.02394408256' />
   <node id='-36512' action='modify' lat='0.04763334709' lon='-0.02510279685' />
   <node id='-36513' action='modify' lat='0.04754751643' lon='-0.02546221286' />
@@ -4246,7 +4246,7 @@
   <node id='-36560' action='modify' lat='0.04874646344' lon='-0.02101779252' />
   <node id='-36561' action='modify' lat='0.04851847575' lon='-0.02150863677' />
   <node id='-36562' action='modify' lat='0.04827171261' lon='-0.02217650682' />
-  <node id='-36563' action='modify' lat='0.04789352127' lon='-0.02409160405' />
+  <node id='-36563' action='modify' lat='0.04792302556' lon='-0.02396822244' />
   <node id='-36564' action='modify' lat='0.04764407592' lon='-0.02525300056' />
   <node id='-36565' action='modify' lat='0.04755824526' lon='-0.02558827668' />
   <node id='-36566' action='modify' lat='0.04746705019' lon='-0.02578407794' />
@@ -5224,7 +5224,7 @@
   <node id='-37929' action='modify' lat='0.05884766617' lon='-0.00533224225' />
   <node id='-37930' action='modify' lat='0.05998492218' lon='-0.00630856633' />
   <node id='-37931' action='modify' lat='0.06069302497' lon='-0.00682355046' />
-  <node id='-37932' action='modify' lat='0.06086468625' lon='-0.00719905972' />
+  <node id='-37932' action='modify' lat='0.06081707707' lon='-0.0072231996' />
   <node id='-37933' action='modify' lat='0.06120800881' lon='-0.00731707692' />
   <node id='-37934' action='modify' lat='0.06177663679' lon='-0.0069522965' />
   <node id='-37935' action='modify' lat='0.06188392509' lon='-0.00661970258' />
@@ -5287,12 +5287,12 @@
   <node id='-37995' action='modify' lat='0.07175846146' lon='-0.01681342855' />
   <node id='-37996' action='modify' lat='0.07176675532' lon='-0.01693665168' />
   <node id='-37997' action='modify' lat='0.07190623008' lon='-0.01692726395' />
-  <node id='-38000' action='modify' lat='0.06100231512' lon='-0.00724636968' />
+  <node id='-38000' action='modify' lat='0.06100499733' lon='-0.0072684979' />
   <node id='-38001' action='modify' lat='0.06100416104' lon='-0.008293401' />
-  <node id='-38002' action='modify' lat='0.06093978806' lon='-0.00908733487' />
-  <node id='-38003' action='modify' lat='0.06101488987' lon='-0.00991345525' />
-  <node id='-38004' action='modify' lat='0.06149768721' lon='-0.01080394864' />
-  <node id='-38005' action='modify' lat='0.06218433232' lon='-0.01130820394' />
+  <node id='-38002' action='modify' lat='0.06095990462' lon='-0.00909001708' />
+  <node id='-38003' action='modify' lat='0.06099477331' lon='-0.00993223071' />
+  <node id='-38004' action='modify' lat='0.06148964059' lon='-0.01077444434' />
+  <node id='-38005' action='modify' lat='0.06217092128' lon='-0.01132966161' />
   <node id='-38006' action='modify' lat='0.06225943413' lon='-0.01174808621' />
   <node id='-38014' action='modify' lat='0.06526215587' lon='-0.01679197088' />
   <node id='-38015' action='modify' lat='0.06521521725' lon='-0.01666456595' />
@@ -13490,7 +13490,7 @@
   <node id='-48972' action='modify' lat='0.04661595019' lon='-0.02425093022' />
   <node id='-48973' action='modify' lat='0.04698616908' lon='-0.02351049221' />
   <node id='-48974' action='modify' lat='0.04717286065' lon='-0.0232035585' />
-  <node id='-48975' action='modify' lat='0.04786583445' lon='-0.02212137987' />
+  <node id='-48975' action='modify' lat='0.04772635963' lon='-0.02234132101' />
   <node id='-48976' action='modify' lat='0.04812530409' lon='-0.02156130496' />
   <node id='-48977' action='modify' lat='0.0483436383' lon='-0.02099490153' />
   <node id='-48978' action='modify' lat='0.04875182834' lon='-0.02001081511' />
@@ -13776,9 +13776,9 @@
   <node id='-49454' action='modify' lat='0.06727859357' lon='-0.02029560212' />
   <node id='-49455' action='modify' lat='0.06714569453' lon='-0.0205234292' />
   <node id='-49456' action='modify' lat='0.06701912402' lon='-0.02099806895' />
-  <node id='-49457' action='modify' lat='0.06705076665' lon='-0.02143473753' />
+  <node id='-49457' action='modify' lat='0.06708027093' lon='-0.02149106392' />
   <node id='-49458' action='modify' lat='0.06720897979' lon='-0.02205493347' />
-  <node id='-49459' action='modify' lat='0.06736719293' lon='-0.02272575765' />
+  <node id='-49459' action='modify' lat='0.06737255734' lon='-0.0227096644' />
   <node id='-49460' action='modify' lat='0.06738617851' lon='-0.02297889885' />
   <node id='-49461' action='modify' lat='0.06730390768' lon='-0.02320672593' />
   <node id='-49462' action='modify' lat='0.06702545255' lon='-0.02351049537' />
@@ -17340,10 +17340,10 @@
   <node id='-53612' action='modify' lat='0.01646050954' lon='-0.06382955701' />
   <node id='-53613' action='modify' lat='0.01721676884' lon='-0.06386752819' />
   <node id='-53614' action='modify' lat='0.01746425291' lon='-0.06377629882' />
-  <node id='-53666' action='modify' lat='0.06177208607' lon='-0.02539202373' />
+  <node id='-53666' action='modify' lat='0.06172380634' lon='-0.02545505564' />
   <node id='-53667' action='modify' lat='0.06195534243' lon='-0.02520876726' />
-  <node id='-53668' action='modify' lat='0.06232918541' lon='-0.02518677649' />
-  <node id='-53669' action='modify' lat='0.06251977203' lon='-0.02501085027' />
+  <node id='-53668' action='modify' lat='0.06241767498' lon='-0.02512425318' />
+  <node id='-53669' action='modify' lat='0.06247668354' lon='-0.02500757709' />
   <node id='-53670' action='modify' lat='0.06268836788' lon='-0.02472497018' />
   <node id='-53671' action='modify' lat='0.062893615' lon='-0.02478361225' />
   <node id='-53672' action='modify' lat='0.06321614619' lon='-0.02479827277' />
@@ -17352,42 +17352,41 @@
   <node id='-53675' action='modify' lat='0.06392718085' lon='-0.02471763992' />
   <node id='-53676' action='modify' lat='0.0640957767' lon='-0.02487157536' />
   <node id='-53677' action='modify' lat='0.06438898687' lon='-0.02497419898' />
-  <node id='-53678' action='modify' lat='0.06459423398' lon='-0.02487890562' />
-  <node id='-53679' action='modify' lat='0.064623555' lon='-0.02470297941' />
-  <node id='-53680' action='modify' lat='0.06472617856' lon='-0.02464433734' />
+  <node id='-53678' action='modify' lat='0.06455941756' lon='-0.02487883106' />
+  <node id='-53679' action='modify' lat='0.06459965067' lon='-0.02472862735' />
+  <node id='-53680' action='modify' lat='0.06478204077' lon='-0.02461731568' />
   <node id='-53681' action='modify' lat='0.0648947744' lon='-0.02466632811' />
-  <node id='-53682' action='modify' lat='0.06514400304' lon='-0.0246150163' />
-  <node id='-53683' action='modify' lat='0.06531992913' lon='-0.02434379673' />
+  <node id='-53682' action='modify' lat='0.06516425531' lon='-0.02463340893' />
+  <node id='-53683' action='modify' lat='0.06535871534' lon='-0.02437457576' />
   <node id='-53684' action='modify' lat='0.06551051574' lon='-0.02410189819' />
   <node id='-53685' action='modify' lat='0.06576707463' lon='-0.0239039812' />
-  <node id='-53686' action='modify' lat='0.06601630326' lon='-0.02360344059' />
-  <node id='-53687' action='modify' lat='0.06622155037' lon='-0.02333955127' />
+  <node id='-53686' action='modify' lat='0.06597562301' lon='-0.02354577318' />
+  <node id='-53687' action='modify' lat='0.06628810015' lon='-0.02335801855' />
   <node id='-53688' action='modify' lat='0.06622888062' lon='-0.02298036859' />
-  <node id='-53689' action='modify' lat='0.06641213697' lon='-0.02268715824' />
+  <node id='-53689' action='modify' lat='0.06646244362' lon='-0.02269819513' />
   <node id='-53690' action='modify' lat='0.0665660723' lon='-0.02241593867' />
   <node id='-53691' action='modify' lat='0.06691792448' lon='-0.02216670987' />
-  <node id='-53692' action='modify' lat='0.06707919007' lon='-0.02217404013' />
+  <node id='-53692' action='modify' lat='0.06704850589' lon='-0.02211347356' />
   <node id='-53693' action='modify' lat='0.06745303301' lon='-0.02211539806' />
-  <node id='-53694' action='modify' lat='0.06776823391' lon='-0.02188082978' />
+  <node id='-53694' action='modify' lat='0.0676882123' lon='-0.02187878028' />
   <node id='-53695' action='modify' lat='0.06822270964' lon='-0.0216096102' />
   <node id='-53696' action='modify' lat='0.06855257105' lon='-0.02128707882' />
-  <node id='-53697' action='modify' lat='0.06858922232' lon='-0.02081794225'>
+  <node id='-53697' action='modify' lat='0.06854920078' lon='-0.02079919115'>
     <tag k='waterway' v='waterfall' />
   </node>
   <node id='-53698' action='modify' lat='0.06865036329' lon='-0.02044429901'>
     <tag k='waterway' v='waterfall' />
   </node>
-  <node id='-53699' action='modify' lat='0.0688751022' lon='-0.01970374292' />
+  <node id='-53699' action='modify' lat='0.06891398094' lon='-0.01972764865' />
   <node id='-53700' action='modify' lat='0.06892641398' lon='-0.01916863403' />
-  <node id='-53701' action='modify' lat='0.06891175347' lon='-0.01862619488' />
-  <node id='-53702' action='modify' lat='0.06891908372' lon='-0.01828167272' />
-  <node id='-53703' action='modify' lat='0.06899971651' lon='-0.01822303065' />
+  <node id='-53701' action='modify' lat='0.06874545663' lon='-0.01850549547' />
+  <node id='-53703' action='modify' lat='0.06895287295' lon='-0.01818001404' />
   <node id='-53704' action='modify' lat='0.06946885273' lon='-0.01803977418' />
   <node id='-53705' action='modify' lat='0.06954215526' lon='-0.01796647159' />
   <node id='-53706' action='modify' lat='0.06960812755' lon='-0.01771724279' />
   <node id='-53707' action='modify' lat='0.06946885273' lon='-0.01748267451' />
   <node id='-53708' action='modify' lat='0.06935156868' lon='-0.01721145494' />
-  <node id='-53709' action='modify' lat='0.069505504' lon='-0.01702086821' />
+  <node id='-53709' action='modify' lat='0.06950004319' lon='-0.01697838441' />
   <node id='-53710' action='modify' lat='0.06967409983' lon='-0.01704285898' />
   <node id='-53711' action='modify' lat='0.06990133768' lon='-0.01713815235' />
   <node id='-53712' action='modify' lat='0.07015056629' lon='-0.01713082209' />
@@ -17450,10 +17449,7 @@
   <node id='-53771' action='modify' lat='0.04837237558' lon='-0.0239003124' />
   <node id='-53772' action='modify' lat='0.04820377969' lon='-0.02379768878' />
   <node id='-53773' action='modify' lat='0.04811581662' lon='-0.02366207899' />
-  <node id='-53774' action='modify' lat='0.04780794586' lon='-0.0232515845' />
-  <node id='-53775' action='modify' lat='0.04766500586' lon='-0.02305366752' />
-  <node id='-53776' action='modify' lat='0.04755138689' lon='-0.0229143926' />
-  <node id='-53777' action='modify' lat='0.04711684978' lon='-0.02261224718' />
+  <node id='-53777' action='modify' lat='0.0478517748' lon='-0.02330962152' />
   <node id='-53779' action='modify' lat='0.04200238636' lon='-0.01356831632' />
   <node id='-53780' action='modify' lat='0.0417238366' lon='-0.01256407087' />
   <node id='-53781' action='modify' lat='0.04154058018' lon='-0.01172842137' />
@@ -17474,7 +17470,7 @@
   <node id='-53796' action='modify' lat='0.02879326259' lon='0.00079166062' />
   <node id='-53797' action='modify' lat='0.02786785234' lon='0.00160028283' />
   <node id='-53806' action='modify' lat='0.03756758087' lon='-0.02104518028' />
-  <node id='-53807' action='modify' lat='0.0370964375' lon='-0.02122578116' />
+  <node id='-53807' action='modify' lat='0.03736465834' lon='-0.02104875537' />
   <node id='-53808' action='modify' lat='0.03643872125' lon='-0.0216096102' />
   <node id='-53809' action='modify' lat='0.03592560324' lon='-0.02179286667' />
   <node id='-53810' action='modify' lat='0.03485538566' lon='-0.02204209547' />
@@ -17497,7 +17493,7 @@
   <node id='-53827' action='modify' lat='0.01013775516' lon='-0.02286308445' />
   <node id='-53828' action='modify' lat='0.00881782024' lon='-0.02148486205' />
   <node id='-53831' action='modify' lat='0.03681256437' lon='-0.01916130377' />
-  <node id='-53832' action='modify' lat='0.03619463666' lon='-0.01924795378' />
+  <node id='-53832' action='modify' lat='0.03650577284' lon='-0.01920906175' />
   <node id='-53833' action='modify' lat='0.03522922879' lon='-0.01943252335' />
   <node id='-53834' action='modify' lat='0.03459882665' lon='-0.01952048645' />
   <node id='-53835' action='modify' lat='0.03394643374' lon='-0.01954247723' />
@@ -20000,8 +19996,8 @@
   <node id='-57834' action='modify' lat='0.00817537841' lon='-0.01790106833' />
   <node id='-57835' action='modify' lat='0.00840068397' lon='-0.0177133137' />
   <node id='-57836' action='modify' lat='0.00860989627' lon='-0.01766503394' />
-  <node id='-57837' action='modify' lat='0.00924289759' lon='-0.01780450881' />
-  <node id='-57838' action='modify' lat='0.01044989163' lon='-0.01797617018' />
+  <node id='-57837' action='modify' lat='0.00906989511' lon='-0.01776829899' />
+  <node id='-57838' action='modify' lat='0.01034796769' lon='-0.01799360454' />
   <node id='-57839' action='modify' lat='0.01123309665' lon='-0.01821756899' />
   <node id='-57840' action='modify' lat='0.01173198751' lon='-0.01845360339' />
   <node id='-57841' action='modify' lat='0.01225770047' lon='-0.01893640101' />
@@ -23044,7 +23040,7 @@
   <node id='-62878' action='modify' lat='0.0076247652' lon='-0.02439410118' />
   <node id='-62879' action='modify' lat='0.00728335797' lon='-0.02423257518' />
   <node id='-62880' action='modify' lat='0.00698600329' lon='-0.02394623363' />
-  <node id='-62881' action='modify' lat='0.00645003064' lon='-0.02330747171' />
+  <node id='-62881' action='modify' lat='0.00649026377' lon='-0.02336648031' />
   <node id='-62882' action='modify' lat='0.00555429554' lon='-0.02231261837' />
   <node id='-62883' action='modify' lat='0.00517617785' lon='-0.02202260577' />
   <node id='-62884' action='modify' lat='0.00464387625' lon='-0.02173259318' />
@@ -26215,7 +26211,7 @@
   <node id='-82222' action='modify' lat='0.00316181455' lon='-0.01020486085' />
   <node id='-82223' action='modify' lat='0.00498866355' lon='-0.01190999821' />
   <node id='-82224' action='modify' lat='0.00559680111' lon='-0.01238730306' />
-  <node id='-82225' action='modify' lat='0.00663330861' lon='-0.01327237494' />
+  <node id='-82225' action='modify' lat='0.00661453315' lon='-0.0131999553' />
   <node id='-82226' action='modify' lat='0.00716040151' lon='-0.01326949466' />
   <node id='-82227' action='modify' lat='0.00751755735' lon='-0.01316580425' />
   <node id='-82228' action='modify' lat='0.00264698854' lon='-0.01009829638' />
@@ -28976,8 +28972,8 @@
   <node id='-86111' action='modify' lat='0.02021099091' lon='-0.04785024531' />
   <node id='-86112' action='modify' lat='0.02001225098' lon='-0.04781280155' />
   <node id='-86113' action='modify' lat='0.01989584555' lon='-0.04779039625' />
-  <node id='-86121' action='modify' lat='0.0228234158' lon='-0.01725293733' />
-  <node id='-86122' action='modify' lat='0.02277733118' lon='-0.01743727583' />
+  <node id='-86121' action='modify' lat='0.02280732255' lon='-0.01721270419' />
+  <node id='-86122' action='modify' lat='0.02280147106' lon='-0.01740508932' />
   <node id='-86123' action='modify' lat='0.02201117434' lon='-0.01781171341' />
   <node id='-86124' action='modify' lat='0.02189596279' lon='-0.01795572786' />
   <node id='-86125' action='modify' lat='0.0219190051' lon='-0.01814582694' />
@@ -29042,7 +29038,6 @@
   <node id='-86194' action='modify' lat='0.01297282477' lon='-0.01388587652' />
   <node id='-86195' action='modify' lat='0.01174582165' lon='-0.01555356389' />
   <node id='-86196' action='modify' lat='0.01071755847' lon='-0.01707435653' />
-  <node id='-86197' action='modify' lat='0.01016292096' lon='-0.01793535658' />
   <node id='-86198' action='modify' lat='0.01003781026' lon='-0.01823799331' />
   <node id='-86199' action='modify' lat='0.00988803523' lon='-0.01885437517' />
   <node id='-86200' action='modify' lat='0.00979586598' lon='-0.01942467241' />
@@ -47114,8 +47109,9 @@
     <tag k='shop' v='tattoo' />
     <tag k='source' v='GTADB' />
   </node>
-  <node id='-820004187' action='modify' lat='0.03355521805' lon='-0.02046281369'>
+  <node id='-820004187' action='modify' lat='0.03351364382' lon='-0.02037295969'>
     <tag k='name' v='Ambrosia' />
+    <tag k='public_transport' v='station' />
     <tag k='railway' v='station' />
     <tag k='source' v='GTADB' />
   </node>
@@ -61319,6 +61315,993 @@
     <tag k='ele' v='23' />
     <tag k='natural' v='peak' />
   </node>
+  <node id='-820038740' action='modify' lat='0.06184100172' lon='-0.00927508146' />
+  <node id='-820038764' action='modify' lat='0.06034432994' lon='-0.00976056129' />
+  <node id='-820038786' action='modify' lat='0.06038188085' lon='-0.00995368034' />
+  <node id='-820038811' action='modify' lat='0.0611516744' lon='-0.00865817338' />
+  <node id='-820038837' action='modify' lat='0.06074666107' lon='-0.00865549117' />
+  <node id='-820038864' action='modify' lat='0.06078689418' lon='-0.00798762113' />
+  <node id='-820038887' action='modify' lat='0.06121336517' lon='-0.00768989593' />
+  <node id='-820038898' action='modify' lat='0.06119190752' lon='-0.00763356954' />
+  <node id='-820038941' action='modify' lat='0.06077348315' lon='-0.00793129474' />
+  <node id='-820038944' action='modify' lat='0.06113021674' lon='-0.00740558177' />
+  <node id='-820038945' action='modify' lat='0.06106047935' lon='-0.00759065419' />
+  <node id='-820038946' action='modify' lat='0.06106316156' lon='-0.00788569719' />
+  <node id='-820038947' action='modify' lat='0.06106584376' lon='-0.00823438436' />
+  <node id='-820038948' action='modify' lat='0.06106584376' lon='-0.0083658126' />
+  <node id='-820038949' action='modify' lat='0.06109266584' lon='-0.00843823224' />
+  <node id='-820038950' action='modify' lat='0.06104706831' lon='-0.00852674514' />
+  <node id='-820038951' action='modify' lat='0.06102292844' lon='-0.00876814395' />
+  <node id='-820038952' action='modify' lat='0.06106316156' lon='-0.00883251697' />
+  <node id='-820038953' action='modify' lat='0.06105243273' lon='-0.00897735626' />
+  <node id='-820038954' action='modify' lat='0.0609880584' lon='-0.00917181507' />
+  <node id='-820038955' action='modify' lat='0.06100549208' lon='-0.00991948016' />
+  <node id='-820038956' action='modify' lat='0.06149834771' lon='-0.01075767048' />
+  <node id='-820038958' action='modify' lat='0.06218298116' lon='-0.01132227547' />
+  <node id='-820038959' action='modify' lat='0.06223595476' lon='-0.01162737675' />
+  <node id='-820038960' action='modify' lat='0.06230569215' lon='-0.01169242032' />
+  <node id='-820038961' action='modify' lat='0.06230837436' lon='-0.01172326572' />
+  <node id='-820038962' action='modify' lat='0.06228222284' lon='-0.01174137063' />
+  <node id='-820038963' action='modify' lat='0.06223662531' lon='-0.01175478168' />
+  <node id='-820038964' action='modify' lat='0.06219438054' lon='-0.0117460645' />
+  <node id='-820038965' action='modify' lat='0.06216688792' lon='-0.01172795959' />
+  <node id='-820038966' action='modify' lat='0.06220980323' lon='-0.0116407878' />
+  <node id='-820038967' action='modify' lat='0.06216353516' lon='-0.01133501597' />
+  <node id='-820038968' action='modify' lat='0.06147823115' lon='-0.01078851588' />
+  <node id='-820038969' action='modify' lat='0.06098068166' lon='-0.00993758507' />
+  <node id='-820038970' action='modify' lat='0.06094983628' lon='-0.00918522544' />
+  <node id='-820038971' action='modify' lat='0.06087540502' lon='-0.00908732481' />
+  <node id='-820038972' action='modify' lat='0.0608686995' lon='-0.00892371006' />
+  <node id='-820038973' action='modify' lat='0.06091094427' lon='-0.00880166955' />
+  <node id='-820038974' action='modify' lat='0.06090155654' lon='-0.00874400206' />
+  <node id='-820038975' action='modify' lat='0.06091027372' lon='-0.00851132043' />
+  <node id='-820038976' action='modify' lat='0.06089686268' lon='-0.00796750255' />
+  <node id='-820038977' action='modify' lat='0.06086802895' lon='-0.00774823196' />
+  <node id='-820038978' action='modify' lat='0.06085931177' lon='-0.00754706629' />
+  <node id='-820039015' action='modify' lat='0.06222589715' lon='-0.01164347067' />
+  <node id='-820039053' action='modify' lat='0.06843923163' lon='-0.02148449689' />
+  <node id='-820039094' action='modify' lat='0.06881205842' lon='-0.01830607921' />
+  <node id='-820039095' action='modify' lat='0.07016657297' lon='-0.01633465558' />
+  <node id='-820039096' action='modify' lat='0.07026313243' lon='-0.01659482986' />
+  <node id='-820039097' action='modify' lat='0.07037846733' lon='-0.01687377959' />
+  <node id='-820039098' action='modify' lat='0.07032214098' lon='-0.01702666551' />
+  <node id='-820039099' action='modify' lat='0.07017193739' lon='-0.01721978456' />
+  <node id='-820039100' action='modify' lat='0.06999222952' lon='-0.01730025083' />
+  <node id='-820039101' action='modify' lat='0.06980447503' lon='-0.01716882259' />
+  <node id='-820039102' action='modify' lat='0.0696810935' lon='-0.01707226306' />
+  <node id='-820039103' action='modify' lat='0.06952016108' lon='-0.01702934772' />
+  <node id='-820039104' action='modify' lat='0.06940214397' lon='-0.01712054282' />
+  <node id='-820039105' action='modify' lat='0.06939141514' lon='-0.01723856002' />
+  <node id='-820039106' action='modify' lat='0.06943969487' lon='-0.01735657722' />
+  <node id='-820039107' action='modify' lat='0.06957648743' lon='-0.01744240791' />
+  <node id='-820039108' action='modify' lat='0.06965963585' lon='-0.01765966684' />
+  <node id='-820039109' action='modify' lat='0.06968377571' lon='-0.01783937484' />
+  <node id='-820039110' action='modify' lat='0.06956844081' lon='-0.01804858714' />
+  <node id='-820039111' action='modify' lat='0.06944774149' lon='-0.01818001539' />
+  <node id='-820039112' action='modify' lat='0.06920366065' lon='-0.01825243503' />
+  <node id='-820039113' action='modify' lat='0.06895957981' lon='-0.01828730375' />
+  <node id='-820039114' action='modify' lat='0.06884692711' lon='-0.01834631234' />
+  <node id='-820039115' action='modify' lat='0.06893007553' lon='-0.01862794429' />
+  <node id='-820039116' action='modify' lat='0.06904541043' lon='-0.01881301671' />
+  <node id='-820039117' action='modify' lat='0.06900517733' lon='-0.01901150018' />
+  <node id='-820039118' action='modify' lat='0.06902663498' lon='-0.01935482293' />
+  <node id='-820039119' action='modify' lat='0.06897835526' lon='-0.01966595918' />
+  <node id='-820039120' action='modify' lat='0.06885497373' lon='-0.01994222671' />
+  <node id='-820039121' action='modify' lat='0.06869403996' lon='-0.02009511128' />
+  <node id='-820039122' action='modify' lat='0.06876377735' lon='-0.02020776406' />
+  <node id='-820039123' action='modify' lat='0.06876109514' lon='-0.02031237021' />
+  <node id='-820039124' action='modify' lat='0.06872086203' lon='-0.02043441072' />
+  <node id='-820039125' action='modify' lat='0.06866721789' lon='-0.02048000827' />
+  <node id='-820039126' action='modify' lat='0.06866185348' lon='-0.02059131995' />
+  <node id='-820039127' action='modify' lat='0.0686712412' lon='-0.02070397273' />
+  <node id='-820039128' action='modify' lat='0.06864307803' lon='-0.02074822918' />
+  <node id='-820039129' action='modify' lat='0.06858138727' lon='-0.02076566353' />
+  <node id='-820039130' action='modify' lat='0.06856127071' lon='-0.02086490527' />
+  <node id='-820039131' action='modify' lat='0.06860284492' lon='-0.02100706235' />
+  <node id='-820039132' action='modify' lat='0.06863905472' lon='-0.02107814088' />
+  <node id='-820039133' action='modify' lat='0.06860955044' lon='-0.02117872372' />
+  <node id='-820039134' action='modify' lat='0.06858406947' lon='-0.02122700348' />
+  <node id='-820039135' action='modify' lat='0.06857334065' lon='-0.02139598265' />
+  <node id='-820039136' action='modify' lat='0.06850092105' lon='-0.02148851886' />
+  <node id='-820039137' action='modify' lat='0.06838558615' lon='-0.02158105507' />
+  <node id='-820039138' action='modify' lat='0.06819112613' lon='-0.02170041338' />
+  <node id='-820039139' action='modify' lat='0.06805165136' lon='-0.02175808087' />
+  <node id='-820039140' action='modify' lat='0.06793095204' lon='-0.02184659377' />
+  <node id='-820039141' action='modify' lat='0.06786523797' lon='-0.02184525266' />
+  <node id='-820039142' action='modify' lat='0.06778074844' lon='-0.02190292016' />
+  <node id='-820039143' action='modify' lat='0.06767614236' lon='-0.02194315329' />
+  <node id='-820039144' action='modify' lat='0.06752459766' lon='-0.02211883798' />
+  <node id='-820039145' action='modify' lat='0.06744413145' lon='-0.02213224903' />
+  <node id='-820039146' action='modify' lat='0.06739316951' lon='-0.02219930425' />
+  <node id='-820039147' action='modify' lat='0.06736232413' lon='-0.02219930425' />
+  <node id='-820039148' action='modify' lat='0.06732343212' lon='-0.02223417297' />
+  <node id='-820039149' action='modify' lat='0.0672013917' lon='-0.02222210303' />
+  <node id='-820039150' action='modify' lat='0.06711958438' lon='-0.02214566007' />
+  <node id='-820039153' action='modify' lat='0.06703308253' lon='-0.02214700051' />
+  <node id='-820039154' action='modify' lat='0.06699486107' lon='-0.02215839989' />
+  <node id='-820039155' action='modify' lat='0.06696133348' lon='-0.02219528027' />
+  <node id='-820039156' action='modify' lat='0.06694658134' lon='-0.02224490114' />
+  <node id='-820039157' action='modify' lat='0.06690098382' lon='-0.02234548397' />
+  <node id='-820039158' action='modify' lat='0.06685136366' lon='-0.02242460981' />
+  <node id='-820039159' action='modify' lat='0.06673066434' lon='-0.02241119877' />
+  <node id='-820039160' action='modify' lat='0.06663410488' lon='-0.02240717545' />
+  <node id='-820039161' action='modify' lat='0.06657107301' lon='-0.02244606748' />
+  <node id='-820039162' action='modify' lat='0.06650267672' lon='-0.02248361841' />
+  <node id='-820039163' action='modify' lat='0.06648256017' lon='-0.02252787486' />
+  <node id='-820039164' action='modify' lat='0.06650670004' lon='-0.02262577549' />
+  <node id='-820039165' action='modify' lat='0.066493289' lon='-0.02271294728' />
+  <node id='-820039166' action='modify' lat='0.06643562154' lon='-0.02282023564' />
+  <node id='-820039167' action='modify' lat='0.06634174429' lon='-0.0228966786' />
+  <node id='-820039168' action='modify' lat='0.06625993697' lon='-0.02299323812' />
+  <node id='-820039169' action='modify' lat='0.0662331149' lon='-0.02308845654' />
+  <node id='-820039170' action='modify' lat='0.06625591366' lon='-0.02318367496' />
+  <node id='-820039171' action='modify' lat='0.06631492222' lon='-0.0232547535' />
+  <node id='-820039172' action='modify' lat='0.06635783753' lon='-0.0233741118' />
+  <node id='-820039173' action='modify' lat='0.06626664249' lon='-0.0234626247' />
+  <node id='-820039174' action='modify' lat='0.06609095792' lon='-0.02353504434' />
+  <node id='-820039175' action='modify' lat='0.06601585611' lon='-0.02357125416' />
+  <node id='-820039176' action='modify' lat='0.06592600217' lon='-0.02375498548' />
+  <node id='-820039177' action='modify' lat='0.06584955926' lon='-0.02389043704' />
+  <node id='-820039178' action='modify' lat='0.06577177525' lon='-0.02396419778' />
+  <node id='-820039179' action='modify' lat='0.06560816061' lon='-0.02407550946' />
+  <node id='-820039180' action='modify' lat='0.06549684901' lon='-0.02424314752' />
+  <node id='-820039181' action='modify' lat='0.06533457547' lon='-0.02446845308' />
+  <node id='-820039182' action='modify' lat='0.06520582952' lon='-0.02465620771' />
+  <node id='-820039183' action='modify' lat='0.06510658785' lon='-0.024711193' />
+  <node id='-820039184' action='modify' lat='0.06498454742' lon='-0.02472058073' />
+  <node id='-820039185' action='modify' lat='0.06487189471' lon='-0.02468973532' />
+  <node id='-820039186' action='modify' lat='0.06478740519' lon='-0.0246521844' />
+  <node id='-820039187' action='modify' lat='0.0646841402' lon='-0.02464413777' />
+  <node id='-820039188' action='modify' lat='0.0646452482' lon='-0.02466425434' />
+  <node id='-820039189' action='modify' lat='0.06461440281' lon='-0.02480641142' />
+  <node id='-820039190' action='modify' lat='0.06457685191' lon='-0.02489760652' />
+  <node id='-820039191' action='modify' lat='0.06450711452' lon='-0.0249794139' />
+  <node id='-820039192' action='modify' lat='0.06441860168' lon='-0.02500355378' />
+  <node id='-820039193' action='modify' lat='0.064280468' lon='-0.02499684826' />
+  <node id='-820039194' action='modify' lat='0.06414903984' lon='-0.02491504088' />
+  <node id='-820039195' action='modify' lat='0.0640243172' lon='-0.02485737339' />
+  <node id='-820039196' action='modify' lat='0.06393982767' lon='-0.0247715427' />
+  <node id='-820039197' action='modify' lat='0.06387143138' lon='-0.02475008503' />
+  <node id='-820039198' action='modify' lat='0.06377621302' lon='-0.02479300037' />
+  <node id='-820039199' action='modify' lat='0.06364210266' lon='-0.02486542001' />
+  <node id='-820039200' action='modify' lat='0.06350128677' lon='-0.02492576972' />
+  <node id='-820039201' action='modify' lat='0.06339668068' lon='-0.02496197954' />
+  <node id='-820039202' action='modify' lat='0.06326793473' lon='-0.02489894763' />
+  <node id='-820039203' action='modify' lat='0.06319685623' lon='-0.02481043473' />
+  <node id='-820039204' action='modify' lat='0.06314455319' lon='-0.02479970589' />
+  <node id='-820039205' action='modify' lat='0.06293668211' lon='-0.02483457461' />
+  <node id='-820039206' action='modify' lat='0.06283207603' lon='-0.02481982246' />
+  <node id='-820039207' action='modify' lat='0.06274758649' lon='-0.02476751938' />
+  <node id='-820039208' action='modify' lat='0.06268321351' lon='-0.02480372921' />
+  <node id='-820039209' action='modify' lat='0.06263895709' lon='-0.02486676112' />
+  <node id='-820039210' action='modify' lat='0.06261884054' lon='-0.02493649855' />
+  <node id='-820039211' action='modify' lat='0.06260006509' lon='-0.02497673169' />
+  <node id='-820039212' action='modify' lat='0.0624968001' lon='-0.02501294151' />
+  <node id='-820039213' action='modify' lat='0.06245522588' lon='-0.02513766423' />
+  <node id='-820039214' action='modify' lat='0.06235598421' lon='-0.02517119184' />
+  <node id='-820039215' action='modify' lat='0.06226881247' lon='-0.02522349492' />
+  <node id='-820039216' action='modify' lat='0.06219505176' lon='-0.02523690596' />
+  <node id='-820039217' action='modify' lat='0.06214543093' lon='-0.02521544829' />
+  <node id='-820039218' action='modify' lat='0.06200595614' lon='-0.02523020044' />
+  <node id='-820039219' action='modify' lat='0.06194024206' lon='-0.02525568143' />
+  <node id='-820039220' action='modify' lat='0.06186111694' lon='-0.02535358205' />
+  <node id='-820039221' action='modify' lat='0.06174309981' lon='-0.02547025815' />
+  <node id='-820039222' action='modify' lat='0.06171091332' lon='-0.02544343606' />
+  <node id='-820039223' action='modify' lat='0.06183965928' lon='-0.02530530229' />
+  <node id='-820039224' action='modify' lat='0.06191207888' lon='-0.02519935504' />
+  <node id='-820039225' action='modify' lat='0.06198181627' lon='-0.02516314521' />
+  <node id='-820039226' action='modify' lat='0.06208105795' lon='-0.02516448632' />
+  <node id='-820039227' action='modify' lat='0.06213201989' lon='-0.0251886262' />
+  <node id='-820039228' action='modify' lat='0.06226881247' lon='-0.02516180411' />
+  <node id='-820039229' action='modify' lat='0.0623895118' lon='-0.02512157097' />
+  <node id='-820039230' action='modify' lat='0.06245388478' lon='-0.02500087157' />
+  <node id='-820039231' action='modify' lat='0.06251423445' lon='-0.02495259181' />
+  <node id='-820039232' action='modify' lat='0.06258665405' lon='-0.02490431204' />
+  <node id='-820039233' action='modify' lat='0.06262822826' lon='-0.02478361264' />
+  <node id='-820039234' action='modify' lat='0.06267248469' lon='-0.024711193' />
+  <node id='-820039235' action='modify' lat='0.06274356318' lon='-0.02468571201' />
+  <node id='-820039236' action='modify' lat='0.06280123064' lon='-0.02470582858' />
+  <node id='-820039237' action='modify' lat='0.06290717783' lon='-0.0247715427' />
+  <node id='-820039238' action='modify' lat='0.06303592379' lon='-0.02474069729' />
+  <node id='-820039239' action='modify' lat='0.06317405747' lon='-0.0247433795' />
+  <node id='-820039240' action='modify' lat='0.06326525252' lon='-0.02479031816' />
+  <node id='-820039241' action='modify' lat='0.06334169543' lon='-0.02488955989' />
+  <node id='-820039242' action='modify' lat='0.0634033862' lon='-0.02490297094' />
+  <node id='-820039243' action='modify' lat='0.06351469781' lon='-0.02485066786' />
+  <node id='-820039244' action='modify' lat='0.0636219861' lon='-0.02482652798' />
+  <node id='-820039245' action='modify' lat='0.06367160694' lon='-0.02478763595' />
+  <node id='-820039246' action='modify' lat='0.06376280199' lon='-0.02476215497' />
+  <node id='-820039247' action='modify' lat='0.06384460931' lon='-0.0246816887' />
+  <node id='-820039248' action='modify' lat='0.06397737857' lon='-0.02467632428' />
+  <node id='-820039249' action='modify' lat='0.06403638714' lon='-0.02473801509' />
+  <node id='-820039250' action='modify' lat='0.06409003128' lon='-0.02482786909' />
+  <node id='-820039251' action='modify' lat='0.06419329626' lon='-0.02489358321' />
+  <node id='-820039252' action='modify' lat='0.06433142994' lon='-0.02494454518' />
+  <node id='-820039253' action='modify' lat='0.06441591947' lon='-0.02494320408' />
+  <node id='-820039254' action='modify' lat='0.06447224583' lon='-0.02492711082' />
+  <node id='-820039255' action='modify' lat='0.06453795991' lon='-0.02485871449' />
+  <node id='-820039256' action='modify' lat='0.06457551081' lon='-0.02469778195' />
+  <node id='-820039257' action='modify' lat='0.06461842612' lon='-0.02459719911' />
+  <node id='-820039258' action='modify' lat='0.06470157455' lon='-0.02456635371' />
+  <node id='-820039259' action='modify' lat='0.06481556836' lon='-0.02458244696' />
+  <node id='-820039260' action='modify' lat='0.06496577197' lon='-0.02462536231' />
+  <node id='-820039261' action='modify' lat='0.06506635474' lon='-0.02463877335' />
+  <node id='-820039262' action='modify' lat='0.06514279765' lon='-0.02460926905' />
+  <node id='-820039263' action='modify' lat='0.06522326387' lon='-0.02452209726' />
+  <node id='-820039264' action='modify' lat='0.06531445892' lon='-0.0243866457' />
+  <node id='-820039265' action='modify' lat='0.06536273865' lon='-0.02422437206' />
+  <node id='-820039266' action='modify' lat='0.06543515824' lon='-0.02410501376' />
+  <node id='-820039267' action='modify' lat='0.06550757784' lon='-0.02404332295' />
+  <node id='-820039268' action='modify' lat='0.06562291275' lon='-0.02398967877' />
+  <node id='-820039269' action='modify' lat='0.06576641084' lon='-0.02385959163' />
+  <node id='-820039270' action='modify' lat='0.06584955926' lon='-0.02374693885' />
+  <node id='-820039271' action='modify' lat='0.06592331996' lon='-0.02355650201' />
+  <node id='-820039272' action='modify' lat='0.06598501073' lon='-0.02349481121' />
+  <node id='-820039273' action='modify' lat='0.06613789654' lon='-0.02342641488' />
+  <node id='-820039274' action='modify' lat='0.06621836276' lon='-0.02339556947' />
+  <node id='-820039275' action='modify' lat='0.06625189035' lon='-0.02328828111' />
+  <node id='-820039276' action='modify' lat='0.06620361062' lon='-0.02319172159' />
+  <node id='-820039277' action='modify' lat='0.06616605972' lon='-0.02306968108' />
+  <node id='-820039278' action='modify' lat='0.06617008303' lon='-0.02296775714' />
+  <node id='-820039279' action='modify' lat='0.06623847931' lon='-0.02290338412' />
+  <node id='-820039280' action='modify' lat='0.06636856636' lon='-0.02278402582' />
+  <node id='-820039281' action='modify' lat='0.06644635037' lon='-0.02268076077' />
+  <node id='-820039282' action='modify' lat='0.06644769148' lon='-0.0225694491' />
+  <node id='-820039283' action='modify' lat='0.06639136512' lon='-0.02250105277' />
+  <node id='-820039284' action='modify' lat='0.06645037368' lon='-0.02244472638' />
+  <node id='-820039285' action='modify' lat='0.06654693314' lon='-0.02240046993' />
+  <node id='-820039286' action='modify' lat='0.06660325949' lon='-0.02234816685' />
+  <node id='-820039287' action='modify' lat='0.06673871096' lon='-0.02233877912' />
+  <node id='-820039288' action='modify' lat='0.06683929373' lon='-0.02229184046' />
+  <node id='-820039289' action='modify' lat='0.06689696118' lon='-0.02216845885' />
+  <node id='-820039290' action='modify' lat='0.0669023256' lon='-0.02207994595' />
+  <node id='-820039291' action='modify' lat='0.06695462864' lon='-0.02201691404' />
+  <node id='-820039292' action='modify' lat='0.06700022616' lon='-0.02198740974' />
+  <node id='-820039293' action='modify' lat='0.06706057582' lon='-0.02204775944' />
+  <node id='-820039294' action='modify' lat='0.0671638408' lon='-0.02209738031' />
+  <node id='-820039295' action='modify' lat='0.06732343212' lon='-0.02209067479' />
+  <node id='-820039296' action='modify' lat='0.06747631793' lon='-0.0220356895' />
+  <node id='-820039297' action='modify' lat='0.06759165284' lon='-0.02190426126' />
+  <node id='-820039298' action='modify' lat='0.06768284788' lon='-0.02183988824' />
+  <node id='-820039299' action='modify' lat='0.0678384159' lon='-0.02170041338' />
+  <node id='-820039300' action='modify' lat='0.0679899606' lon='-0.02169504896' />
+  <node id='-820039301' action='modify' lat='0.06810797771' lon='-0.02164140478' />
+  <node id='-820039302' action='modify' lat='0.06826488683' lon='-0.02150729433' />
+  <node id='-820039303' action='modify' lat='0.06839765608' lon='-0.02145096794' />
+  <node id='-820039304' action='modify' lat='0.06847812229' lon='-0.0213503851' />
+  <node id='-820039305' action='modify' lat='0.06847812229' lon='-0.02116665378' />
+  <node id='-820039306' action='modify' lat='0.06843923029' lon='-0.02094671264' />
+  <node id='-820039307' action='modify' lat='0.0683668107' lon='-0.02086356416' />
+  <node id='-820039308' action='modify' lat='0.06842447815' lon='-0.02083674207' />
+  <node id='-820039309' action='modify' lat='0.06848885112' lon='-0.02086892858' />
+  <node id='-820039310' action='modify' lat='0.06852908423' lon='-0.02077371016' />
+  <node id='-820039311' action='modify' lat='0.06846873457' lon='-0.02070531383' />
+  <node id='-820039312' action='modify' lat='0.0683668107' lon='-0.02062887087' />
+  <node id='-820039313' action='modify' lat='0.06836546959' lon='-0.02052962914' />
+  <node id='-820039314' action='modify' lat='0.0684432536' lon='-0.02045586839' />
+  <node id='-820039315' action='modify' lat='0.06846739346' lon='-0.02035796776' />
+  <node id='-820039316' action='modify' lat='0.06844861802' lon='-0.02025872603' />
+  <node id='-820039317' action='modify' lat='0.06854249526' lon='-0.02009108797' />
+  <node id='-820039318' action='modify' lat='0.06870208659' lon='-0.01997709408' />
+  <node id='-820039319' action='modify' lat='0.06881608039' lon='-0.01982957259' />
+  <node id='-820039320' action='modify' lat='0.06885631349' lon='-0.01973837748' />
+  <node id='-820039321' action='modify' lat='0.06883619694' lon='-0.0195050253' />
+  <node id='-820039322' action='modify' lat='0.06876645956' lon='-0.01918181911' />
+  <node id='-820039323' action='modify' lat='0.06867794672' lon='-0.01869633928' />
+  <node id='-820039324' action='modify' lat='0.06867928783' lon='-0.01845225826' />
+  <node id='-820039325' action='modify' lat='0.06874768411' lon='-0.01825377479' />
+  <node id='-820039326' action='modify' lat='0.06891800426' lon='-0.01807406679' />
+  <node id='-820039327' action='modify' lat='0.06941689477' lon='-0.01796946064' />
+  <node id='-820039328' action='modify' lat='0.06953222967' lon='-0.01780584589' />
+  <node id='-820039329' action='modify' lat='0.06952284195' lon='-0.01763418451' />
+  <node id='-820039330' action='modify' lat='0.06938604939' lon='-0.01748800412' />
+  <node id='-820039331' action='modify' lat='0.06929753655' lon='-0.01733914152' />
+  <node id='-820039332' action='modify' lat='0.06930558318' lon='-0.01708030835' />
+  <node id='-820039333' action='modify' lat='0.06943701132' lon='-0.01693546906' />
+  <node id='-820039334' action='modify' lat='0.06962476581' lon='-0.01688316599' />
+  <node id='-820039335' action='modify' lat='0.06981654362' lon='-0.01703202859' />
+  <node id='-820039336' action='modify' lat='0.06995199507' lon='-0.01709908381' />
+  <node id='-820039337' action='modify' lat='0.07014645508' lon='-0.01700386539' />
+  <node id='-820039338' action='modify' lat='0.07015852501' lon='-0.01678124204' />
+  <node id='-820039339' action='modify' lat='0.07004184901' lon='-0.01651302114' />
+  <node id='-820039340' action='modify' lat='0.0699238319' lon='-0.01626625791' />
+  <node id='-820039345' action='modify' lat='0.06935654511' lon='-0.01709908381' />
+  <node id='-820039353' action='modify' lat='0.06864441913' lon='-0.02009511128' />
+  <node id='-820039355' action='modify' lat='0.06849689774' lon='-0.02042502299'>
+    <tag k='waterway' v='waterfall' />
+  </node>
+  <node id='-820039380' action='modify' lat='0.06683258821' lon='-0.02235621348' />
+  <node id='-820039382' action='modify' lat='0.06646646693' lon='-0.02248898283' />
+  <node id='-820039386' action='modify' lat='0.06621031614' lon='-0.02313137189' />
+  <node id='-820039392' action='modify' lat='0.06463586047' lon='-0.02461463347' />
+  <node id='-820039396' action='modify' lat='0.06447358693' lon='-0.02495661512' />
+  <node id='-820039398' action='modify' lat='0.06330950894' lon='-0.02488955989' />
+  <node id='-820039400' action='modify' lat='0.06309225014' lon='-0.0247715427' />
+  <node id='-820039403' action='modify' lat='0.06259738288' lon='-0.02492845193' />
+  <node id='-820039406' action='modify' lat='0.06224601371' lon='-0.02519533172' />
+  <node id='-820039484' action='modify' lat='0.0470083926' lon='-0.02265394002' />
+  <node id='-820039486' action='modify' lat='0.04774599983' lon='-0.02291947871' />
+  <node id='-820039488' action='modify' lat='0.04701375702' lon='-0.02242327005' />
+  <node id='-820039520' action='modify' lat='0.04814564883' lon='-0.02279877931' />
+  <node id='-820039558' action='modify' lat='0.00616371899' lon='-0.02383947641' />
+  <node id='-820039559' action='modify' lat='0.00645607977' lon='-0.02357930213' />
+  <node id='-820039560' action='modify' lat='0.00646412639' lon='-0.02344250947' />
+  <node id='-820039561' action='modify' lat='0.00654995708' lon='-0.02335399657' />
+  <node id='-820039562' action='modify' lat='0.0066438344' lon='-0.02335131437' />
+  <node id='-820039563' action='modify' lat='0.00705421237' lon='-0.02301872045' />
+  <node id='-820039564' action='modify' lat='0.00711858539' lon='-0.02302408487' />
+  <node id='-820039565' action='modify' lat='0.00827193526' lon='-0.02200752765' />
+  <node id='-820039566' action='modify' lat='0.00847310093' lon='-0.02175271779' />
+  <node id='-820039567' action='modify' lat='0.00860184696' lon='-0.02152473003' />
+  <node id='-820039568' action='modify' lat='0.00872791078' lon='-0.02091586858' />
+  <node id='-820039569' action='modify' lat='0.00910610225' lon='-0.01947284013' />
+  <node id='-820039570' action='modify' lat='0.00942528512' lon='-0.01828730375' />
+  <node id='-820039571' action='modify' lat='0.00943601395' lon='-0.01818806201' />
+  <node id='-820039572' action='modify' lat='0.00928044583' lon='-0.01743436128' />
+  <node id='-820039573' action='modify' lat='0.00940919186' lon='-0.0169059661' />
+  <node id='-820039574' action='modify' lat='0.00955939557' lon='-0.01691937715' />
+  <node id='-820039575' action='modify' lat='0.00976056124' lon='-0.01689523727' />
+  <node id='-820039576' action='modify' lat='0.00993222261' lon='-0.01677185565' />
+  <node id='-820039577' action='modify' lat='0.01005292202' lon='-0.01665383846' />
+  <node id='-820039578' action='modify' lat='0.01012802387' lon='-0.01655191451' />
+  <node id='-820039579' action='modify' lat='0.0102272656' lon='-0.01634002' />
+  <node id='-820039580' action='modify' lat='0.01055985951' lon='-0.01555145055' />
+  <node id='-820039581' action='modify' lat='0.01080662274' lon='-0.01580626041' />
+  <node id='-820039582' action='modify' lat='0.01068324113' lon='-0.01598060399' />
+  <node id='-820039583' action='modify' lat='0.01054644847' lon='-0.01627296478' />
+  <node id='-820039584' action='modify' lat='0.01042574907' lon='-0.01663238078' />
+  <node id='-820039585' action='modify' lat='0.01024872327' lon='-0.01699716121' />
+  <node id='-820039586' action='modify' lat='0.01008779074' lon='-0.0172331956' />
+  <node id='-820039587' action='modify' lat='0.00996977354' lon='-0.01743167907' />
+  <node id='-820039588' action='modify' lat='0.00988126064' lon='-0.01774013311' />
+  <node id='-820039589' action='modify' lat='0.00973910357' lon='-0.01847237617' />
+  <node id='-820039590' action='modify' lat='0.00975519682' lon='-0.01855016023' />
+  <node id='-820039591' action='modify' lat='0.00964522625' lon='-0.01916438609' />
+  <node id='-820039592' action='modify' lat='0.00957682858' lon='-0.01958683267' />
+  <node id='-820039593' action='modify' lat='0.00949636231' lon='-0.0200414671' />
+  <node id='-820039594' action='modify' lat='0.00947892796' lon='-0.02013266221' />
+  <node id='-820039595' action='modify' lat='0.00950575005' lon='-0.02014070883' />
+  <node id='-820039596' action='modify' lat='0.0094614936' lon='-0.02034053341' />
+  <node id='-820039597' action='modify' lat='0.00948026906' lon='-0.02036601439' />
+  <node id='-820039598' action='modify' lat='0.00942930709' lon='-0.02040490642' />
+  <node id='-820039599' action='modify' lat='0.00937432181' lon='-0.02033382788' />
+  <node id='-820039600' action='modify' lat='0.00939309727' lon='-0.02022519842' />
+  <node id='-820039601' action='modify' lat='0.00936627518' lon='-0.02022922173' />
+  <node id='-820039602' action='modify' lat='0.00927776228' lon='-0.02069860831' />
+  <node id='-820039603' action='modify' lat='0.00921473037' lon='-0.02096951142' />
+  <node id='-820039604' action='modify' lat='0.00918120276' lon='-0.02100974455' />
+  <node id='-820039605' action='modify' lat='0.00914633404' lon='-0.02121761575' />
+  <node id='-820039606' action='modify' lat='0.00908732545' lon='-0.02147108451' />
+  <node id='-820039607' action='modify' lat='0.00911012422' lon='-0.02161324158' />
+  <node id='-820039608' action='modify' lat='0.00913828742' lon='-0.02172723547' />
+  <node id='-820039609' action='modify' lat='0.00897064935' lon='-0.02191096678' />
+  <node id='-820039610' action='modify' lat='0.00888079535' lon='-0.02187073365' />
+  <node id='-820039611' action='modify' lat='0.00881508123' lon='-0.02187341586' />
+  <node id='-820039612' action='modify' lat='0.00870108735' lon='-0.02194315329' />
+  <node id='-820039613' action='modify' lat='0.00836447012' lon='-0.02222210303' />
+  <node id='-820039614' action='modify' lat='0.00827193391' lon='-0.02234682575' />
+  <node id='-820039615' action='modify' lat='0.00810966027' lon='-0.02244338527' />
+  <node id='-820039616' action='modify' lat='0.00795543325' lon='-0.02256006137' />
+  <node id='-820039617' action='modify' lat='0.00765636695' lon='-0.02282291785' />
+  <node id='-820039618' action='modify' lat='0.00760138167' lon='-0.02285644546' />
+  <node id='-820039619' action='modify' lat='0.00725537671' lon='-0.02316087618' />
+  <node id='-820039620' action='modify' lat='0.00714272393' lon='-0.02328023449' />
+  <node id='-820039621' action='modify' lat='0.00705152882' lon='-0.02333119646' />
+  <node id='-820039622' action='modify' lat='0.00697776808' lon='-0.02342239156' />
+  <node id='-820039623' action='modify' lat='0.00695765151' lon='-0.02341836825' />
+  <node id='-820039624' action='modify' lat='0.00693082942' lon='-0.02345591918' />
+  <node id='-820039625' action='modify' lat='0.00692278279' lon='-0.02346933022' />
+  <node id='-820039626' action='modify' lat='0.00678062571' lon='-0.02353772655' />
+  <node id='-820039627' action='modify' lat='0.00677392019' lon='-0.02362355724' />
+  <node id='-820039628' action='modify' lat='0.00666529073' lon='-0.02371877566' />
+  <node id='-820039629' action='modify' lat='0.00658080114' lon='-0.02371207014' />
+  <node id='-820039630' action='modify' lat='0.00583380594' lon='-0.02434238926' />
+  <node id='-820039631' action='modify' lat='0.00560715928' lon='-0.02449929848' />
+  <node id='-820039632' action='modify' lat='0.00546768441' lon='-0.02463072672' />
+  <node id='-820039633' action='modify' lat='0.00525176658' lon='-0.02479434147' />
+  <node id='-820039634' action='modify' lat='0.00525042548' lon='-0.02492845193' />
+  <node id='-820039635' action='modify' lat='0.00514984264' lon='-0.02492979303' />
+  <node id='-820039659' action='modify' lat='0.00678733124' lon='-0.02371877566' />
+  <node id='-820039723' action='modify' lat='0.01039087901' lon='-0.01755640045' />
+  <node id='-820039752' action='modify' lat='0.0102084888' lon='-0.01781255141' />
+  <node id='-820039784' action='modify' lat='0.00915438201' lon='-0.01740485698' />
+  <node id='-820039785' action='modify' lat='0.00918656852' lon='-0.01726806432' />
+  <node id='-820039786' action='modify' lat='0.0089129832' lon='-0.01710981399' />
+  <node id='-820039787' action='modify' lat='0.00862062242' lon='-0.01679331332' />
+  <node id='-820039788' action='modify' lat='0.00853747395' lon='-0.01659214765' />
+  <node id='-820039789' action='modify' lat='0.00805467633' lon='-0.01605570585' />
+  <node id='-820039829' action='modify' lat='0.00689596204' lon='-0.01325547963' />
+  <node id='-820039841' action='modify' lat='0.00848423183' lon='-0.01499380825' />
+  <node id='-820039842' action='modify' lat='0.00825852421' lon='-0.01496672899' />
+  <node id='-820039843' action='modify' lat='0.00815660027' lon='-0.01488626271' />
+  <node id='-820039844' action='modify' lat='0.00785082844' lon='-0.01457244426' />
+  <node id='-820039845' action='modify' lat='0.00764161614' lon='-0.01426667243' />
+  <node id='-820039846' action='modify' lat='0.0075101879' lon='-0.01397699386' />
+  <node id='-820039847' action='modify' lat='0.00745922593' lon='-0.01380801469' />
+  <node id='-820039848' action='modify' lat='0.00744313268' lon='-0.01349687845' />
+  <node id='-820039849' action='modify' lat='0.00771403579' lon='-0.01240253717' />
+  <node id='-820039850' action='modify' lat='0.00777036217' lon='-0.01210212976' />
+  <node id='-820039851' action='modify' lat='0.00777036188' lon='-0.01199887717' />
+  <node id='-820039852' action='modify' lat='0.0077784088' lon='-0.01094073325' />
+  <node id='-820039853' action='modify' lat='0.0077194002' lon='-0.01070469886' />
+  <node id='-820039854' action='modify' lat='0.00752359895' lon='-0.01038283378' />
+  <node id='-820039855' action='modify' lat='0.00741094617' lon='-0.01009583741' />
+  <node id='-820039856' action='modify' lat='0.00741094617' lon='-0.00972301036' />
+  <node id='-820039857' action='modify' lat='0.00742167501' lon='-0.00773817569' />
+  <node id='-820039858' action='modify' lat='0.00757992534' lon='-0.00687182218' />
+  <node id='-820039859' action='modify' lat='0.00745922593' lon='-0.00646680862' />
+  <node id='-820039860' action='modify' lat='0.00742972163' lon='-0.00565678149' />
+  <node id='-820039861' action='modify' lat='0.00728745654' lon='-0.00495318809' />
+  <node id='-820039867' action='modify' lat='0.00996709133' lon='-0.01510083944' />
+  <node id='-820039868' action='modify' lat='0.00964522625' lon='-0.01368195087' />
+  <node id='-820039869' action='modify' lat='0.00859916475' lon='-0.01462072402' />
+  <node id='-820039871' action='modify' lat='0.00858881591' lon='-0.01453313968' />
+  <node id='-820039873' action='modify' lat='0.00858782124' lon='-0.01444495166' />
+  <node id='-820039875' action='modify' lat='0.00859619197' lon='-0.01435715618' />
+  <node id='-820039877' action='modify' lat='0.00861383356' lon='-0.01427074501' />
+  <node id='-820039879' action='modify' lat='0.00864054671' lon='-0.01418669429' />
+  <node id='-820039881' action='modify' lat='0.00867602965' lon='-0.01410595349' />
+  <node id='-820039883' action='modify' lat='0.00871988157' lon='-0.0140294347' />
+  <node id='-820039885' action='modify' lat='0.00877160709' lon='-0.0139580023' />
+  <node id='-820039887' action='modify' lat='0.00883062188' lon='-0.01389246324' />
+  <node id='-820039889' action='modify' lat='0.00889625931' lon='-0.01383355785' />
+  <node id='-820039891' action='modify' lat='0.00896777789' lon='-0.01378195158' />
+  <node id='-820039893' action='modify' lat='0.00904436973' lon='-0.01373822737' />
+  <node id='-820039895' action='modify' lat='0.00912516961' lon='-0.01370287917' />
+  <node id='-820039897' action='modify' lat='0.00920926478' lon='-0.01367630627' />
+  <node id='-820039899' action='modify' lat='0.00929570525' lon='-0.01365880886' />
+  <node id='-820039901' action='modify' lat='0.00938351458' lon='-0.0136505846' />
+  <node id='-820039903' action='modify' lat='0.00947170081' lon='-0.01365172639' />
+  <node id='-820039905' action='modify' lat='0.00955926777' lon='-0.01366222133' />
+  <node id='-820039907' action='modify' lat='0.0097290356' lon='-0.01371086672' />
+  <node id='-820039909' action='modify' lat='0.00980928152' lon='-0.01374855923' />
+  <node id='-820039911' action='modify' lat='0.00988504796' lon='-0.01379459812' />
+  <node id='-820039913' action='modify' lat='0.00995547001' lon='-0.01384845782' />
+  <node id='-820039915' action='modify' lat='0.01001974375' lon='-0.01390952351' />
+  <node id='-820039917' action='modify' lat='0.01007713548' lon='-0.01397709808' />
+  <node id='-820039919' action='modify' lat='0.01012699003' lon='-0.01405041013' />
+  <node id='-820039921' action='modify' lat='0.01016873829' lon='-0.01412862276' />
+  <node id='-820039923' action='modify' lat='0.01020190367' lon='-0.01421084314' />
+  <node id='-820039925' action='modify' lat='0.01022610758' lon='-0.01429613267' />
+  <node id='-820039927' action='modify' lat='0.01024107371' lon='-0.01438351772' />
+  <node id='-820039929' action='modify' lat='0.01024663122' lon='-0.01447200075' />
+  <node id='-820039931' action='modify' lat='0.01024271666' lon='-0.01456057168' />
+  <node id='-820039933' action='modify' lat='0.01022937473' lon='-0.01464821942' />
+  <node id='-820039935' action='modify' lat='0.01020675772' lon='-0.01473394341' />
+  <node id='-820039937' action='modify' lat='0.01017512382' lon='-0.01481676509' />
+  <node id='-820039939' action='modify' lat='0.01013483416' lon='-0.01489573898' />
+  <node id='-820039941' action='modify' lat='0.01008634866' lon='-0.01496996357' />
+  <node id='-820039943' action='modify' lat='0.01003022081' lon='-0.01503859153' />
+  <node id='-820039945' action='modify' lat='0.00989433126' lon='-0.01515836562' />
+  <node id='-820039947' action='modify' lat='0.00981560549' lon='-0.01520741198' />
+  <node id='-820039949' action='modify' lat='0.00973189771' lon='-0.01524736567' />
+  <node id='-820039951' action='modify' lat='0.00964425383' lon='-0.0152777275' />
+  <node id='-820039953' action='modify' lat='0.00955376894' lon='-0.01529811808' />
+  <node id='-820039955' action='modify' lat='0.00946157365' lon='-0.01530828264' />
+  <node id='-820039957' action='modify' lat='0.00936881992' lon='-0.01530809418' />
+  <node id='-820039959' action='modify' lat='0.00927666669' lon='-0.01529755505' />
+  <node id='-820039961' action='modify' lat='0.00918626541' lon='-0.01527679694' />
+  <node id='-820039963' action='modify' lat='0.00909874563' lon='-0.01524607921' />
+  <node id='-820039965' action='modify' lat='0.0090152009' lon='-0.01520578568' />
+  <node id='-820039967' action='modify' lat='0.0089366751' lon='-0.01515641982' />
+  <node id='-820039969' action='modify' lat='0.00886414939' lon='-0.01509859844' />
+  <node id='-820039971' action='modify' lat='0.00879852998' lon='-0.015033044' />
+  <node id='-820039973' action='modify' lat='0.00874063677' lon='-0.01496057562' />
+  <node id='-820039975' action='modify' lat='0.00869119313' lon='-0.01488209876' />
+  <node id='-820039977' action='modify' lat='0.00865081685' lon='-0.01479859399' />
+  <node id='-820039979' action='modify' lat='0.00862001242' lon='-0.01471110469' />
+  <node id='-820039983' action='modify' lat='0.00801980761' lon='-0.01609057456' />
+  <node id='-820039984' action='modify' lat='0.0067645338' lon='-0.01469582587' />
+  <node id='-820039985' action='modify' lat='0.00653654604' lon='-0.01470655471' />
+  <node id='-820039986' action='modify' lat='0.00601619749' lon='-0.0153878358' />
+  <node id='-820039987' action='modify' lat='0.00610471039' lon='-0.01637488872' />
+  <node id='-820039988' action='modify' lat='0.00690132646' lon='-0.01711786062' />
+  <node id='-820039989' action='modify' lat='0.00678867368' lon='-0.0172331956' />
+  <node id='-820039990' action='modify' lat='0.00668406753' lon='-0.01745581895' />
+  <node id='-820039991' action='modify' lat='0.00656068592' lon='-0.01757920057' />
+  <node id='-820039992' action='modify' lat='0.00642925768' lon='-0.01765162021' />
+  <node id='-820039993' action='modify' lat='0.00628978281' lon='-0.01783401042' />
+  <node id='-820039994' action='modify' lat='0.00617176561' lon='-0.01797080308' />
+  <node id='-820039995' action='modify' lat='0.00579625635' lon='-0.01782328159' />
+  <node id='-820039996' action='modify' lat='0.00570506125' lon='-0.01682549983' />
+  <node id='-820039997' action='modify' lat='0.00563532381' lon='-0.015031102' />
+  <node id='-820039998' action='modify' lat='0.00633806257' lon='-0.01426399022' />
+  <node id='-820039999' action='modify' lat='0.00633538036' lon='-0.01421571046' />
+  <node id='-820040000' action='modify' lat='0.00584185391' lon='-0.01376241714' />
+  <node id='-820040001' action='modify' lat='0.00567287474' lon='-0.01365244657' />
+  <node id='-820040002' action='modify' lat='0.00544220477' lon='-0.013542476' />
+  <node id='-820040003' action='modify' lat='0.00523835688' lon='-0.01348078519' />
+  <node id='-820040004' action='modify' lat='0.00465095311' lon='-0.01343250543' />
+  <node id='-820040006' action='modify' lat='0.00464022427' lon='-0.01352370054' />
+  <node id='-820040007' action='modify' lat='0.00427276164' lon='-0.01352370054' />
+  <node id='-820040008' action='modify' lat='0.00411451131' lon='-0.01343786985' />
+  <node id='-820040009' action='modify' lat='0.00305235654' lon='-0.01354515821' />
+  <node id='-820040010' action='modify' lat='0.00223964721' lon='-0.01353442937' />
+  <node id='-820040011' action='modify' lat='0.00223160058' lon='-0.01346469194' />
+  <node id='-820040012' action='modify' lat='0.00183731586' lon='-0.01346200973' />
+  <node id='-820040013' action='modify' lat='0.00173539191' lon='-0.0136631754' />
+  <node id='-820040014' action='modify' lat='0.00168442994' lon='-0.01363635331' />
+  <node id='-820040015' action='modify' lat='0.00171393424' lon='-0.01356929809' />
+  <node id='-820040016' action='modify' lat='0.00050425798' lon='-0.01298189431' />
+  <node id='-820040017' action='modify' lat='0.00024944812' lon='-0.01280486852' />
+  <node id='-820040018' action='modify' lat='0.00001073152' lon='-0.01273781329' />
+  <node id='-820040019' action='modify' lat='0.00002682477' lon='-0.01265198261' />
+  <node id='-820040020' action='modify' lat='-0.00073224038' lon='-0.012413266' />
+  <node id='-820040021' action='modify' lat='-0.00079393119' lon='-0.01242399484' />
+  <node id='-820040022' action='modify' lat='-0.00147789448' lon='-0.01186877757' />
+  <node id='-820040023' action='modify' lat='-0.00161736935' lon='-0.0118178156' />
+  <node id='-820040024' action='modify' lat='-0.00193387002' lon='-0.01223087579' />
+  <node id='-820040025' action='modify' lat='-0.00247835845' lon='-0.01188755304' />
+  <node id='-820040026' action='modify' lat='-0.0026124689' lon='-0.0116971162' />
+  <node id='-820040027' action='modify' lat='-0.00306308001' lon='-0.01113117009' />
+  <node id='-820040028' action='modify' lat='-0.00436663359' lon='-0.01068055898' />
+  <node id='-820040029' action='modify' lat='-0.00468849867' lon='-0.01069665223' />
+  <node id='-820040030' action='modify' lat='-0.0046965453' lon='-0.01047402889' />
+  <node id='-820040031' action='modify' lat='-0.00492989748' lon='-0.01037210494' />
+  <node id='-820040032' action='modify' lat='-0.00496744841' lon='-0.01037478715' />
+  <node id='-820040033' action='modify' lat='-0.00495403736' lon='-0.01075834304' />
+  <node id='-820040034' action='modify' lat='-0.00501304596' lon='-0.01072615653' />
+  <node id='-820040035' action='modify' lat='-0.00502645701' lon='-0.01052767307' />
+  <node id='-820040036' action='modify' lat='-0.00509083002' lon='-0.01052499086' />
+  <node id='-820040037' action='modify' lat='-0.0050854656' lon='-0.01032650739' />
+  <node id='-820040038' action='modify' lat='-0.00538855522' lon='-0.01016557485' />
+  <node id='-820040039' action='modify' lat='-0.00543147056' lon='-0.01024872333' />
+  <node id='-820040040' action='modify' lat='-0.00546633928' lon='-0.01022190124' />
+  <node id='-820040041' action='modify' lat='-0.00543683498' lon='-0.0101521638' />
+  <node id='-820040042' action='modify' lat='-0.00568628042' lon='-0.01005292207' />
+  <node id='-820040043' action='modify' lat='-0.0057694289' lon='-0.01019507915' />
+  <node id='-820040044' action='modify' lat='-0.00586062401' lon='-0.01012802392' />
+  <node id='-820040045' action='modify' lat='-0.00586330621' lon='-0.00992685825' />
+  <node id='-820040046' action='modify' lat='-0.00593304365' lon='-0.00979006559' />
+  <node id='-820040047' action='modify' lat='-0.00653922288' lon='-0.0092884925' />
+  <node id='-820040048' action='modify' lat='-0.00686377017' lon='-0.00841409236' />
+  <node id='-820040049' action='modify' lat='-0.00689595668' lon='-0.00755578548' />
+  <node id='-820040050' action='modify' lat='-0.00676989286' lon='-0.00715345412' />
+  <node id='-820040051' action='modify' lat='-0.00661164252' lon='-0.00711858541' />
+  <node id='-820040052' action='modify' lat='-0.00628709524' lon='-0.00643730432' />
+  <node id='-820040053' action='modify' lat='-0.00618248909' lon='-0.00603765517' />
+  <node id='-820040054' action='modify' lat='-0.00609397619' lon='-0.00557899743' />
+  <node id='-820040055' action='modify' lat='-0.00572383135' lon='-0.00466972858' />
+  <node id='-820040056' action='modify' lat='-0.00558167427' lon='-0.00549316674' />
+  <node id='-820040057' action='modify' lat='-0.00564336508' lon='-0.00587404042' />
+  <node id='-820040058' action='modify' lat='-0.00575065344' lon='-0.00620395213' />
+  <node id='-820040059' action='modify' lat='-0.00593572586' lon='-0.0065204528' />
+  <node id='-820040060' action='modify' lat='-0.00641047685' lon='-0.00731438667' />
+  <node id='-820040061' action='modify' lat='-0.0064855787' lon='-0.00746727258' />
+  <node id='-820040062' action='modify' lat='-0.00646680324' lon='-0.00761747628' />
+  <node id='-820040063' action='modify' lat='-0.0063943836' lon='-0.00776767999' />
+  <node id='-820040064' action='modify' lat='-0.00635146825' lon='-0.00823438436' />
+  <node id='-820040065' action='modify' lat='-0.00623881547' lon='-0.00893444091' />
+  <node id='-820040066' action='modify' lat='-0.00584184854' lon='-0.00924825937' />
+  <node id='-820040067' action='modify' lat='-0.00556289881' lon='-0.00920802623' />
+  <node id='-820040068' action='modify' lat='-0.00554948776' lon='-0.00957548887' />
+  <node id='-820040069' action='modify' lat='-0.00504791468' lon='-0.0097337392' />
+  <node id='-820040070' action='modify' lat='-0.00495671957' lon='-0.00984639198' />
+  <node id='-820040071' action='modify' lat='-0.00455438822' lon='-0.01014948159' />
+  <node id='-820040072' action='modify' lat='-0.0042512986' lon='-0.01026481658' />
+  <node id='-820040073' action='modify' lat='-0.00423252314' lon='-0.01010388404' />
+  <node id='-820040074' action='modify' lat='-0.00405817955' lon='-0.0101226595' />
+  <node id='-820040075' action='modify' lat='-0.00409841269' lon='-0.01031041414' />
+  <node id='-820040076' action='modify' lat='-0.00380873412' lon='-0.01032114297' />
+  <node id='-820040077' action='modify' lat='-0.0027921769' lon='-0.01068055898' />
+  <node id='-820040078' action='modify' lat='-0.0025829646' lon='-0.01076907188' />
+  <node id='-820040079' action='modify' lat='-0.00234156579' lon='-0.01097828418' />
+  <node id='-820040080' action='modify' lat='-0.00218867987' lon='-0.0108951357' />
+  <node id='-820040081' action='modify' lat='-0.00200897187' lon='-0.01087904245' />
+  <node id='-820040082' action='modify' lat='-0.00110506743' lon='-0.01099705964' />
+  <node id='-820040083' action='modify' lat='-0.00111043185' lon='-0.01146644622' />
+  <node id='-820040084' action='modify' lat='-0.00085025758' lon='-0.01158982784' />
+  <node id='-820040085' action='modify' lat='-0.00065713853' lon='-0.01163274318' />
+  <node id='-820040086' action='modify' lat='-0.00042646855' lon='-0.01179904014' />
+  <node id='-820040087' action='modify' lat='-0.00045865506' lon='-0.01186073095' />
+  <node id='-820040088' action='modify' lat='0.0000053671' lon='-0.01214772731' />
+  <node id='-820040089' action='modify' lat='0.00008851558' lon='-0.01204580337' />
+  <node id='-820040090' action='modify' lat='0.00020653278' lon='-0.01212626964' />
+  <node id='-820040091' action='modify' lat='0.00014215976' lon='-0.01224160463' />
+  <node id='-820040092' action='modify' lat='0.00090122491' lon='-0.01266002923' />
+  <node id='-820040093' action='modify' lat='0.00105679303' lon='-0.01251250774' />
+  <node id='-820040094' action='modify' lat='0.00113189489' lon='-0.01252591878' />
+  <node id='-820040095' action='modify' lat='0.0011050728' lon='-0.01273244888' />
+  <node id='-820040096' action='modify' lat='0.00124991208' lon='-0.01276195318' />
+  <node id='-820040097' action='modify' lat='0.00125259429' lon='-0.01283973724' />
+  <node id='-820040098' action='modify' lat='0.00133574277' lon='-0.01285314828' />
+  <node id='-820040099' action='modify' lat='0.00133037835' lon='-0.01295507222' />
+  <node id='-820040100' action='modify' lat='0.00181049377' lon='-0.01301676303' />
+  <node id='-820040101' action='modify' lat='0.00180781156' lon='-0.0129765299' />
+  <node id='-820040102' action='modify' lat='0.00192046434' lon='-0.01298189431' />
+  <node id='-820040103' action='modify' lat='0.00194996864' lon='-0.0129175213' />
+  <node id='-820040104' action='modify' lat='0.002057257' lon='-0.01293629676' />
+  <node id='-820040105' action='modify' lat='0.00207603246' lon='-0.01297384769' />
+  <node id='-820040106' action='modify' lat='0.00278950006' lon='-0.01295239002' />
+  <node id='-820040107' action='modify' lat='0.00418156653' lon='-0.01309991151' />
+  <node id='-820040108' action='modify' lat='0.00502109795' lon='-0.01308918267' />
+  <node id='-820040109' action='modify' lat='0.00511497527' lon='-0.01311332256' />
+  <node id='-820040110' action='modify' lat='0.00558972626' lon='-0.01325279742' />
+  <node id='-820040111' action='modify' lat='0.00646949081' lon='-0.01397431165' />
+  <node id='-820040112' action='modify' lat='0.00692278413' lon='-0.01394212514' />
+  <node id='-820040113' action='modify' lat='0.00693619518' lon='-0.01369804412' />
+  <node id='-820040114' action='modify' lat='0.00705957679' lon='-0.01379996806' />
+  <node id='-820040115' action='modify' lat='0.00707298784' lon='-0.01418620616' />
+  <node id='-820040116' action='modify' lat='0.00742167501' lon='-0.01480847865' />
+  <node id='-820040117' action='modify' lat='0.00817269352' lon='-0.01564264566' />
+  <node id='-820040118' action='modify' lat='0.00862598684' lon='-0.01618176967' />
+  <node id='-820040119' action='modify' lat='0.00890225437' lon='-0.01649290591' />
+  <node id='-820040120' action='modify' lat='0.00899344947' lon='-0.01673162252' />
+  <node id='-820040121' action='modify' lat='0.00912487771' lon='-0.0168469575' />
+  <node id='-820040145' action='modify' lat='0.03381875564' lon='-0.02065951501' />
+  <node id='-820040146' action='modify' lat='0.03382117994' lon='-0.02011501647' />
+  <node id='-820040147' action='modify' lat='0.03361264834' lon='-0.02011408801' />
+  <node id='-820040148' action='modify' lat='0.03361022403' lon='-0.02065858655' />
+  <node id='-820040149' action='modify' lat='0.03365779232' lon='-0.01996724649' />
+  <node id='-820040150' action='modify' lat='0.03357601645' lon='-0.01996813472' />
+  <node id='-820040151' action='modify' lat='0.03358518651' lon='-0.0208123915' />
+  <node id='-820040152' action='modify' lat='0.03366696237' lon='-0.02081150328' />
+  <node id='-820040158' action='modify' lat='0.0335513866' lon='-0.020390826'>
+    <tag k='public_transport' v='stop_position' />
+    <tag k='railway' v='stop' />
+  </node>
+  <node id='-820040287' action='modify' lat='0.022828283' lon='-0.01724928886' />
+  <node id='-820040309' action='modify' lat='0.01907855505' lon='-0.00709176332' />
+  <node id='-820040310' action='modify' lat='0.01928240293' lon='-0.0075611499' />
+  <node id='-820040311' action='modify' lat='0.01962840787' lon='-0.00844359666' />
+  <node id='-820040312' action='modify' lat='0.0204250239' lon='-0.01034528285' />
+  <node id='-820040313' action='modify' lat='0.0209721945' lon='-0.01164347202' />
+  <node id='-820040314' action='modify' lat='0.02098828775' lon='-0.01179904014' />
+  <node id='-820040315' action='modify' lat='0.02124041538' lon='-0.01242935926' />
+  <node id='-820040316' action='modify' lat='0.02129674177' lon='-0.0124427703' />
+  <node id='-820040317' action='modify' lat='0.02137720803' lon='-0.0126493004' />
+  <node id='-820040318' action='modify' lat='0.0213664792' lon='-0.01271367341' />
+  <node id='-820040319' action='modify' lat='0.02140403012' lon='-0.0127995041' />
+  <node id='-820040320' action='modify' lat='0.02146035651' lon='-0.01285046607' />
+  <node id='-820040321' action='modify' lat='0.02189487434' lon='-0.01416474849' />
+  <node id='-820040322' action='modify' lat='0.02214431976' lon='-0.01467705041' />
+  <node id='-820040323' action='modify' lat='0.02222478602' lon='-0.01486748725' />
+  <node id='-820040324' action='modify' lat='0.022340121' lon='-0.01491576701' />
+  <node id='-820040325' action='modify' lat='0.0224313161' lon='-0.01516253024' />
+  <node id='-820040326' action='modify' lat='0.02235084984' lon='-0.01519739896' />
+  <node id='-820040327' action='modify' lat='0.02226501915' lon='-0.01507669955' />
+  <node id='-820040328' action='modify' lat='0.02223551486' lon='-0.0150901106' />
+  <node id='-820040329' action='modify' lat='0.0222489259' lon='-0.01521081001' />
+  <node id='-820040330' action='modify' lat='0.02252787428' lon='-0.01584917441' />
+  <node id='-820040331' action='modify' lat='0.02257213072' lon='-0.0158773376' />
+  <node id='-820040332' action='modify' lat='0.02258822397' lon='-0.01576066151' />
+  <node id='-820040333' action='modify' lat='0.02249300556' lon='-0.01553535596' />
+  <node id='-820040334' action='modify' lat='0.02253323869' lon='-0.01548707619' />
+  <node id='-820040335' action='modify' lat='0.02255335526' lon='-0.01548707619' />
+  <node id='-820040336' action='modify' lat='0.02271294668' lon='-0.01589477196' />
+  <node id='-820040337' action='modify' lat='0.0227183111' lon='-0.01597389713' />
+  <node id='-820040338' action='modify' lat='0.02302005959' lon='-0.01646608248' />
+  <node id='-820040339' action='modify' lat='0.02321049642' lon='-0.01687780157' />
+  <node id='-820040340' action='modify' lat='0.02357795902' lon='-0.01769319311' />
+  <node id='-820040341' action='modify' lat='0.02374693817' lon='-0.01808211342' />
+  <node id='-820040342' action='modify' lat='0.02377241916' lon='-0.01810357109' />
+  <node id='-820040343' action='modify' lat='0.02382874554' lon='-0.01823231712' />
+  <node id='-820040344' action='modify' lat='0.02382740444' lon='-0.01826718584' />
+  <node id='-820040345' action='modify' lat='0.02387166088' lon='-0.01835972205' />
+  <node id='-820040346' action='modify' lat='0.02440542043' lon='-0.0185836865' />
+  <node id='-820040347' action='modify' lat='0.02519935422' lon='-0.0189095749' />
+  <node id='-820040348' action='modify' lat='0.02603888556' lon='-0.01922875777' />
+  <node id='-820040349' action='modify' lat='0.02658873835' lon='-0.01941248909' />
+  <node id='-820040350' action='modify' lat='0.02706214819' lon='-0.01943528786' />
+  <node id='-820040351' action='modify' lat='0.02781450773' lon='-0.01945808664' />
+  <node id='-820040352' action='modify' lat='0.02847701328' lon='-0.01948088542' />
+  <node id='-820040353' action='modify' lat='0.02872109427' lon='-0.01948222652' />
+  <node id='-820040354' action='modify' lat='0.02874121083' lon='-0.01949697867' />
+  <node id='-820040355' action='modify' lat='0.02902820716' lon='-0.01949295536' />
+  <node id='-820040356' action='modify' lat='0.02913415441' lon='-0.01939505473' />
+  <node id='-820040357' action='modify' lat='0.02932995564' lon='-0.01940041915' />
+  <node id='-820040358' action='modify' lat='0.02933263785' lon='-0.01949831977' />
+  <node id='-820040359' action='modify' lat='0.02918645747' lon='-0.01952514187' />
+  <node id='-820040360' action='modify' lat='0.02919048079' lon='-0.01954928175' />
+  <node id='-820040361' action='modify' lat='0.02932325012' lon='-0.01959085599' />
+  <node id='-820040362' action='modify' lat='0.03000855443' lon='-0.01957878605' />
+  <node id='-820040363' action='modify' lat='0.03004342314' lon='-0.01955062285' />
+  <node id='-820040364' action='modify' lat='0.02995088694' lon='-0.01949161425' />
+  <node id='-820040365' action='modify' lat='0.02966523172' lon='-0.01948624983' />
+  <node id='-820040366' action='modify' lat='0.02966389062' lon='-0.01941383019' />
+  <node id='-820040367' action='modify' lat='0.03007963296' lon='-0.01942321792' />
+  <node id='-820040368' action='modify' lat='0.03015339369' lon='-0.01946881548' />
+  <node id='-820040369' action='modify' lat='0.03050476303' lon='-0.01946210995' />
+  <node id='-820040370' action='modify' lat='0.03094732745' lon='-0.01942724124' />
+  <node id='-820040371' action='modify' lat='0.03189548819' lon='-0.01942455903' />
+  <node id='-820040372' action='modify' lat='0.03227367961' lon='-0.0194165124' />
+  <node id='-820040373' action='modify' lat='0.03249898513' lon='-0.01938432589' />
+  <node id='-820040374' action='modify' lat='0.03262370783' lon='-0.01942590013' />
+  <node id='-820040375' action='modify' lat='0.03331571764' lon='-0.01943931118' />
+  <node id='-820040376' action='modify' lat='0.03334388083' lon='-0.01939773694' />
+  <node id='-820040377' action='modify' lat='0.03340020721' lon='-0.01940041915' />
+  <node id='-820040378' action='modify' lat='0.03343909923' lon='-0.01943126455' />
+  <node id='-820040379' action='modify' lat='0.03377035199' lon='-0.01944333449' />
+  <node id='-820040380' action='modify' lat='0.03415659002' lon='-0.0194473578' />
+  <node id='-820040381' action='modify' lat='0.03430142928' lon='-0.01942455903' />
+  <node id='-820040382' action='modify' lat='0.03462999982' lon='-0.01941114798' />
+  <node id='-820040383' action='modify' lat='0.03504574214' lon='-0.01934141055' />
+  <node id='-820040384' action='modify' lat='0.03538638262' lon='-0.0192984952' />
+  <node id='-820040385' action='modify' lat='0.03540649919' lon='-0.01931592956' />
+  <node id='-820040386' action='modify' lat='0.03612533106' lon='-0.01919388905' />
+  <node id='-820040387' action='modify' lat='0.03617226971' lon='-0.01897931233' />
+  <node id='-820040463' action='modify' lat='0.03615885867' lon='-0.01911342278' />
+  <node id='-820040500' action='modify' lat='0.03551512997' lon='-0.02076030046' />
+  <node id='-820040501' action='modify' lat='0.03539174838' lon='-0.02036333352' />
+  <node id='-820040502' action='modify' lat='0.03523081587' lon='-0.02008170158' />
+  <node id='-820040503' action='modify' lat='0.03507256557' lon='-0.01980811626' />
+  <node id='-820040504' action='modify' lat='0.03491967969' lon='-0.01972764999' />
+  <node id='-820040505' action='modify' lat='0.03467023429' lon='-0.01964450151' />
+  <node id='-820040506' action='modify' lat='0.0344851619' lon='-0.01962572604' />
+  <node id='-820040507' action='modify' lat='0.03410160608' lon='-0.01962840825' />
+  <node id='-820040508' action='modify' lat='0.03371268585' lon='-0.01964450151' />
+  <node id='-820040509' action='modify' lat='0.03344982941' lon='-0.01972228557' />
+  <node id='-820040510' action='modify' lat='0.03296166611' lon='-0.01972630754' />
+  <node id='-820040511' action='modify' lat='0.032960325' lon='-0.01965120569' />
+  <node id='-820040512' action='modify' lat='0.03325268574' lon='-0.01964718238' />
+  <node id='-820040513' action='modify' lat='0.03334656304' lon='-0.01958817378' />
+  <node id='-820040514' action='modify' lat='0.03331303543' lon='-0.01956269279' />
+  <node id='-820040515' action='modify' lat='0.03261968451' lon='-0.01955196396' />
+  <node id='-820040516' action='modify' lat='0.03247752746' lon='-0.0195962204' />
+  <node id='-820040517' action='modify' lat='0.03248289188' lon='-0.01962304249' />
+  <node id='-820040518' action='modify' lat='0.03262773114' lon='-0.01964047685' />
+  <node id='-820040519' action='modify' lat='0.03262773114' lon='-0.0197437419' />
+  <node id='-820040520' action='modify' lat='0.03238096795' lon='-0.0197437419' />
+  <node id='-820040521' action='modify' lat='0.03228172623' lon='-0.01966864005' />
+  <node id='-820040522' action='modify' lat='0.03206983175' lon='-0.0196257247' />
+  <node id='-820040523' action='modify' lat='0.03139659739' lon='-0.01964450017' />
+  <node id='-820040524' action='modify' lat='0.03062814596' lon='-0.01973837882' />
+  <node id='-820040525' action='modify' lat='0.03006756436' lon='-0.01974910766' />
+  <node id='-820040526' action='modify' lat='0.03001525995' lon='-0.01969680324' />
+  <node id='-820040527' action='modify' lat='0.02932861453' lon='-0.01971021429' />
+  <node id='-820040528' action='modify' lat='0.02919048079' lon='-0.01975849405' />
+  <node id='-820040529' action='modify' lat='0.02907514581' lon='-0.01975983515' />
+  <node id='-820040530' action='modify' lat='0.02902284275' lon='-0.01970887318' />
+  <node id='-820040531' action='modify' lat='0.0287318231' lon='-0.0197142376' />
+  <node id='-820040532' action='modify' lat='0.0286982955' lon='-0.01972898975' />
+  <node id='-820040533' action='modify' lat='0.02834290285' lon='-0.01973033085' />
+  <node id='-820040534' action='modify' lat='0.02769783165' lon='-0.01969277993' />
+  <node id='-820040535' action='modify' lat='0.02692267334' lon='-0.01964450017' />
+  <node id='-820040536' action='modify' lat='0.02637684386' lon='-0.01957610384' />
+  <node id='-820040537' action='modify' lat='0.02588465856' lon='-0.01940041915' />
+  <node id='-820040538' action='modify' lat='0.02515107447' lon='-0.01910537615' />
+  <node id='-820040539' action='modify' lat='0.02430751981' lon='-0.01877412334' />
+  <node id='-820040540' action='modify' lat='0.02374693817' lon='-0.01856759325' />
+  <node id='-820040541' action='modify' lat='0.02370402283' lon='-0.0184656693' />
+  <node id='-820040542' action='modify' lat='0.0237254805' lon='-0.01841068402' />
+  <node id='-820040543' action='modify' lat='0.02369195289' lon='-0.01832083002' />
+  <node id='-820040544' action='modify' lat='0.02361685105' lon='-0.01827791467' />
+  <node id='-820040545' action='modify' lat='0.02337411115' lon='-0.01775354281' />
+  <node id='-820040546' action='modify' lat='0.02323061298' lon='-0.01729622617' />
+  <node id='-820040547' action='modify' lat='0.02310991359' lon='-0.01717955008' />
+  <node id='-820040548' action='modify' lat='0.02304017616' lon='-0.01717016235' />
+  <node id='-820040549' action='modify' lat='0.02289399578' lon='-0.01711249486' />
+  <node id='-820040550' action='modify' lat='0.02302005959' lon='-0.01705885068' />
+  <node id='-820040551' action='modify' lat='0.02304822278' lon='-0.01700252429' />
+  <node id='-820040552' action='modify' lat='0.02302676511' lon='-0.01689925924' />
+  <node id='-820040553' action='modify' lat='0.02300128413' lon='-0.01680001751' />
+  <node id='-820040554' action='modify' lat='0.02292081787' lon='-0.01667261258' />
+  <node id='-820040555' action='modify' lat='0.02283632829' lon='-0.0166498138' />
+  <node id='-820040556' action='modify' lat='0.0225050755' lon='-0.01623809472' />
+  <node id='-820040557' action='modify' lat='0.02239242273' lon='-0.01596182719' />
+  <node id='-820040558' action='modify' lat='0.02242729145' lon='-0.01589477196' />
+  <node id='-820040559' action='modify' lat='0.02224758346' lon='-0.01550585166' />
+  <node id='-820040560' action='modify' lat='0.02213224848' lon='-0.01526042953' />
+  <node id='-820040561' action='modify' lat='0.0220477589' lon='-0.01517459884' />
+  <node id='-820040562' action='modify' lat='0.02198070368' lon='-0.01493185893' />
+  <node id='-820040563' action='modify' lat='0.02188414416' lon='-0.01473605767' />
+  <node id='-820040564' action='modify' lat='0.02160251224' lon='-0.0140896453' />
+  <node id='-820040565' action='modify' lat='0.02132356252' lon='-0.01323267952' />
+  <node id='-820040566' action='modify' lat='0.02122029748' lon='-0.01293495432' />
+  <node id='-820040567' action='modify' lat='0.02124443736' lon='-0.01287862793' />
+  <node id='-820040568' action='modify' lat='0.02119213428' lon='-0.01277268067' />
+  <node id='-820040569' action='modify' lat='0.02104193059' lon='-0.01266807452' />
+  <node id='-820040570' action='modify' lat='0.0208313772' lon='-0.01221880451' />
+  <node id='-820040571' action='modify' lat='0.02090379683' lon='-0.01218393579' />
+  <node id='-820040572' action='modify' lat='0.02100974408' lon='-0.01243338123' />
+  <node id='-820040573' action='modify' lat='0.0211049625' lon='-0.0125138475' />
+  <node id='-820040574' action='modify' lat='0.02111837354' lon='-0.01246288553' />
+  <node id='-820040575' action='modify' lat='0.02107009378' lon='-0.01233145729' />
+  <node id='-820040576' action='modify' lat='0.02086758702' lon='-0.0118298842' />
+  <node id='-820040577' action='modify' lat='0.02077639192' lon='-0.01171991363' />
+  <node id='-820040578' action='modify' lat='0.0207428643' lon='-0.01172796026' />
+  <node id='-820040579' action='modify' lat='0.02076432198' lon='-0.01182183757' />
+  <node id='-820040580' action='modify' lat='0.02078175633' lon='-0.01187950507' />
+  <node id='-820040581' action='modify' lat='0.02069726675' lon='-0.01191437379' />
+  <node id='-820040582' action='modify' lat='0.02058595509' lon='-0.01168638602' />
+  <node id='-820040583' action='modify' lat='0.02063021153' lon='-0.01155227557' />
+  <node id='-820040584' action='modify' lat='0.02047196121' lon='-0.01093000308' />
+  <node id='-820040585' action='modify' lat='0.02013936731' lon='-0.01016825572' />
+  <node id='-820040586' action='modify' lat='0.01975849366' lon='-0.00933542982' />
+  <node id='-820040587' action='modify' lat='0.01941382982' lon='-0.00863403216' />
+  <node id='-820040588' action='modify' lat='0.01926362612' lon='-0.00836044684' />
+  <node id='-820040589' action='modify' lat='0.01905977825' lon='-0.00789642468' />
+  <node id='-820040590' action='modify' lat='0.01875802975' lon='-0.00723928347' />
+  <node id='-820040591' action='modify' lat='0.01877814632' lon='-0.00721514359' />
+  <node id='-820040592' action='modify' lat='0.01876205306' lon='-0.00719502702' />
+  <node id='-820040593' action='modify' lat='0.01857698065' lon='-0.00728756323' />
+  <node id='-820040594' action='modify' lat='0.01851663095' lon='-0.0071574761' />
+  <node id='-820040595' action='modify' lat='0.01869365674' lon='-0.00706225768' />
+  <node id='-820040640' action='modify' lat='0.03622055081' lon='-0.01946747571' />
+  <node id='-820040641' action='modify' lat='0.03626883056' lon='-0.01957476407' />
+  <node id='-820040642' action='modify' lat='0.03627687718' lon='-0.02002537519' />
+  <node id='-820040643' action='modify' lat='0.03622859743' lon='-0.02033382922' />
+  <node id='-820040644' action='modify' lat='0.03614276676' lon='-0.02045721084' />
+  <node id='-820040645' action='modify' lat='0.03586381708' lon='-0.02054035932' />
+  <node id='-820040646' action='modify' lat='0.0357136134' lon='-0.02046525747' />
+  <node id='-820040647' action='modify' lat='0.03550708335' lon='-0.02021044761' />
+  <node id='-820040648' action='modify' lat='0.03541588826' lon='-0.02010584146' />
+  <node id='-820040649' action='modify' lat='0.03526300237' lon='-0.019792023' />
+  <node id='-820040650' action='modify' lat='0.0352388625' lon='-0.01965254813' />
+  <node id='-820040651' action='modify' lat='0.03540515943' lon='-0.01951843768' />
+  <node id='-820040652' action='modify' lat='0.03545612139' lon='-0.01946747571' />
+  <node id='-820040653' action='modify' lat='0.03614544897' lon='-0.01933872968' />
+  <node id='-820040654' action='modify' lat='0.03618299989' lon='-0.0194352892' />
+  <node id='-820040700' action='modify' lat='0.03723442829' lon='-0.0213718468' />
+  <node id='-820040701' action='modify' lat='0.03707885752' lon='-0.02134502202' />
+  <node id='-820040702' action='modify' lat='0.03629833485' lon='-0.02177149326' />
+  <node id='-820040703' action='modify' lat='0.03636539006' lon='-0.02191365033' />
+  <node id='-820040704' action='modify' lat='0.03645390294' lon='-0.02210408717' />
+  <node id='-820040705' action='modify' lat='0.03668725508' lon='-0.02230257064' />
+  <node id='-820040706' action='modify' lat='0.03641098761' lon='-0.0226190713' />
+  <node id='-820040707' action='modify' lat='0.03571093119' lon='-0.02216041356' />
+  <node id='-820040708' action='modify' lat='0.03576189316' lon='-0.02209067613' />
+  <node id='-820040709' action='modify' lat='0.03574848211' lon='-0.02201557428' />
+  <node id='-820040710' action='modify' lat='0.0356814269' lon='-0.02197265893' />
+  <node id='-820040711' action='modify' lat='0.03498405269' lon='-0.02219260007' />
+  <node id='-820040712' action='modify' lat='0.03464609442' lon='-0.0223213461' />
+  <node id='-820040713' action='modify' lat='0.03458172141' lon='-0.02229452401' />
+  <node id='-820040714' action='modify' lat='0.03395944903' lon='-0.02254933387' />
+  <node id='-820040715' action='modify' lat='0.03381729198' lon='-0.02277463943' />
+  <node id='-820040716' action='modify' lat='0.03370195701' lon='-0.02292484313' />
+  <node id='-820040717' action='modify' lat='0.03355443554' lon='-0.02302676708' />
+  <node id='-820040718' action='modify' lat='0.03339618524' lon='-0.02309650451' />
+  <node id='-820040719' action='modify' lat='0.03292679874' lon='-0.02326816589' />
+  <node id='-820040720' action='modify' lat='0.03287047236' lon='-0.02329767019' />
+  <node id='-820040721' action='modify' lat='0.03192365273' lon='-0.02362221748' />
+  <node id='-820040722' action='modify' lat='0.0317922245' lon='-0.0235685733' />
+  <node id='-820040723' action='modify' lat='0.03079712511' lon='-0.0238662985' />
+  <node id='-820040724' action='modify' lat='0.03066569689' lon='-0.02390384942' />
+  <node id='-820040725' action='modify' lat='0.03056109075' lon='-0.02388507396' />
+  <node id='-820040726' action='modify' lat='0.03036260731' lon='-0.02394944698' />
+  <node id='-820040727' action='modify' lat='0.03028750547' lon='-0.02402454883' />
+  <node id='-820040728' action='modify' lat='0.02980739012' lon='-0.02419084579' />
+  <node id='-820040729' action='modify' lat='0.02975642816' lon='-0.02416134149' />
+  <node id='-820040730' action='modify' lat='0.02910465145' lon='-0.02434641391' />
+  <node id='-820040731' action='modify' lat='0.02898663427' lon='-0.02442151576' />
+  <node id='-820040732' action='modify' lat='0.02873450665' lon='-0.02446443111' />
+  <node id='-820040733' action='modify' lat='0.02845287474' lon='-0.0245207575' />
+  <node id='-820040734' action='modify' lat='0.02813369191' lon='-0.02460390598' />
+  <node id='-820040735' action='modify' lat='0.02774745386' lon='-0.02476483852' />
+  <node id='-820040736' action='modify' lat='0.02735585139' lon='-0.02490163118' />
+  <node id='-820040737' action='modify' lat='0.02733439372' lon='-0.02482116491' />
+  <node id='-820040738' action='modify' lat='0.02759456796' lon='-0.02474606305' />
+  <node id='-820040739' action='modify' lat='0.02766430539' lon='-0.02465218574' />
+  <node id='-820040740' action='modify' lat='0.02758115692' lon='-0.02465486795' />
+  <node id='-820040741' action='modify' lat='0.02697497775' lon='-0.02482652932' />
+  <node id='-820040742' action='modify' lat='0.02684891394' lon='-0.02491236001' />
+  <node id='-820040743' action='modify' lat='0.02686232498' lon='-0.02494454652' />
+  <node id='-820040744' action='modify' lat='0.02700716425' lon='-0.02491772443' />
+  <node id='-820040745' action='modify' lat='0.02703935076' lon='-0.02500623733' />
+  <node id='-820040746' action='modify' lat='0.02681136302' lon='-0.0250867036' />
+  <node id='-820040747' action='modify' lat='0.02670943909' lon='-0.02504110605' />
+  <node id='-820040748' action='modify' lat='0.02652436668' lon='-0.02510547906' />
+  <node id='-820040749' action='modify' lat='0.02641707833' lon='-0.02518594533' />
+  <node id='-820040750' action='modify' lat='0.02574116173' lon='-0.02515375882' />
+  <node id='-820040751' action='modify' lat='0.02559095804' lon='-0.02507597476' />
+  <node id='-820040752' action='modify' lat='0.02541125006' lon='-0.02505451709' />
+  <node id='-820040753' action='modify' lat='0.02515107581' lon='-0.02505183488' />
+  <node id='-820040754' action='modify' lat='0.02434373097' lon='-0.02504647046' />
+  <node id='-820040755' action='modify' lat='0.02411574322' lon='-0.025027695' />
+  <node id='-820040756' action='modify' lat='0.02392262419' lon='-0.02502233058' />
+  <node id='-820040757' action='modify' lat='0.0238019248' lon='-0.02501428396' />
+  <node id='-820040758' action='modify' lat='0.02353102171' lon='-0.02500623733' />
+  <node id='-820040759' action='modify' lat='0.0225225112' lon='-0.02503037721' />
+  <node id='-820040760' action='modify' lat='0.02157032707' lon='-0.02502501279' />
+  <node id='-820040761' action='modify' lat='0.02055108771' lon='-0.02503037721' />
+  <node id='-820040762' action='modify' lat='0.02027750241' lon='-0.0250571993' />
+  <node id='-820040763' action='modify' lat='0.02017557848' lon='-0.02504110605' />
+  <node id='-820040764' action='modify' lat='0.01999050606' lon='-0.02503574163' />
+  <node id='-820040765' action='modify' lat='0.01989394655' lon='-0.02505988151' />
+  <node id='-820040766' action='modify' lat='0.0190624618' lon='-0.02506256372' />
+  <node id='-820040767' action='modify' lat='0.01847237585' lon='-0.02504110605' />
+  <node id='-820040768' action='modify' lat='0.01732170824' lon='-0.02507061034' />
+  <node id='-820040769' action='modify' lat='0.01559973012' lon='-0.0250571993' />
+  <node id='-820040770' action='modify' lat='0.0147226478' lon='-0.02508402139' />
+  <node id='-820040771' action='modify' lat='0.01458585515' lon='-0.02507329255' />
+  <node id='-820040772' action='modify' lat='0.01418888823' lon='-0.02507597476' />
+  <node id='-820040773' action='modify' lat='0.01369804399' lon='-0.02507329255' />
+  <node id='-820040774' action='modify' lat='0.01305699605' lon='-0.02506256372' />
+  <node id='-820040775' action='modify' lat='0.01211554071' lon='-0.02507329255' />
+  <node id='-820040776' action='modify' lat='0.01198947689' lon='-0.02503305942' />
+  <node id='-820040777' action='modify' lat='0.01174003146' lon='-0.02483189374' />
+  <node id='-820040778' action='modify' lat='0.01080930495' lon='-0.02391994268' />
+  <node id='-820040779' action='modify' lat='0.00987857844' lon='-0.02284437686' />
+  <node id='-820040780' action='modify' lat='0.01024067665' lon='-0.02285778791' />
+  <node id='-820040781' action='modify' lat='0.01055181289' lon='-0.02315014869' />
+  <node id='-820040782' action='modify' lat='0.011541548' lon='-0.02408087522' />
+  <node id='-820040783' action='modify' lat='0.01215040943' lon='-0.02463072807' />
+  <node id='-820040784' action='modify' lat='0.01228720209' lon='-0.02470851213' />
+  <node id='-820040785' action='modify' lat='0.01318842429' lon='-0.02471387655' />
+  <node id='-820040786' action='modify' lat='0.014481249' lon='-0.02469778329' />
+  <node id='-820040787' action='modify' lat='0.0148433472' lon='-0.02474874526' />
+  <node id='-820040788' action='modify' lat='0.01559168349' lon='-0.0247594741' />
+  <node id='-820040789' action='modify' lat='0.01719028' lon='-0.02477288514' />
+  <node id='-820040790' action='modify' lat='0.01901418204' lon='-0.02475679189' />
+  <node id='-820040791' action='modify' lat='0.01988589992' lon='-0.02477020293' />
+  <node id='-820040792' action='modify' lat='0.021184089' lon='-0.02477556735' />
+  <node id='-820040793' action='modify' lat='0.02283096521' lon='-0.02478093177' />
+  <node id='-820040794' action='modify' lat='0.0245073457' lon='-0.02478361398' />
+  <node id='-820040795' action='modify' lat='0.02585649671' lon='-0.02478361398' />
+  <node id='-820040796' action='modify' lat='0.026438536' lon='-0.02478093177' />
+  <node id='-820040797' action='modify' lat='0.02667725258' lon='-0.02472460538' />
+  <node id='-820040798' action='modify' lat='0.02696424891' lon='-0.0247004655' />
+  <node id='-820040799' action='modify' lat='0.02759456796' lon='-0.02452880412' />
+  <node id='-820040800' action='modify' lat='0.02763480109' lon='-0.02449661762' />
+  <node id='-820040801' action='modify' lat='0.02771258514' lon='-0.02449661762' />
+  <node id='-820040802' action='modify' lat='0.02821147596' lon='-0.02435446054' />
+  <node id='-820040803' action='modify' lat='0.02870500236' lon='-0.02421498567' />
+  <node id='-820040804' action='modify' lat='0.02877473978' lon='-0.02411574394' />
+  <node id='-820040805' action='modify' lat='0.02900809194' lon='-0.0240460065' />
+  <node id='-820040806' action='modify' lat='0.02904564286' lon='-0.02414524823' />
+  <node id='-820040807' action='modify' lat='0.02890885022' lon='-0.02420425683' />
+  <node id='-820040808' action='modify' lat='0.02892762568' lon='-0.02423644334' />
+  <node id='-820040809' action='modify' lat='0.02908587599' lon='-0.0242230323' />
+  <node id='-820040811' action='modify' lat='0.02971619368' lon='-0.02403929964' />
+  <node id='-820040812' action='modify' lat='0.0297510624' lon='-0.02400174871' />
+  <node id='-820040813' action='modify' lat='0.02964779736' lon='-0.02397358552' />
+  <node id='-820040814' action='modify' lat='0.02936750656' lon='-0.02404466406' />
+  <node id='-820040815' action='modify' lat='0.0293500722' lon='-0.02397224441' />
+  <node id='-820040816' action='modify' lat='0.02978593111' lon='-0.02387032047' />
+  <node id='-820040817' action='modify' lat='0.02982616424' lon='-0.02388507262' />
+  <node id='-820040818' action='modify' lat='0.03026604646' lon='-0.02380058303' />
+  <node id='-820040819' action='modify' lat='0.03051280965' lon='-0.02374023333' />
+  <node id='-820040820' action='modify' lat='0.03058522929' lon='-0.02366110817' />
+  <node id='-820040821' action='modify' lat='0.03110289555' lon='-0.02353236213' />
+  <node id='-820040822' action='modify' lat='0.0318981704' lon='-0.02324938908' />
+  <node id='-820040823' action='modify' lat='0.03211140599' lon='-0.02324134246' />
+  <node id='-820040824' action='modify' lat='0.03270551519' lon='-0.02305358782' />
+  <node id='-820040825' action='modify' lat='0.03274440721' lon='-0.02300799027' />
+  <node id='-820040826' action='modify' lat='0.03336131518' lon='-0.02275318041' />
+  <node id='-820040827' action='modify' lat='0.03362953604' lon='-0.02233475581' />
+  <node id='-820040828' action='modify' lat='0.03384277162' lon='-0.02225563064' />
+  <node id='-820040829' action='modify' lat='0.03457769676' lon='-0.02199277416' />
+  <node id='-820040830' action='modify' lat='0.0346232943' lon='-0.02199813858' />
+  <node id='-820040831' action='modify' lat='0.03477483908' lon='-0.02195119992' />
+  <node id='-820040832' action='modify' lat='0.03480166117' lon='-0.02192303672' />
+  <node id='-820040833' action='modify' lat='0.03456160351' lon='-0.02096817032' />
+  <node id='-820040834' action='modify' lat='0.03461122436' lon='-0.02092123166' />
+  <node id='-820040835' action='modify' lat='0.03470376056' lon='-0.02091854945' />
+  <node id='-820040836' action='modify' lat='0.03497198141' lon='-0.02170846' />
+  <node id='-820040837' action='modify' lat='0.03507256423' lon='-0.0218251361' />
+  <node id='-820040838' action='modify' lat='0.03532871514' lon='-0.02172991768' />
+  <node id='-820040839' action='modify' lat='0.03546818998' lon='-0.02167627349' />
+  <node id='-820040840' action='modify' lat='0.03552853968' lon='-0.02173394099' />
+  <node id='-820040841' action='modify' lat='0.0356934955' lon='-0.02168700233' />
+  <node id='-820040842' action='modify' lat='0.0357578685' lon='-0.02154082194' />
+  <node id='-820040843' action='modify' lat='0.03680527225' lon='-0.02099365264' />
+  <node id='-820040844' action='modify' lat='0.03665238637' lon='-0.02075225383' />
+  <node id='-820040845' action='modify' lat='0.03647804282' lon='-0.02067715198' />
+  <node id='-820040846' action='modify' lat='0.03630906369' lon='-0.02072274953' />
+  <node id='-820040847' action='modify' lat='0.03594964775' lon='-0.02088368207' />
+  <node id='-820040848' action='modify' lat='0.03586113487' lon='-0.02104997903' />
+  <node id='-820040849' action='modify' lat='0.03593087229' lon='-0.02131819993' />
+  <node id='-820040850' action='modify' lat='0.03611058026' lon='-0.02156496316' />
+  <node id='-820040851' action='modify' lat='0.03625541952' lon='-0.02162665397' />
+  <node id='-820040852' action='modify' lat='0.03688573851' lon='-0.02125382692' />
+  <node id='-820040853' action='modify' lat='0.03685623421' lon='-0.02111166984' />
+  <node id='-820040861' action='modify' lat='0.0345602624' lon='-0.02212822571' />
+  <node id='-820040862' action='modify' lat='0.03444492744' lon='-0.02211749688' />
+  <node id='-820040863' action='modify' lat='0.03388032254' lon='-0.02234682575' />
+  <node id='-820040864' action='modify' lat='0.03375023542' lon='-0.02243131533' />
+  <node id='-820040865' action='modify' lat='0.0337743753' lon='-0.0224514319' />
+  <node id='-820040866' action='modify' lat='0.03392860229' lon='-0.02243399754' />
+  <node id='-820040867' action='modify' lat='0.03453746363' lon='-0.02217382327' />
+  <node id='-820040868' action='modify' lat='0.03456160351' lon='-0.02214834228' />
+  <node id='-820040873' action='modify' lat='0.03271892623' lon='-0.02326816455' />
+  <node id='-820040874' action='modify' lat='0.03279000476' lon='-0.0231944038' />
+  <node id='-820040875' action='modify' lat='0.03274574832' lon='-0.02317428723' />
+  <node id='-820040876' action='modify' lat='0.03265723543' lon='-0.02319172159' />
+  <node id='-820040877' action='modify' lat='0.03216370905' lon='-0.02334728971' />
+  <node id='-820040878' action='modify' lat='0.03207519617' lon='-0.02336874738' />
+  <node id='-820040879' action='modify' lat='0.03196656672' lon='-0.02344653144' />
+  <node id='-820040880' action='modify' lat='0.03198265997' lon='-0.02347469464' />
+  <node id='-820040881' action='modify' lat='0.03213956918' lon='-0.02344653144' />
   <way id='-654' action='modify'>
     <nd ref='-26194' />
     <nd ref='-26195' />
@@ -61406,18 +62389,6 @@
     <tag k='ref' v='1A' />
   </way>
   <way id='-706' action='modify'>
-    <nd ref='-54393' />
-    <nd ref='-26253' />
-    <nd ref='-54523' />
-    <nd ref='-26254' />
-    <nd ref='-26255' />
-    <nd ref='-820028132' />
-    <nd ref='-34750' />
-    <nd ref='-26256' />
-    <nd ref='-54770' />
-    <nd ref='-26257' />
-    <nd ref='-26258' />
-    <nd ref='-26259' />
     <nd ref='-26260' />
     <nd ref='-26261' />
     <nd ref='-26262' />
@@ -63379,7 +64350,9 @@
     <nd ref='-29199' />
     <nd ref='-820025138' />
     <nd ref='-29200' />
+    <nd ref='-820039484' />
     <nd ref='-53777' />
+    <nd ref='-820039486' />
     <nd ref='-29201' />
     <nd ref='-29202' />
     <nd ref='-29203' />
@@ -64489,18 +65462,7 @@
     <nd ref='-33614' />
     <nd ref='-57242' />
     <nd ref='-33615' />
-    <nd ref='-33616' />
-    <nd ref='-33617' />
-    <nd ref='-33618' />
-    <nd ref='-33619' />
-    <nd ref='-33620' />
-    <nd ref='-33621' />
-    <nd ref='-820028133' />
-    <nd ref='-33622' />
-    <nd ref='-33623' />
-    <nd ref='-54530' />
-    <nd ref='-33624' />
-    <nd ref='-54393' />
+    <nd ref='-820038740' />
     <tag k='highway' v='trunk' />
     <tag k='network' v='US:US' />
     <tag k='oneway' v='yes' />
@@ -65629,10 +66591,7 @@
     <tag k='oneway' v='yes' />
   </way>
   <way id='-12960' action='modify'>
-    <nd ref='-35577' />
-    <nd ref='-35578' />
-    <nd ref='-35579' />
-    <nd ref='-35580' />
+    <nd ref='-820038864' />
     <nd ref='-35581' />
     <nd ref='-35582' />
     <nd ref='-35583' />
@@ -65658,37 +66617,7 @@
     <tag k='railway' v='rail' />
   </way>
   <way id='-12989' action='modify'>
-    <nd ref='-36592' />
-    <nd ref='-36591' />
-    <nd ref='-36590' />
-    <nd ref='-36589' />
-    <nd ref='-36588' />
-    <nd ref='-36594' />
-    <nd ref='-36587' />
-    <nd ref='-36586' />
-    <nd ref='-36585' />
-    <nd ref='-36584' />
-    <nd ref='-36583' />
-    <nd ref='-36582' />
-    <nd ref='-36581' />
-    <nd ref='-36580' />
-    <nd ref='-36579' />
-    <nd ref='-36578' />
-    <nd ref='-36577' />
-    <nd ref='-36576' />
-    <nd ref='-36575' />
-    <nd ref='-36574' />
-    <nd ref='-36573' />
-    <nd ref='-36572' />
-    <nd ref='-36571' />
-    <nd ref='-36570' />
-    <nd ref='-36569' />
-    <nd ref='-36568' />
-    <nd ref='-36567' />
-    <nd ref='-36566' />
-    <nd ref='-36565' />
-    <nd ref='-36564' />
-    <nd ref='-36563' />
+    <nd ref='-820039520' />
     <nd ref='-36562' />
     <nd ref='-36561' />
     <nd ref='-36560' />
@@ -65735,12 +66664,7 @@
     <tag k='railway' v='rail' />
   </way>
   <way id='-13052' action='modify'>
-    <nd ref='-35654' />
-    <nd ref='-35655' />
-    <nd ref='-35656' />
-    <nd ref='-35657' />
-    <nd ref='-35658' />
-    <nd ref='-35659' />
+    <nd ref='-820038941' />
     <nd ref='-35660' />
     <nd ref='-35661' />
     <nd ref='-35662' />
@@ -65815,22 +66739,6 @@
     <nd ref='-35786' />
     <nd ref='-35787' />
     <nd ref='-35788' />
-    <nd ref='-35789' />
-    <nd ref='-35790' />
-    <nd ref='-35791' />
-    <nd ref='-35792' />
-    <nd ref='-35793' />
-    <nd ref='-35794' />
-    <nd ref='-35811' />
-    <nd ref='-35795' />
-    <nd ref='-35796' />
-    <nd ref='-35797' />
-    <nd ref='-46520' />
-    <nd ref='-35798' />
-    <nd ref='-35799' />
-    <nd ref='-35800' />
-    <nd ref='-35801' />
-    <nd ref='-35802' />
     <tag k='railway' v='rail' />
   </way>
   <way id='-13207' action='modify'>
@@ -65904,49 +66812,9 @@
     <nd ref='-36513' />
     <nd ref='-36512' />
     <nd ref='-36511' />
-    <nd ref='-36509' />
-    <nd ref='-36508' />
-    <nd ref='-36507' />
-    <nd ref='-36506' />
-    <nd ref='-36505' />
-    <nd ref='-36504' />
-    <nd ref='-36500' />
-    <nd ref='-36499' />
-    <nd ref='-36498' />
-    <nd ref='-36497' />
-    <nd ref='-36496' />
-    <nd ref='-36503' />
-    <nd ref='-36495' />
-    <nd ref='-36494' />
-    <nd ref='-36493' />
-    <nd ref='-36492' />
-    <nd ref='-36491' />
-    <nd ref='-36490' />
-    <nd ref='-36489' />
-    <nd ref='-36488' />
-    <nd ref='-36487' />
-    <nd ref='-36486' />
-    <nd ref='-36485' />
-    <nd ref='-36484' />
-    <nd ref='-36483' />
-    <nd ref='-36482' />
-    <nd ref='-36481' />
-    <nd ref='-36480' />
-    <nd ref='-36479' />
-    <nd ref='-36478' />
-    <nd ref='-36477' />
-    <nd ref='-36476' />
     <tag k='railway' v='rail' />
   </way>
   <way id='-13347' action='modify'>
-    <nd ref='-35833' />
-    <nd ref='-35842' />
-    <nd ref='-35843' />
-    <nd ref='-35844' />
-    <nd ref='-35845' />
-    <nd ref='-35846' />
-    <nd ref='-35847' />
-    <nd ref='-35848' />
     <nd ref='-35849' />
     <nd ref='-35850' />
     <nd ref='-35851' />
@@ -67577,12 +68445,14 @@
   </way>
   <way id='-16656' action='modify'>
     <nd ref='-38006' />
+    <nd ref='-820039015' />
     <nd ref='-38005' />
     <nd ref='-38004' />
     <nd ref='-38003' />
     <nd ref='-38002' />
     <nd ref='-38001' />
     <nd ref='-38000' />
+    <tag k='name' v='Tallaloko River' />
     <tag k='waterway' v='river' />
   </way>
   <way id='-16686' action='modify'>
@@ -68137,6 +69007,7 @@
     <nd ref='-38811' />
     <nd ref='-38810' />
     <nd ref='-38809' />
+    <tag k='name' v='Vice City River' />
     <tag k='waterway' v='river' />
   </way>
   <way id='-17022' action='modify'>
@@ -76448,30 +77319,6 @@
     <nd ref='-88123' />
     <nd ref='-48973' />
     <nd ref='-48974' />
-    <nd ref='-48975' />
-    <nd ref='-48976' />
-    <nd ref='-48977' />
-    <nd ref='-48978' />
-    <nd ref='-48979' />
-    <nd ref='-48980' />
-    <nd ref='-48981' />
-    <nd ref='-48982' />
-    <nd ref='-48983' />
-    <nd ref='-48984' />
-    <nd ref='-48985' />
-    <nd ref='-54380' />
-    <nd ref='-48986' />
-    <nd ref='-48987' />
-    <nd ref='-48988' />
-    <nd ref='-48989' />
-    <nd ref='-48990' />
-    <nd ref='-48991' />
-    <nd ref='-54452' />
-    <nd ref='-48992' />
-    <nd ref='-48993' />
-    <nd ref='-48994' />
-    <nd ref='-48995' />
-    <nd ref='-820024723' />
     <tag k='highway' v='tertiary' />
   </way>
   <way id='-30436' action='modify'>
@@ -76705,17 +77552,6 @@
     <tag k='highway' v='tertiary' />
   </way>
   <way id='-30989' action='modify'>
-    <nd ref='-49448' />
-    <nd ref='-49449' />
-    <nd ref='-49450' />
-    <nd ref='-49451' />
-    <nd ref='-49452' />
-    <nd ref='-49453' />
-    <nd ref='-49454' />
-    <nd ref='-49455' />
-    <nd ref='-49456' />
-    <nd ref='-49457' />
-    <nd ref='-49458' />
     <nd ref='-49459' />
     <nd ref='-91766' />
     <nd ref='-49460' />
@@ -79551,18 +80387,24 @@
   <way id='-36159' action='modify'>
     <nd ref='-53666' />
     <nd ref='-53667' />
+    <nd ref='-820039406' />
     <nd ref='-53668' />
     <nd ref='-53669' />
+    <nd ref='-820039403' />
     <nd ref='-53670' />
     <nd ref='-53671' />
+    <nd ref='-820039400' />
     <nd ref='-53672' />
+    <nd ref='-820039398' />
     <nd ref='-53673' />
     <nd ref='-53674' />
     <nd ref='-53675' />
     <nd ref='-53676' />
     <nd ref='-53677' />
+    <nd ref='-820039396' />
     <nd ref='-53678' />
     <nd ref='-53679' />
+    <nd ref='-820039392' />
     <nd ref='-53680' />
     <nd ref='-53681' />
     <nd ref='-53682' />
@@ -79571,27 +80413,33 @@
     <nd ref='-53685' />
     <nd ref='-53686' />
     <nd ref='-53687' />
+    <nd ref='-820039386' />
     <nd ref='-53688' />
     <nd ref='-53689' />
+    <nd ref='-820039382' />
     <nd ref='-53690' />
+    <nd ref='-820039380' />
     <nd ref='-53691' />
     <nd ref='-53692' />
     <nd ref='-53693' />
     <nd ref='-53694' />
     <nd ref='-53695' />
+    <nd ref='-820039053' />
     <nd ref='-53696' />
     <nd ref='-53697' />
     <nd ref='-53698' />
+    <nd ref='-820039353' />
     <nd ref='-53699' />
     <nd ref='-53700' />
     <nd ref='-53701' />
-    <nd ref='-53702' />
+    <nd ref='-820039094' />
     <nd ref='-53703' />
     <nd ref='-53704' />
     <nd ref='-53705' />
     <nd ref='-53706' />
     <nd ref='-53707' />
     <nd ref='-53708' />
+    <nd ref='-820039345' />
     <nd ref='-53709' />
     <nd ref='-53710' />
     <nd ref='-53711' />
@@ -79600,6 +80448,7 @@
     <nd ref='-53714' />
     <nd ref='-53715' />
     <nd ref='-53716' />
+    <tag k='name' v='Kalaga River' />
     <tag k='waterway' v='river' />
   </way>
   <way id='-36231' action='modify'>
@@ -79657,10 +80506,8 @@
     <nd ref='-53771' />
     <nd ref='-53772' />
     <nd ref='-53773' />
-    <nd ref='-53774' />
-    <nd ref='-53775' />
-    <nd ref='-53776' />
     <nd ref='-53777' />
+    <nd ref='-820039488' />
     <nd ref='-57256' />
     <nd ref='-57257' />
     <tag k='waterway' v='river' />
@@ -82453,7 +83300,6 @@
     <nd ref='-57289' />
     <nd ref='-57290' />
     <nd ref='-57291' />
-    <nd ref='-57292' />
     <tag k='waterway' v='river' />
   </way>
   <way id='-42039' action='modify'>
@@ -82796,13 +83642,6 @@
     <tag k='oneway' v='yes' />
   </way>
   <way id='-43064' action='modify'>
-    <nd ref='-55372' />
-    <nd ref='-57833' />
-    <nd ref='-57834' />
-    <nd ref='-57835' />
-    <nd ref='-57836' />
-    <nd ref='-57837' />
-    <nd ref='-86197' />
     <nd ref='-57838' />
     <nd ref='-57839' />
     <nd ref='-57840' />
@@ -86565,19 +87404,7 @@
     <nd ref='-62878' />
     <nd ref='-62879' />
     <nd ref='-62880' />
-    <nd ref='-62881' />
-    <nd ref='-62882' />
-    <nd ref='-62883' />
-    <nd ref='-62884' />
-    <nd ref='-62895' />
-    <nd ref='-62885' />
-    <nd ref='-62886' />
-    <nd ref='-62887' />
-    <nd ref='-62888' />
-    <nd ref='-62889' />
-    <nd ref='-62890' />
-    <nd ref='-62891' />
-    <nd ref='-62892' />
+    <nd ref='-820039659' />
     <tag k='highway' v='unclassified' />
   </way>
   <way id='-50653' action='modify'>
@@ -89094,6 +89921,7 @@
     <nd ref='-65539' />
     <nd ref='-65507' />
     <nd ref='-65508' />
+    <nd ref='-820039851' />
     <nd ref='-65509' />
     <nd ref='-65510' />
     <nd ref='-65511' />
@@ -91302,6 +92130,7 @@
     <nd ref='-82223' />
     <nd ref='-82224' />
     <nd ref='-82225' />
+    <nd ref='-820039829' />
     <nd ref='-82226' />
     <nd ref='-82227' />
     <tag k='highway' v='unclassified' />
@@ -94776,6 +95605,7 @@
   </way>
   <way id='-67219' action='modify'>
     <nd ref='-86121' />
+    <nd ref='-820040287' />
     <nd ref='-86122' />
     <nd ref='-86123' />
     <nd ref='-86124' />
@@ -94808,6 +95638,7 @@
   <way id='-67267' action='modify'>
     <nd ref='-86121' />
     <nd ref='-86152' />
+    <tag k='waterway' v='river' />
   </way>
   <way id='-67292' action='modify'>
     <nd ref='-86182' />
@@ -94828,7 +95659,8 @@
     <nd ref='-86194' />
     <nd ref='-86195' />
     <nd ref='-86196' />
-    <nd ref='-86197' />
+    <nd ref='-820039723' />
+    <nd ref='-820039752' />
     <nd ref='-86198' />
     <nd ref='-86199' />
     <nd ref='-86200' />
@@ -94981,6 +95813,7 @@
     <nd ref='-86555' />
     <nd ref='-55910' />
     <nd ref='-55911' />
+    <nd ref='-820039841' />
     <nd ref='-55912' />
     <nd ref='-55913' />
     <nd ref='-55914' />
@@ -111564,7 +112397,7 @@
     <tag k='trees' v='apple_trees' />
   </way>
   <way id='-99660' action='modify'>
-    <nd ref='-49094' />
+    <nd ref='-820038837' />
     <nd ref='-49095' />
     <nd ref='-54775' />
     <nd ref='-49096' />
@@ -119646,6 +120479,7 @@
     <nd ref='-820021112' />
     <nd ref='-56178' />
     <nd ref='-820021113' />
+    <nd ref='-820039861' />
     <nd ref='-820021114' />
     <nd ref='-820021115' />
     <nd ref='-820021116' />
@@ -122017,23 +122851,7 @@
     <nd ref='-820025098' />
   </way>
   <way id='-125068' action='modify'>
-    <nd ref='-820025098' />
-    <nd ref='-29183' />
-    <nd ref='-820025116' />
-    <nd ref='-29184' />
-    <nd ref='-820025119' />
-    <nd ref='-29185' />
-    <nd ref='-29186' />
-    <nd ref='-29187' />
-    <nd ref='-29188' />
-    <nd ref='-29189' />
-    <nd ref='-29190' />
-    <nd ref='-820025121' />
-    <nd ref='-53832' />
-    <nd ref='-29191' />
-    <nd ref='-57291' />
-    <nd ref='-29192' />
-    <nd ref='-53807' />
+    <nd ref='-820040700' />
     <nd ref='-29193' />
     <nd ref='-820025123' />
     <nd ref='-820025125' />
@@ -131363,6 +132181,7 @@
   </way>
   <way id='-144794' action='modify'>
     <nd ref='-36444' />
+    <nd ref='-820040158' />
     <nd ref='-36443' />
     <tag k='railway' v='rail' />
   </way>
@@ -132481,6 +133300,1390 @@
     <nd ref='-820038212' />
     <tag k='natural' v='bare_rock' />
   </way>
+  <way id='-147845' action='modify'>
+    <nd ref='-54393' />
+    <nd ref='-26253' />
+    <nd ref='-54523' />
+    <nd ref='-26254' />
+    <nd ref='-26255' />
+    <nd ref='-820028132' />
+    <nd ref='-34750' />
+    <nd ref='-26256' />
+    <nd ref='-54770' />
+    <nd ref='-26257' />
+    <nd ref='-820038764' />
+    <tag k='highway' v='trunk' />
+    <tag k='network' v='US:US' />
+    <tag k='oneway' v='yes' />
+    <tag k='ref' v='628' />
+  </way>
+  <way id='-147884' action='modify'>
+    <nd ref='-820038786' />
+    <nd ref='-33618' />
+    <nd ref='-33619' />
+    <nd ref='-33620' />
+    <nd ref='-33621' />
+    <nd ref='-820028133' />
+    <nd ref='-33622' />
+    <nd ref='-33623' />
+    <nd ref='-54530' />
+    <nd ref='-33624' />
+    <nd ref='-54393' />
+    <tag k='highway' v='trunk' />
+    <tag k='network' v='US:US' />
+    <tag k='oneway' v='yes' />
+    <tag k='ref' v='628' />
+  </way>
+  <way id='-147911' action='modify'>
+    <nd ref='-820038764' />
+    <nd ref='-26258' />
+    <nd ref='-26259' />
+    <nd ref='-26260' />
+    <tag k='bridge' v='yes' />
+    <tag k='highway' v='trunk' />
+    <tag k='network' v='US:US' />
+    <tag k='oneway' v='yes' />
+    <tag k='ref' v='628' />
+  </way>
+  <way id='-147934' action='modify'>
+    <nd ref='-820038740' />
+    <nd ref='-33616' />
+    <nd ref='-33617' />
+    <nd ref='-820038786' />
+    <tag k='bridge' v='yes' />
+    <tag k='highway' v='trunk' />
+    <tag k='network' v='US:US' />
+    <tag k='oneway' v='yes' />
+    <tag k='ref' v='628' />
+  </way>
+  <way id='-148003' action='modify'>
+    <nd ref='-49094' />
+    <nd ref='-820038811' />
+    <tag k='highway' v='tertiary' />
+  </way>
+  <way id='-148009' action='modify'>
+    <nd ref='-820038811' />
+    <nd ref='-820038837' />
+    <tag k='bridge' v='yes' />
+    <tag k='highway' v='tertiary' />
+  </way>
+  <way id='-148046' action='modify'>
+    <nd ref='-35577' />
+    <nd ref='-35578' />
+    <nd ref='-35579' />
+    <nd ref='-35580' />
+    <nd ref='-820038887' />
+    <tag k='railway' v='rail' />
+  </way>
+  <way id='-148073' action='modify'>
+    <nd ref='-820038887' />
+    <nd ref='-820038864' />
+    <tag k='bridge' v='yes' />
+    <tag k='railway' v='rail' />
+  </way>
+  <way id='-148086' action='modify'>
+    <nd ref='-35654' />
+    <nd ref='-35655' />
+    <nd ref='-35656' />
+    <nd ref='-35657' />
+    <nd ref='-35658' />
+    <nd ref='-820038898' />
+    <tag k='railway' v='rail' />
+  </way>
+  <way id='-148132' action='modify'>
+    <nd ref='-820038898' />
+    <nd ref='-35659' />
+    <nd ref='-820038941' />
+    <tag k='bridge' v='yes' />
+    <tag k='railway' v='rail' />
+  </way>
+  <way id='-148148' action='modify'>
+    <nd ref='-37933' />
+    <nd ref='-820038944' />
+    <nd ref='-820038945' />
+    <nd ref='-820038946' />
+    <nd ref='-820038947' />
+    <nd ref='-820038948' />
+    <nd ref='-820038949' />
+    <nd ref='-820038950' />
+    <nd ref='-820038951' />
+    <nd ref='-820038952' />
+    <nd ref='-820038953' />
+    <nd ref='-820038954' />
+    <nd ref='-820038955' />
+    <nd ref='-820038956' />
+    <nd ref='-820038958' />
+    <nd ref='-820038959' />
+    <nd ref='-820038960' />
+    <nd ref='-820038961' />
+    <nd ref='-820038962' />
+    <nd ref='-820038963' />
+    <nd ref='-820038964' />
+    <nd ref='-820038965' />
+    <nd ref='-820038966' />
+    <nd ref='-820038967' />
+    <nd ref='-820038968' />
+    <nd ref='-820038969' />
+    <nd ref='-820038970' />
+    <nd ref='-820038971' />
+    <nd ref='-820038972' />
+    <nd ref='-820038973' />
+    <nd ref='-820038974' />
+    <nd ref='-820038975' />
+    <nd ref='-820038976' />
+    <nd ref='-820038977' />
+    <nd ref='-820038978' />
+    <nd ref='-37932' />
+    <nd ref='-38000' />
+    <nd ref='-37933' />
+    <tag k='natural' v='water' />
+    <tag k='water' v='river' />
+  </way>
+  <way id='-148349' action='modify'>
+    <nd ref='-49448' />
+    <nd ref='-49449' />
+    <nd ref='-49450' />
+    <nd ref='-49451' />
+    <nd ref='-49452' />
+    <nd ref='-49453' />
+    <nd ref='-49454' />
+    <nd ref='-49455' />
+    <nd ref='-49456' />
+    <nd ref='-49457' />
+    <tag k='highway' v='tertiary' />
+  </way>
+  <way id='-148353' action='modify'>
+    <nd ref='-49457' />
+    <nd ref='-49458' />
+    <nd ref='-49459' />
+    <tag k='bridge' v='yes' />
+    <tag k='highway' v='tertiary' />
+  </way>
+  <way id='-148436' action='modify'>
+    <nd ref='-37976' />
+    <nd ref='-820039095' />
+    <nd ref='-820039096' />
+    <nd ref='-820039097' />
+    <nd ref='-820039098' />
+    <nd ref='-820039099' />
+    <nd ref='-820039100' />
+    <nd ref='-820039101' />
+    <nd ref='-820039102' />
+    <nd ref='-820039103' />
+    <nd ref='-820039104' />
+    <nd ref='-820039105' />
+    <nd ref='-820039106' />
+    <nd ref='-820039107' />
+    <nd ref='-820039108' />
+    <nd ref='-820039109' />
+    <nd ref='-820039110' />
+    <nd ref='-820039111' />
+    <nd ref='-820039112' />
+    <nd ref='-820039113' />
+    <nd ref='-820039114' />
+    <nd ref='-820039115' />
+    <nd ref='-820039116' />
+    <nd ref='-820039117' />
+    <nd ref='-820039118' />
+    <nd ref='-820039119' />
+    <nd ref='-820039120' />
+    <nd ref='-820039121' />
+    <nd ref='-820039122' />
+    <nd ref='-820039123' />
+    <nd ref='-820039124' />
+    <nd ref='-820039125' />
+    <nd ref='-820039126' />
+    <nd ref='-820039127' />
+    <nd ref='-820039128' />
+    <nd ref='-820039129' />
+    <nd ref='-820039130' />
+    <nd ref='-820039131' />
+    <nd ref='-820039132' />
+    <nd ref='-820039133' />
+    <nd ref='-820039134' />
+    <nd ref='-820039135' />
+    <nd ref='-820039136' />
+    <nd ref='-820039137' />
+    <nd ref='-820039138' />
+    <nd ref='-820039139' />
+    <nd ref='-820039140' />
+    <nd ref='-820039141' />
+    <nd ref='-820039142' />
+    <nd ref='-820039143' />
+    <nd ref='-820039144' />
+    <nd ref='-820039145' />
+    <nd ref='-820039146' />
+    <nd ref='-820039147' />
+    <nd ref='-820039148' />
+    <nd ref='-820039149' />
+    <nd ref='-820039150' />
+    <nd ref='-820039153' />
+    <nd ref='-820039154' />
+    <nd ref='-820039155' />
+    <nd ref='-820039156' />
+    <nd ref='-820039157' />
+    <nd ref='-820039158' />
+    <nd ref='-820039159' />
+    <nd ref='-820039160' />
+    <nd ref='-820039161' />
+    <nd ref='-820039162' />
+    <nd ref='-820039163' />
+    <nd ref='-820039164' />
+    <nd ref='-820039165' />
+    <nd ref='-820039166' />
+    <nd ref='-820039167' />
+    <nd ref='-820039168' />
+    <nd ref='-820039169' />
+    <nd ref='-820039170' />
+    <nd ref='-820039171' />
+    <nd ref='-820039172' />
+    <nd ref='-820039173' />
+    <nd ref='-820039174' />
+    <nd ref='-820039175' />
+    <nd ref='-820039176' />
+    <nd ref='-820039177' />
+    <nd ref='-820039178' />
+    <nd ref='-820039179' />
+    <nd ref='-820039180' />
+    <nd ref='-820039181' />
+    <nd ref='-820039182' />
+    <nd ref='-820039183' />
+    <nd ref='-820039184' />
+    <nd ref='-820039185' />
+    <nd ref='-820039186' />
+    <nd ref='-820039187' />
+    <nd ref='-820039188' />
+    <nd ref='-820039189' />
+    <nd ref='-820039190' />
+    <nd ref='-820039191' />
+    <nd ref='-820039192' />
+    <nd ref='-820039193' />
+    <nd ref='-820039194' />
+    <nd ref='-820039195' />
+    <nd ref='-820039196' />
+    <nd ref='-820039197' />
+    <nd ref='-820039198' />
+    <nd ref='-820039199' />
+    <nd ref='-820039200' />
+    <nd ref='-820039201' />
+    <nd ref='-820039202' />
+    <nd ref='-820039203' />
+    <nd ref='-820039204' />
+    <nd ref='-820039205' />
+    <nd ref='-820039206' />
+    <nd ref='-820039207' />
+    <nd ref='-820039208' />
+    <nd ref='-820039209' />
+    <nd ref='-820039210' />
+    <nd ref='-820039211' />
+    <nd ref='-820039212' />
+    <nd ref='-820039213' />
+    <nd ref='-820039214' />
+    <nd ref='-820039215' />
+    <nd ref='-820039216' />
+    <nd ref='-820039217' />
+    <nd ref='-820039218' />
+    <nd ref='-820039219' />
+    <nd ref='-820039220' />
+    <nd ref='-820039221' />
+    <nd ref='-53666' />
+    <nd ref='-820039222' />
+    <nd ref='-820039223' />
+    <nd ref='-820039224' />
+    <nd ref='-820039225' />
+    <nd ref='-820039226' />
+    <nd ref='-820039227' />
+    <nd ref='-820039228' />
+    <nd ref='-820039229' />
+    <nd ref='-820039230' />
+    <nd ref='-820039231' />
+    <nd ref='-820039232' />
+    <nd ref='-820039233' />
+    <nd ref='-820039234' />
+    <nd ref='-820039235' />
+    <nd ref='-820039236' />
+    <nd ref='-820039237' />
+    <nd ref='-820039238' />
+    <nd ref='-820039239' />
+    <nd ref='-820039240' />
+    <nd ref='-820039241' />
+    <nd ref='-820039242' />
+    <nd ref='-820039243' />
+    <nd ref='-820039244' />
+    <nd ref='-820039245' />
+    <nd ref='-820039246' />
+    <nd ref='-820039247' />
+    <nd ref='-820039248' />
+    <nd ref='-820039249' />
+    <nd ref='-820039250' />
+    <nd ref='-820039251' />
+    <nd ref='-820039252' />
+    <nd ref='-820039253' />
+    <nd ref='-820039254' />
+    <nd ref='-820039255' />
+    <nd ref='-820039256' />
+    <nd ref='-820039257' />
+    <nd ref='-820039258' />
+    <nd ref='-820039259' />
+    <nd ref='-820039260' />
+    <nd ref='-820039261' />
+    <nd ref='-820039262' />
+    <nd ref='-820039263' />
+    <nd ref='-820039264' />
+    <nd ref='-820039265' />
+    <nd ref='-820039266' />
+    <nd ref='-820039267' />
+    <nd ref='-820039268' />
+    <nd ref='-820039269' />
+    <nd ref='-820039270' />
+    <nd ref='-820039271' />
+    <nd ref='-820039272' />
+    <nd ref='-820039273' />
+    <nd ref='-820039274' />
+    <nd ref='-820039275' />
+    <nd ref='-820039276' />
+    <nd ref='-820039277' />
+    <nd ref='-820039278' />
+    <nd ref='-820039279' />
+    <nd ref='-820039280' />
+    <nd ref='-820039281' />
+    <nd ref='-820039282' />
+    <nd ref='-820039283' />
+    <nd ref='-820039284' />
+    <nd ref='-820039285' />
+    <nd ref='-820039286' />
+    <nd ref='-820039287' />
+    <nd ref='-820039288' />
+    <nd ref='-820039289' />
+    <nd ref='-820039290' />
+    <nd ref='-820039291' />
+    <nd ref='-820039292' />
+    <nd ref='-820039293' />
+    <nd ref='-820039294' />
+    <nd ref='-820039295' />
+    <nd ref='-820039296' />
+    <nd ref='-820039297' />
+    <nd ref='-820039298' />
+    <nd ref='-820039299' />
+    <nd ref='-820039300' />
+    <nd ref='-820039301' />
+    <nd ref='-820039302' />
+    <nd ref='-820039303' />
+    <nd ref='-820039304' />
+    <nd ref='-820039305' />
+    <nd ref='-820039306' />
+    <nd ref='-820039307' />
+    <nd ref='-820039308' />
+    <nd ref='-820039309' />
+    <nd ref='-820039310' />
+    <nd ref='-820039311' />
+    <nd ref='-820039312' />
+    <nd ref='-820039313' />
+    <nd ref='-820039314' />
+    <nd ref='-820039315' />
+    <nd ref='-820039316' />
+    <nd ref='-820039317' />
+    <nd ref='-820039318' />
+    <nd ref='-820039319' />
+    <nd ref='-820039320' />
+    <nd ref='-820039321' />
+    <nd ref='-820039322' />
+    <nd ref='-820039323' />
+    <nd ref='-820039324' />
+    <nd ref='-820039325' />
+    <nd ref='-820039326' />
+    <nd ref='-820039327' />
+    <nd ref='-820039328' />
+    <nd ref='-820039329' />
+    <nd ref='-820039330' />
+    <nd ref='-820039331' />
+    <nd ref='-820039332' />
+    <nd ref='-820039333' />
+    <nd ref='-820039334' />
+    <nd ref='-820039335' />
+    <nd ref='-820039336' />
+    <nd ref='-820039337' />
+    <nd ref='-820039338' />
+    <nd ref='-820039339' />
+    <nd ref='-820039340' />
+    <nd ref='-37975' />
+    <nd ref='-53716' />
+    <nd ref='-37976' />
+    <tag k='natural' v='water' />
+    <tag k='water' v='river' />
+  </way>
+  <way id='-148750' action='modify'>
+    <nd ref='-53697' />
+    <nd ref='-820039355' />
+    <nd ref='-820039353' />
+    <tag k='waterway' v='river' />
+  </way>
+  <way id='-149010' action='modify'>
+    <nd ref='-48975' />
+    <nd ref='-48976' />
+    <nd ref='-48977' />
+    <nd ref='-48978' />
+    <nd ref='-48979' />
+    <nd ref='-48980' />
+    <nd ref='-48981' />
+    <nd ref='-48982' />
+    <nd ref='-48983' />
+    <nd ref='-48984' />
+    <nd ref='-48985' />
+    <nd ref='-54380' />
+    <nd ref='-48986' />
+    <nd ref='-48987' />
+    <nd ref='-48988' />
+    <nd ref='-48989' />
+    <nd ref='-48990' />
+    <nd ref='-48991' />
+    <nd ref='-54452' />
+    <nd ref='-48992' />
+    <nd ref='-48993' />
+    <nd ref='-48994' />
+    <nd ref='-48995' />
+    <nd ref='-820024723' />
+    <tag k='highway' v='tertiary' />
+  </way>
+  <way id='-149032' action='modify'>
+    <nd ref='-48974' />
+    <nd ref='-48975' />
+    <tag k='bridge' v='yes' />
+    <tag k='highway' v='tertiary' />
+  </way>
+  <way id='-149063' action='modify'>
+    <nd ref='-36592' />
+    <nd ref='-36591' />
+    <nd ref='-36590' />
+    <nd ref='-36589' />
+    <nd ref='-36588' />
+    <nd ref='-36594' />
+    <nd ref='-36587' />
+    <nd ref='-36586' />
+    <nd ref='-36585' />
+    <nd ref='-36584' />
+    <nd ref='-36583' />
+    <nd ref='-36582' />
+    <nd ref='-36581' />
+    <nd ref='-36580' />
+    <nd ref='-36579' />
+    <nd ref='-36578' />
+    <nd ref='-36577' />
+    <nd ref='-36576' />
+    <nd ref='-36575' />
+    <nd ref='-36574' />
+    <nd ref='-36573' />
+    <nd ref='-36572' />
+    <nd ref='-36571' />
+    <nd ref='-36570' />
+    <nd ref='-36569' />
+    <nd ref='-36568' />
+    <nd ref='-36567' />
+    <nd ref='-36566' />
+    <nd ref='-36565' />
+    <nd ref='-36564' />
+    <nd ref='-36563' />
+    <tag k='railway' v='rail' />
+  </way>
+  <way id='-149067' action='modify'>
+    <nd ref='-36509' />
+    <nd ref='-36508' />
+    <nd ref='-36507' />
+    <nd ref='-36506' />
+    <nd ref='-36505' />
+    <nd ref='-36504' />
+    <nd ref='-36500' />
+    <nd ref='-36499' />
+    <nd ref='-36498' />
+    <nd ref='-36497' />
+    <nd ref='-36496' />
+    <nd ref='-36503' />
+    <nd ref='-36495' />
+    <nd ref='-36494' />
+    <nd ref='-36493' />
+    <nd ref='-36492' />
+    <nd ref='-36491' />
+    <nd ref='-36490' />
+    <nd ref='-36489' />
+    <nd ref='-36488' />
+    <nd ref='-36487' />
+    <nd ref='-36486' />
+    <nd ref='-36485' />
+    <nd ref='-36484' />
+    <nd ref='-36483' />
+    <nd ref='-36482' />
+    <nd ref='-36481' />
+    <nd ref='-36480' />
+    <nd ref='-36479' />
+    <nd ref='-36478' />
+    <nd ref='-36477' />
+    <nd ref='-36476' />
+    <tag k='railway' v='rail' />
+  </way>
+  <way id='-149070' action='modify'>
+    <nd ref='-36511' />
+    <nd ref='-36509' />
+    <tag k='bridge' v='yes' />
+    <tag k='railway' v='rail' />
+  </way>
+  <way id='-149073' action='modify'>
+    <nd ref='-36563' />
+    <nd ref='-820039520' />
+    <tag k='bridge' v='yes' />
+    <tag k='railway' v='rail' />
+  </way>
+  <way id='-149155' action='modify'>
+    <nd ref='-820019194' />
+    <nd ref='-820019193' />
+    <nd ref='-820039558' />
+    <nd ref='-820039559' />
+    <nd ref='-820039560' />
+    <nd ref='-820039561' />
+    <nd ref='-820039562' />
+    <nd ref='-820039563' />
+    <nd ref='-820039564' />
+    <nd ref='-820039565' />
+    <nd ref='-820039566' />
+    <nd ref='-820039567' />
+    <nd ref='-820039568' />
+    <nd ref='-820039569' />
+    <nd ref='-820039570' />
+    <nd ref='-820039571' />
+    <nd ref='-820039572' />
+    <nd ref='-820039573' />
+    <nd ref='-820039574' />
+    <nd ref='-820039575' />
+    <nd ref='-820039576' />
+    <nd ref='-820039577' />
+    <nd ref='-820039578' />
+    <nd ref='-820039579' />
+    <nd ref='-820039580' />
+    <nd ref='-820020848' />
+    <nd ref='-820020849' />
+    <nd ref='-820039581' />
+    <nd ref='-820039582' />
+    <nd ref='-820039583' />
+    <nd ref='-820039584' />
+    <nd ref='-820039585' />
+    <nd ref='-820039586' />
+    <nd ref='-820039587' />
+    <nd ref='-820039588' />
+    <nd ref='-820039589' />
+    <nd ref='-820039590' />
+    <nd ref='-820039591' />
+    <nd ref='-820039592' />
+    <nd ref='-820039593' />
+    <nd ref='-820039594' />
+    <nd ref='-820039595' />
+    <nd ref='-820039596' />
+    <nd ref='-820039597' />
+    <nd ref='-820039598' />
+    <nd ref='-820039599' />
+    <nd ref='-820039600' />
+    <nd ref='-820039601' />
+    <nd ref='-820039602' />
+    <nd ref='-820039603' />
+    <nd ref='-820039604' />
+    <nd ref='-820039605' />
+    <nd ref='-820039606' />
+    <nd ref='-820039607' />
+    <nd ref='-820039608' />
+    <nd ref='-820039609' />
+    <nd ref='-820039610' />
+    <nd ref='-820039611' />
+    <nd ref='-820039612' />
+    <nd ref='-820039613' />
+    <nd ref='-820039614' />
+    <nd ref='-820039615' />
+    <nd ref='-820039616' />
+    <nd ref='-820039617' />
+    <nd ref='-820039618' />
+    <nd ref='-820039619' />
+    <nd ref='-820039620' />
+    <nd ref='-820039621' />
+    <nd ref='-820039622' />
+    <nd ref='-820039623' />
+    <nd ref='-820039624' />
+    <nd ref='-820039625' />
+    <nd ref='-820039626' />
+    <nd ref='-820039627' />
+    <nd ref='-820039628' />
+    <nd ref='-820039629' />
+    <nd ref='-820039630' />
+    <nd ref='-820039631' />
+    <nd ref='-820039632' />
+    <nd ref='-820039633' />
+    <nd ref='-820039634' />
+    <nd ref='-820039635' />
+    <nd ref='-820019194' />
+    <tag k='natural' v='water' />
+    <tag k='waterway' v='canal' />
+  </way>
+  <way id='-149268' action='modify'>
+    <nd ref='-62881' />
+    <nd ref='-62882' />
+    <nd ref='-62883' />
+    <nd ref='-62884' />
+    <nd ref='-62895' />
+    <nd ref='-62885' />
+    <nd ref='-62886' />
+    <nd ref='-62887' />
+    <nd ref='-62888' />
+    <nd ref='-62889' />
+    <nd ref='-62890' />
+    <nd ref='-62891' />
+    <nd ref='-62892' />
+    <tag k='highway' v='unclassified' />
+  </way>
+  <way id='-149294' action='modify'>
+    <nd ref='-820039659' />
+    <nd ref='-62881' />
+    <tag k='bridge' v='yes' />
+    <tag k='highway' v='unclassified' />
+  </way>
+  <way id='-149404' action='modify'>
+    <nd ref='-55372' />
+    <nd ref='-57833' />
+    <nd ref='-57834' />
+    <nd ref='-57835' />
+    <nd ref='-57836' />
+    <nd ref='-57837' />
+    <tag k='highway' v='unclassified' />
+  </way>
+  <way id='-149408' action='modify'>
+    <nd ref='-57837' />
+    <nd ref='-57838' />
+    <tag k='bridge' v='yes' />
+    <tag k='highway' v='unclassified' />
+  </way>
+  <way id='-149420' action='modify'>
+    <nd ref='-35833' />
+    <nd ref='-35842' />
+    <nd ref='-35843' />
+    <nd ref='-35844' />
+    <nd ref='-35845' />
+    <nd ref='-35846' />
+    <nd ref='-35847' />
+    <nd ref='-35848' />
+    <tag k='railway' v='rail' />
+  </way>
+  <way id='-149424' action='modify'>
+    <nd ref='-35789' />
+    <nd ref='-35790' />
+    <nd ref='-35791' />
+    <nd ref='-35792' />
+    <nd ref='-35793' />
+    <nd ref='-35794' />
+    <nd ref='-35811' />
+    <nd ref='-35795' />
+    <nd ref='-35796' />
+    <nd ref='-35797' />
+    <nd ref='-46520' />
+    <nd ref='-35798' />
+    <nd ref='-35799' />
+    <nd ref='-35800' />
+    <nd ref='-35801' />
+    <nd ref='-35802' />
+    <tag k='railway' v='rail' />
+  </way>
+  <way id='-149433' action='modify'>
+    <nd ref='-35848' />
+    <nd ref='-35849' />
+    <tag k='bridge' v='yes' />
+    <tag k='railway' v='rail' />
+  </way>
+  <way id='-149441' action='modify'>
+    <nd ref='-35788' />
+    <nd ref='-35789' />
+    <tag k='bridge' v='yes' />
+    <tag k='railway' v='rail' />
+  </way>
+  <way id='-149475' action='modify'>
+    <nd ref='-820039573' />
+    <nd ref='-820039572' />
+    <nd ref='-820039784' />
+    <nd ref='-820039785' />
+    <nd ref='-820039786' />
+    <nd ref='-820039787' />
+    <nd ref='-820039788' />
+    <nd ref='-820039789' />
+    <nd ref='-820039983' />
+    <nd ref='-820039984' />
+    <nd ref='-820039985' />
+    <nd ref='-820039986' />
+    <nd ref='-820039987' />
+    <nd ref='-820039988' />
+    <nd ref='-820039989' />
+    <nd ref='-820039990' />
+    <nd ref='-820039991' />
+    <nd ref='-820039992' />
+    <nd ref='-820039993' />
+    <nd ref='-820039994' />
+    <nd ref='-820039995' />
+    <nd ref='-820039996' />
+    <nd ref='-820039997' />
+    <nd ref='-820039998' />
+    <nd ref='-820039999' />
+    <nd ref='-820040000' />
+    <nd ref='-820040001' />
+    <nd ref='-820040002' />
+    <nd ref='-820040003' />
+    <nd ref='-820040004' />
+    <nd ref='-820040006' />
+    <nd ref='-820040007' />
+    <nd ref='-820040008' />
+    <nd ref='-820040009' />
+    <nd ref='-820040010' />
+    <nd ref='-820040011' />
+    <nd ref='-820040012' />
+    <nd ref='-820040013' />
+    <nd ref='-820040014' />
+    <nd ref='-820040015' />
+    <nd ref='-820040016' />
+    <nd ref='-820040017' />
+    <nd ref='-820040018' />
+    <nd ref='-820040019' />
+    <nd ref='-820040020' />
+    <nd ref='-820040021' />
+    <nd ref='-820040022' />
+    <nd ref='-820040023' />
+    <nd ref='-820040024' />
+    <nd ref='-820040025' />
+    <nd ref='-820040026' />
+    <nd ref='-820040027' />
+    <nd ref='-820040028' />
+    <nd ref='-820040029' />
+    <nd ref='-820040030' />
+    <nd ref='-820040031' />
+    <nd ref='-820040032' />
+    <nd ref='-820040033' />
+    <nd ref='-820040034' />
+    <nd ref='-820040035' />
+    <nd ref='-820040036' />
+    <nd ref='-820040037' />
+    <nd ref='-820040038' />
+    <nd ref='-820040039' />
+    <nd ref='-820040040' />
+    <nd ref='-820040041' />
+    <nd ref='-820040042' />
+    <nd ref='-820040043' />
+    <nd ref='-820040044' />
+    <nd ref='-820040045' />
+    <nd ref='-820040046' />
+    <nd ref='-820040047' />
+    <nd ref='-820040048' />
+    <nd ref='-820040049' />
+    <nd ref='-820040050' />
+    <nd ref='-820040051' />
+    <nd ref='-820040052' />
+    <nd ref='-820040053' />
+    <nd ref='-820040054' />
+    <nd ref='-38095' />
+    <nd ref='-38809' />
+    <nd ref='-38094' />
+    <nd ref='-820040055' />
+    <nd ref='-820040056' />
+    <nd ref='-820040057' />
+    <nd ref='-820040058' />
+    <nd ref='-820040059' />
+    <nd ref='-820040060' />
+    <nd ref='-820040061' />
+    <nd ref='-820040062' />
+    <nd ref='-820040063' />
+    <nd ref='-820040064' />
+    <nd ref='-820040065' />
+    <nd ref='-820040066' />
+    <nd ref='-820040067' />
+    <nd ref='-820040068' />
+    <nd ref='-820040069' />
+    <nd ref='-820040070' />
+    <nd ref='-820040071' />
+    <nd ref='-820040072' />
+    <nd ref='-820040073' />
+    <nd ref='-820040074' />
+    <nd ref='-820040075' />
+    <nd ref='-820040076' />
+    <nd ref='-820040077' />
+    <nd ref='-820040078' />
+    <nd ref='-820040079' />
+    <nd ref='-820040080' />
+    <nd ref='-820040081' />
+    <nd ref='-820040082' />
+    <nd ref='-820040083' />
+    <nd ref='-820040084' />
+    <nd ref='-820040085' />
+    <nd ref='-820040086' />
+    <nd ref='-820040087' />
+    <nd ref='-820040088' />
+    <nd ref='-820040089' />
+    <nd ref='-820040090' />
+    <nd ref='-820040091' />
+    <nd ref='-820040092' />
+    <nd ref='-820040093' />
+    <nd ref='-820040094' />
+    <nd ref='-820040095' />
+    <nd ref='-820040096' />
+    <nd ref='-820040097' />
+    <nd ref='-820040098' />
+    <nd ref='-820040099' />
+    <nd ref='-820040100' />
+    <nd ref='-820040101' />
+    <nd ref='-820040102' />
+    <nd ref='-820040103' />
+    <nd ref='-820040104' />
+    <nd ref='-820040105' />
+    <nd ref='-820040106' />
+    <nd ref='-820040107' />
+    <nd ref='-820040108' />
+    <nd ref='-820040109' />
+    <nd ref='-820040110' />
+    <nd ref='-820040111' />
+    <nd ref='-820040112' />
+    <nd ref='-820040113' />
+    <nd ref='-820040114' />
+    <nd ref='-820040115' />
+    <nd ref='-820040116' />
+    <nd ref='-820040117' />
+    <nd ref='-820040118' />
+    <nd ref='-820040119' />
+    <nd ref='-820040120' />
+    <nd ref='-820040121' />
+    <nd ref='-820039573' />
+    <tag k='natural' v='water' />
+    <tag k='water' v='river' />
+  </way>
+  <way id='-149534' action='modify'>
+    <nd ref='-820039841' />
+    <nd ref='-820039842' />
+    <nd ref='-820039843' />
+    <nd ref='-820039844' />
+    <nd ref='-820039845' />
+    <nd ref='-820039846' />
+    <nd ref='-820039847' />
+    <nd ref='-820039848' />
+    <nd ref='-82227' />
+    <nd ref='-820039849' />
+    <nd ref='-820039850' />
+    <nd ref='-820039851' />
+    <nd ref='-820039852' />
+    <nd ref='-820039853' />
+    <nd ref='-820039854' />
+    <nd ref='-820039855' />
+    <nd ref='-820039856' />
+    <nd ref='-820039857' />
+    <nd ref='-820039858' />
+    <nd ref='-820039859' />
+    <nd ref='-820039860' />
+    <nd ref='-820039861' />
+    <tag k='highway' v='unclassified' />
+  </way>
+  <way id='-149576' action='modify'>
+    <nd ref='-820039869' />
+    <nd ref='-820039979' />
+    <nd ref='-820039977' />
+    <nd ref='-820039975' />
+    <nd ref='-820039973' />
+    <nd ref='-820039971' />
+    <nd ref='-820039969' />
+    <nd ref='-820039967' />
+    <nd ref='-820039965' />
+    <nd ref='-820039963' />
+    <nd ref='-820039961' />
+    <nd ref='-820039959' />
+    <nd ref='-820039957' />
+    <nd ref='-820039955' />
+    <nd ref='-820039953' />
+    <nd ref='-820039951' />
+    <nd ref='-820039949' />
+    <nd ref='-820039947' />
+    <nd ref='-820039945' />
+    <nd ref='-820039867' />
+    <nd ref='-820039943' />
+    <nd ref='-820039941' />
+    <nd ref='-820039939' />
+    <nd ref='-820039937' />
+    <nd ref='-820039935' />
+    <nd ref='-820039933' />
+    <nd ref='-820039931' />
+    <nd ref='-820039929' />
+    <nd ref='-820039927' />
+    <nd ref='-820039925' />
+    <nd ref='-820039923' />
+    <nd ref='-820039921' />
+    <nd ref='-820039919' />
+    <nd ref='-820039917' />
+    <nd ref='-820039915' />
+    <nd ref='-820039913' />
+    <nd ref='-820039911' />
+    <nd ref='-820039909' />
+    <nd ref='-820039907' />
+    <nd ref='-820039868' />
+    <nd ref='-820039905' />
+    <nd ref='-820039903' />
+    <nd ref='-820039901' />
+    <nd ref='-820039899' />
+    <nd ref='-820039897' />
+    <nd ref='-820039895' />
+    <nd ref='-820039893' />
+    <nd ref='-820039891' />
+    <nd ref='-820039889' />
+    <nd ref='-820039887' />
+    <nd ref='-820039885' />
+    <nd ref='-820039883' />
+    <nd ref='-820039881' />
+    <nd ref='-820039879' />
+    <nd ref='-820039877' />
+    <nd ref='-820039875' />
+    <nd ref='-820039873' />
+    <nd ref='-820039871' />
+    <nd ref='-820039869' />
+    <tag k='building' v='stadium' />
+    <tag k='leisure' v='stadium' />
+    <tag k='name' v='Fleeca Field' />
+  </way>
+  <way id='-149804' action='modify'>
+    <nd ref='-820040145' />
+    <nd ref='-820040146' />
+    <nd ref='-820040147' />
+    <nd ref='-820040148' />
+    <nd ref='-820040145' />
+    <tag k='building' v='train_station' />
+  </way>
+  <way id='-149829' action='modify'>
+    <nd ref='-820040149' />
+    <nd ref='-820040150' />
+    <nd ref='-820040151' />
+    <nd ref='-820040152' />
+    <nd ref='-820040149' />
+    <tag k='aera' v='yes' />
+    <tag k='public_transport' v='platform' />
+    <tag k='railway' v='platform' />
+  </way>
+  <way id='-150496' action='modify'>
+    <nd ref='-820025098' />
+    <nd ref='-29183' />
+    <nd ref='-820025116' />
+    <nd ref='-29184' />
+    <nd ref='-820025119' />
+    <nd ref='-29185' />
+    <nd ref='-29186' />
+    <nd ref='-29187' />
+    <nd ref='-29188' />
+    <nd ref='-29189' />
+    <nd ref='-29190' />
+    <nd ref='-820025121' />
+    <nd ref='-820040387' />
+  </way>
+  <way id='-150515' action='modify'>
+    <nd ref='-57291' />
+    <nd ref='-57292' />
+    <tag k='waterway' v='river' />
+  </way>
+  <way id='-150517' action='modify'>
+    <nd ref='-820040387' />
+    <nd ref='-53832' />
+    <nd ref='-29191' />
+    <nd ref='-57291' />
+  </way>
+  <way id='-150525' action='modify'>
+    <nd ref='-57291' />
+    <nd ref='-820040500' />
+    <nd ref='-820040501' />
+    <nd ref='-820040502' />
+    <nd ref='-820040503' />
+    <nd ref='-820040504' />
+    <nd ref='-820040505' />
+    <nd ref='-820040506' />
+    <nd ref='-820040507' />
+    <nd ref='-820040508' />
+    <nd ref='-820040509' />
+    <nd ref='-820040510' />
+    <nd ref='-820040511' />
+    <nd ref='-820040512' />
+    <nd ref='-820040513' />
+    <nd ref='-820040514' />
+    <nd ref='-820040515' />
+    <nd ref='-820040516' />
+    <nd ref='-820040517' />
+    <nd ref='-820040518' />
+    <nd ref='-820040519' />
+    <nd ref='-820040520' />
+    <nd ref='-820040521' />
+    <nd ref='-820040522' />
+    <nd ref='-820040523' />
+    <nd ref='-820040524' />
+    <nd ref='-820040525' />
+    <nd ref='-820040526' />
+    <nd ref='-820040527' />
+    <nd ref='-820040528' />
+    <nd ref='-820040529' />
+    <nd ref='-820040530' />
+    <nd ref='-820040531' />
+    <nd ref='-820040532' />
+    <nd ref='-820040533' />
+    <nd ref='-820040534' />
+    <nd ref='-820040535' />
+    <nd ref='-820040536' />
+    <nd ref='-820040537' />
+    <nd ref='-820040538' />
+    <nd ref='-820040539' />
+    <nd ref='-820040540' />
+    <nd ref='-820040541' />
+    <nd ref='-820040542' />
+    <nd ref='-820040543' />
+    <nd ref='-820040544' />
+    <nd ref='-820040545' />
+    <nd ref='-820040546' />
+    <nd ref='-820040547' />
+    <nd ref='-820040548' />
+    <nd ref='-820040287' />
+    <nd ref='-86121' />
+    <nd ref='-86147' />
+    <nd ref='-820040549' />
+    <nd ref='-820040550' />
+    <nd ref='-820040551' />
+    <nd ref='-820040552' />
+    <nd ref='-820040553' />
+    <nd ref='-820040554' />
+    <nd ref='-820040555' />
+    <nd ref='-820040556' />
+    <nd ref='-820040557' />
+    <nd ref='-820040558' />
+    <nd ref='-820040559' />
+    <nd ref='-820040560' />
+    <nd ref='-820040561' />
+    <nd ref='-820040562' />
+    <nd ref='-820040563' />
+    <nd ref='-820040564' />
+    <nd ref='-820040565' />
+    <nd ref='-820040566' />
+    <nd ref='-820040567' />
+    <nd ref='-820040568' />
+    <nd ref='-820040569' />
+    <nd ref='-820040570' />
+    <nd ref='-820040571' />
+    <nd ref='-820040572' />
+    <nd ref='-820040573' />
+    <nd ref='-820040574' />
+    <nd ref='-820040575' />
+    <nd ref='-820040576' />
+    <nd ref='-820040577' />
+    <nd ref='-820040578' />
+    <nd ref='-820040579' />
+    <nd ref='-820040580' />
+    <nd ref='-820040581' />
+    <nd ref='-820040582' />
+    <nd ref='-820040583' />
+    <nd ref='-820040584' />
+    <nd ref='-820040585' />
+    <nd ref='-820040586' />
+    <nd ref='-820040587' />
+    <nd ref='-820040588' />
+    <nd ref='-820040589' />
+    <nd ref='-820040590' />
+    <nd ref='-820040591' />
+    <nd ref='-820040592' />
+    <nd ref='-820040593' />
+    <nd ref='-820040594' />
+    <nd ref='-820040595' />
+    <nd ref='-820020877' />
+    <nd ref='-820020878' />
+    <nd ref='-820040309' />
+    <nd ref='-820040310' />
+    <nd ref='-820040311' />
+    <nd ref='-820040312' />
+    <nd ref='-820040313' />
+    <nd ref='-820040314' />
+    <nd ref='-820040315' />
+    <nd ref='-820040316' />
+    <nd ref='-820040317' />
+    <nd ref='-820040318' />
+    <nd ref='-820040319' />
+    <nd ref='-820040320' />
+    <nd ref='-820040321' />
+    <nd ref='-820040322' />
+    <nd ref='-820040323' />
+    <nd ref='-820040324' />
+    <nd ref='-820040325' />
+    <nd ref='-820040326' />
+    <nd ref='-820040327' />
+    <nd ref='-820040328' />
+    <nd ref='-820040329' />
+    <nd ref='-820040330' />
+    <nd ref='-820040331' />
+    <nd ref='-820040332' />
+    <nd ref='-820040333' />
+    <nd ref='-820040334' />
+    <nd ref='-820040335' />
+    <nd ref='-820040336' />
+    <nd ref='-820040337' />
+    <nd ref='-820040338' />
+    <nd ref='-820040339' />
+    <nd ref='-820040340' />
+    <nd ref='-820040341' />
+    <nd ref='-820040342' />
+    <nd ref='-820040343' />
+    <nd ref='-820040344' />
+    <nd ref='-820040345' />
+    <nd ref='-820040346' />
+    <nd ref='-820040347' />
+    <nd ref='-820040348' />
+    <nd ref='-820040349' />
+    <nd ref='-820040350' />
+    <nd ref='-820040351' />
+    <nd ref='-820040352' />
+    <nd ref='-820040353' />
+    <nd ref='-820040354' />
+    <nd ref='-820040355' />
+    <nd ref='-820040356' />
+    <nd ref='-820040357' />
+    <nd ref='-820040358' />
+    <nd ref='-820040359' />
+    <nd ref='-820040360' />
+    <nd ref='-820040361' />
+    <nd ref='-820040362' />
+    <nd ref='-820040363' />
+    <nd ref='-820040364' />
+    <nd ref='-820040365' />
+    <nd ref='-820040366' />
+    <nd ref='-820040367' />
+    <nd ref='-820040368' />
+    <nd ref='-820040369' />
+    <nd ref='-820040370' />
+    <nd ref='-820040371' />
+    <nd ref='-820040372' />
+    <nd ref='-820040373' />
+    <nd ref='-820040374' />
+    <nd ref='-820040375' />
+    <nd ref='-820040376' />
+    <nd ref='-820040377' />
+    <nd ref='-820040378' />
+    <nd ref='-820040379' />
+    <nd ref='-820040380' />
+    <nd ref='-820040381' />
+    <nd ref='-820040382' />
+    <nd ref='-820040383' />
+    <nd ref='-820040384' />
+    <nd ref='-820040385' />
+    <nd ref='-820040386' />
+    <nd ref='-820040463' />
+    <nd ref='-820040387' />
+  </way>
+  <way id='-150705' action='modify'>
+    <nd ref='-820040640' />
+    <nd ref='-820040641' />
+    <nd ref='-820040642' />
+    <nd ref='-820040643' />
+    <nd ref='-820040644' />
+    <nd ref='-820040645' />
+    <nd ref='-820040646' />
+    <nd ref='-820040647' />
+    <nd ref='-820040648' />
+    <nd ref='-820040649' />
+    <nd ref='-820040650' />
+    <nd ref='-820040651' />
+    <nd ref='-820040652' />
+    <nd ref='-820040653' />
+    <nd ref='-820040654' />
+    <nd ref='-820040640' />
+    <tag k='place' v='islet' />
+  </way>
+  <way id='-150926' action='modify'>
+    <nd ref='-57291' />
+    <nd ref='-29192' />
+    <nd ref='-53807' />
+    <nd ref='-820040700' />
+  </way>
+  <way id='-150934' action='modify'>
+    <nd ref='-820040700' />
+    <nd ref='-820040701' />
+    <nd ref='-820040702' />
+    <nd ref='-820040703' />
+    <nd ref='-820040704' />
+    <nd ref='-820040705' />
+    <nd ref='-820040706' />
+    <nd ref='-820040707' />
+    <nd ref='-820040708' />
+    <nd ref='-820040709' />
+    <nd ref='-820040710' />
+    <nd ref='-820040711' />
+    <nd ref='-820040712' />
+    <nd ref='-820040713' />
+    <nd ref='-820040714' />
+    <nd ref='-820040715' />
+    <nd ref='-820040716' />
+    <nd ref='-820040717' />
+    <nd ref='-820040718' />
+    <nd ref='-820040719' />
+    <nd ref='-820040720' />
+    <nd ref='-820040721' />
+    <nd ref='-820040722' />
+    <nd ref='-820040723' />
+    <nd ref='-820040724' />
+    <nd ref='-820040725' />
+    <nd ref='-820040726' />
+    <nd ref='-820040727' />
+    <nd ref='-820040728' />
+    <nd ref='-820040729' />
+    <nd ref='-820040730' />
+    <nd ref='-820040731' />
+    <nd ref='-820040732' />
+    <nd ref='-820040733' />
+    <nd ref='-820040734' />
+    <nd ref='-820040735' />
+    <nd ref='-820040736' />
+    <nd ref='-820040737' />
+    <nd ref='-820040738' />
+    <nd ref='-820040739' />
+    <nd ref='-820040740' />
+    <nd ref='-820040741' />
+    <nd ref='-820040742' />
+    <nd ref='-820040743' />
+    <nd ref='-820040744' />
+    <nd ref='-820040745' />
+    <nd ref='-820040746' />
+    <nd ref='-820040747' />
+    <nd ref='-820040748' />
+    <nd ref='-820040749' />
+    <nd ref='-820017187' />
+    <nd ref='-820017186' />
+    <nd ref='-820040750' />
+    <nd ref='-820040751' />
+    <nd ref='-820040752' />
+    <nd ref='-820040753' />
+    <nd ref='-820040754' />
+    <nd ref='-820040755' />
+    <nd ref='-820040756' />
+    <nd ref='-820040757' />
+    <nd ref='-820040758' />
+    <nd ref='-820040759' />
+    <nd ref='-820040760' />
+    <nd ref='-820040761' />
+    <nd ref='-820040762' />
+    <nd ref='-820040763' />
+    <nd ref='-820040764' />
+    <nd ref='-820040765' />
+    <nd ref='-820040766' />
+    <nd ref='-820040767' />
+    <nd ref='-820040768' />
+    <nd ref='-820040769' />
+    <nd ref='-820040770' />
+    <nd ref='-820040771' />
+    <nd ref='-820040772' />
+    <nd ref='-820040773' />
+    <nd ref='-820040774' />
+    <nd ref='-820040775' />
+    <nd ref='-820040776' />
+    <nd ref='-820040777' />
+    <nd ref='-820040778' />
+    <nd ref='-820040779' />
+    <nd ref='-820039609' />
+    <nd ref='-820039608' />
+    <nd ref='-820040780' />
+    <nd ref='-820040781' />
+    <nd ref='-820040782' />
+    <nd ref='-820040783' />
+    <nd ref='-820040784' />
+    <nd ref='-820040785' />
+    <nd ref='-820040786' />
+    <nd ref='-820040787' />
+    <nd ref='-820040788' />
+    <nd ref='-820040789' />
+    <nd ref='-820040790' />
+    <nd ref='-820040791' />
+    <nd ref='-820040792' />
+    <nd ref='-820040793' />
+    <nd ref='-820040794' />
+    <nd ref='-820040795' />
+    <nd ref='-820040796' />
+    <nd ref='-820040797' />
+    <nd ref='-820040798' />
+    <nd ref='-820040799' />
+    <nd ref='-820040800' />
+    <nd ref='-820040801' />
+    <nd ref='-820040802' />
+    <nd ref='-820040803' />
+    <nd ref='-820040804' />
+    <nd ref='-820040805' />
+    <nd ref='-820040806' />
+    <nd ref='-820040807' />
+    <nd ref='-820040808' />
+    <nd ref='-820040809' />
+    <nd ref='-820040811' />
+    <nd ref='-820040812' />
+    <nd ref='-820040813' />
+    <nd ref='-820040814' />
+    <nd ref='-820040815' />
+    <nd ref='-820040816' />
+    <nd ref='-820040817' />
+    <nd ref='-820040818' />
+    <nd ref='-820040819' />
+    <nd ref='-820040820' />
+    <nd ref='-820040821' />
+    <nd ref='-820040822' />
+    <nd ref='-820040823' />
+    <nd ref='-820040824' />
+    <nd ref='-820040825' />
+    <nd ref='-820040826' />
+    <nd ref='-820040827' />
+    <nd ref='-820040828' />
+    <nd ref='-820040829' />
+    <nd ref='-820040830' />
+    <nd ref='-820040831' />
+    <nd ref='-820040832' />
+    <nd ref='-820040833' />
+    <nd ref='-820040834' />
+    <nd ref='-820040835' />
+    <nd ref='-820040836' />
+    <nd ref='-820040837' />
+    <nd ref='-820040838' />
+    <nd ref='-820040839' />
+    <nd ref='-820040840' />
+    <nd ref='-820040841' />
+    <nd ref='-820040842' />
+    <nd ref='-820040500' />
+    <nd ref='-57291' />
+  </way>
+  <way id='-151107' action='modify'>
+    <nd ref='-820040843' />
+    <nd ref='-820040844' />
+    <nd ref='-820040845' />
+    <nd ref='-820040846' />
+    <nd ref='-820040847' />
+    <nd ref='-820040848' />
+    <nd ref='-820040849' />
+    <nd ref='-820040850' />
+    <nd ref='-820040851' />
+    <nd ref='-820040852' />
+    <nd ref='-820040853' />
+    <nd ref='-820040843' />
+    <tag k='place' v='islet' />
+  </way>
+  <way id='-151149' action='modify'>
+    <nd ref='-820040861' />
+    <nd ref='-820040862' />
+    <nd ref='-820040863' />
+    <nd ref='-820040864' />
+    <nd ref='-820040865' />
+    <nd ref='-820040866' />
+    <nd ref='-820040867' />
+    <nd ref='-820040868' />
+    <nd ref='-820040861' />
+    <tag k='place' v='islet' />
+  </way>
+  <way id='-151179' action='modify'>
+    <nd ref='-820040873' />
+    <nd ref='-820040874' />
+    <nd ref='-820040875' />
+    <nd ref='-820040876' />
+    <nd ref='-820040877' />
+    <nd ref='-820040878' />
+    <nd ref='-820040879' />
+    <nd ref='-820040880' />
+    <nd ref='-820040881' />
+    <nd ref='-820040873' />
+    <tag k='place' v='islet' />
+  </way>
   <relation id='-60' action='modify'>
     <member type='way' ref='-135403' role='outer' />
     <member type='way' ref='-3736' role='outer' />
@@ -133551,6 +135754,9 @@
   <relation id='-498' action='modify'>
     <member type='way' ref='-119968' role='outer' />
     <member type='way' ref='-125068' role='outer' />
+    <member type='way' ref='-150926' role='outer' />
+    <member type='way' ref='-150517' role='outer' />
+    <member type='way' ref='-150496' role='outer' />
     <member type='way' ref='-125067' role='outer' />
     <member type='way' ref='-4834' role='outer' />
     <member type='way' ref='-119933' role='inner' />
@@ -134104,5 +136310,32 @@
     <tag k='natural' v='wetland' />
     <tag k='type' v='multipolygon' />
     <tag k='wetland' v='mangrove' />
+  </relation>
+  <relation id='-1291' action='modify'>
+    <member type='node' ref='-820004187' role='' />
+    <member type='node' ref='-820040158' role='stop' />
+    <member type='way' ref='-149829' role='platform' />
+    <member type='way' ref='-149804' role='' />
+    <tag k='name' v='Ambrosia' />
+    <tag k='public_transport' v='stop_area' />
+    <tag k='type' v='public_transport' />
+  </relation>
+  <relation id='-1295' action='modify'>
+    <member type='way' ref='-150517' role='outer' />
+    <member type='way' ref='-150525' role='outer' />
+    <member type='way' ref='-150705' role='inner' />
+    <tag k='natural' v='water' />
+    <tag k='type' v='multipolygon' />
+    <tag k='water' v='canal' />
+  </relation>
+  <relation id='-1327' action='modify'>
+    <member type='way' ref='-150934' role='outer' />
+    <member type='way' ref='-150926' role='outer' />
+    <member type='way' ref='-151107' role='inner' />
+    <member type='way' ref='-151149' role='inner' />
+    <member type='way' ref='-151179' role='inner' />
+    <tag k='natural' v='water' />
+    <tag k='type' v='multipolygon' />
+    <tag k='water' v='canal' />
   </relation>
 </osm>

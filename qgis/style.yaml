@@ -136,6 +136,12 @@ areas:
     level: 22
     fill: "#d8d3ca"
     outline: {colour: "#555555", width: 0.12}
+  - name: Platform
+    tags: public_transport=platform railway=platform highway=platform
+    unless: tunnel=yes
+    level: 25
+    fill: "#b8b4bc"
+    outline: {colour: "#6e6a74", width: 0.12}
   - name: Building
     tags: building=* aeroway=hangar man_made=tower|lighthouse|antenna|water_tower tomb=mausoleum barrier=toll_booth
     level: 30
@@ -333,7 +339,7 @@ points:
     size: 0.8
     outline: {colour: "#5b5566", width: 0.15}
   - name: Too small for this scale
-    tags: barrier=entrance|gate|lift_gate aeroway=aircraft_crossing ford=yes railway=crossing|level_crossing aeroway=threshold
+    tags: barrier=entrance|gate|lift_gate aeroway=aircraft_crossing ford=yes railway=crossing|level_crossing aeroway=threshold public_transport=stop_position
     hidden: yes
 
 # ---------------------------------------------------------------- names
