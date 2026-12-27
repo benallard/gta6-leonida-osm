@@ -283,6 +283,9 @@ lines:
   - name: Power line
     tags: power=line|minor_line
     strokes: [{colour: "#5b5566", width: 0.15, cap: flat, level: 40}]
+  - name: Ferry
+    tags: route=ferry
+    strokes: [{colour: "#2f6fb5", width: 0.35, dash: [2.5, 1.8], cap: flat, level: 9}]
 
 # ---------------------------------------------------------------- icons
 # Anything with a file icons/<key>/<value>.svg gets that icon, whether point or area.
