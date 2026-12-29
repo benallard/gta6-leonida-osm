@@ -59,12 +59,6 @@ areas:
     fill: "#d9edc3"
     outline: {colour: "#7fb35e", width: 0.15}
     only on: Land
-  - name: Forest
-    tags: landuse=forest natural=wood
-    level: 4
-    fill: "#d3e8bf"
-    pattern: {svg: forest, colour: "#a3cb88", size: 4.5}
-    only on: Land
   - name: Scrub, heath
     tags: natural=scrub|heath
     level: 4
@@ -84,6 +78,12 @@ areas:
     tags: natural=bare_rock|scree|rock
     level: 5
     fill: "#dcd6cf"
+    only on: Land
+  - name: Forest
+    tags: landuse=forest natural=wood
+    level: 6
+    fill: "#d3e8bf"
+    pattern: {svg: forest, colour: "#a3cb88", size: 4.5}
     only on: Land
   - name: Golf course
     tags: leisure=golf_course|miniature_golf
