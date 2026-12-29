@@ -66725,6 +66725,7 @@
     <nd ref='-26341' />
     <tag k='highway' v='secondary' />
     <tag k='oneway' v='yes' />
+    <tag k='name' v='Atlantic Avenue' />
   </way>
   <way id='-12840' action='modify'>
     <nd ref='-820021191' />
@@ -66752,6 +66753,7 @@
     <nd ref='-60523' />
     <tag k='highway' v='secondary' />
     <tag k='oneway' v='yes' />
+    <tag k='name' v='Atlantic Avenue' />
   </way>
   <way id='-12960' action='modify'>
     <nd ref='-820038864' />
@@ -79771,6 +79773,7 @@
     <nd ref='-60527' />
     <nd ref='-52678' />
     <tag k='highway' v='tertiary' />
+    <tag k='name' v='Flamingo Parkway' />
   </way>
   <way id='-34968' action='modify'>
     <nd ref='-52712' />
@@ -84119,6 +84122,7 @@
     <nd ref='-55941' />
     <nd ref='-55942' />
     <tag k='highway' v='tertiary' />
+    <tag k='name' v='Rialto Cswy' />
   </way>
   <way id='-43662' action='modify'>
     <nd ref='-58206' />
@@ -84131,6 +84135,7 @@
     <nd ref='-58212' />
     <nd ref='-58213' />
     <tag k='highway' v='unclassified' />
+    <tag k='name' v='Vineyard Drive' />
   </way>
   <way id='-43700' action='modify'>
     <nd ref='-58220' />
@@ -86588,6 +86593,7 @@
     <nd ref='-60508' />
     <nd ref='-60487' />
     <tag k='highway' v='unclassified' />
+    <tag k='name' v='Delamore Drive' />
   </way>
   <way id='-47689' action='modify'>
     <nd ref='-60508' />
@@ -86608,6 +86614,7 @@
     <nd ref='-60520' />
     <nd ref='-60521' />
     <tag k='highway' v='unclassified' />
+    <tag k='name' v='Oleander Boulevard' />
   </way>
   <way id='-47721' action='modify'>
     <nd ref='-60526' />
@@ -86694,6 +86701,7 @@
     <nd ref='-60526' />
     <tag k='highway' v='unclassified' />
     <tag k='oneway' v='yes' />
+    <tag k='name' v='Dominoe Street' />
   </way>
   <way id='-47949' action='modify'>
     <nd ref='-60700' />
@@ -86976,6 +86984,7 @@
     <nd ref='-61188' />
     <nd ref='-61189' />
     <tag k='highway' v='unclassified' />
+    <tag k='name' v='Shorebeach Road' />
   </way>
   <way id='-48427' action='modify'>
     <nd ref='-61341' />
@@ -87021,6 +87030,7 @@
     <nd ref='-61317' />
     <tag k='highway' v='tertiary' />
     <tag k='oneway' v='yes' />
+    <tag k='name' v='Thompson Avenue' />
   </way>
   <way id='-48626' action='modify'>
     <nd ref='-61341' />
@@ -87045,6 +87055,7 @@
     <nd ref='-61302' />
     <tag k='highway' v='tertiary' />
     <tag k='oneway' v='yes' />
+    <tag k='name' v='Thompson Avenue' />
   </way>
   <way id='-48681' action='modify'>
     <nd ref='-52697' />
@@ -87071,6 +87082,7 @@
     <nd ref='-52684' />
     <tag k='highway' v='tertiary' />
     <tag k='oneway' v='yes' />
+    <tag k='name' v='Atlantic Avenue' />
   </way>
   <way id='-48708' action='modify'>
     <nd ref='-52684' />
@@ -87085,6 +87097,7 @@
     <nd ref='-52689' />
     <tag k='highway' v='tertiary' />
     <tag k='oneway' v='yes' />
+    <tag k='name' v='Atlantic Avenue' />
   </way>
   <way id='-48784' action='modify'>
     <nd ref='-61190' />
@@ -87110,6 +87123,7 @@
     <nd ref='-52693' />
     <nd ref='-61585' />
     <tag k='highway' v='tertiary' />
+    <tag k='name' v='Atlantic Avenue' />
   </way>
   <way id='-48798' action='modify'>
     <nd ref='-52697' />
@@ -87119,6 +87133,7 @@
     <nd ref='-52695' />
     <tag k='highway' v='tertiary' />
     <tag k='oneway' v='yes' />
+    <tag k='name' v='Atlantic Avenue' />
   </way>
   <way id='-48863' action='modify'>
     <nd ref='-52695' />
@@ -87133,6 +87148,7 @@
     <nd ref='-58213' />
     <nd ref='-58217' />
     <tag k='highway' v='unclassified' />
+    <tag k='name' v='Atlantic Avenue' />
   </way>
   <way id='-48977' action='modify'>
     <nd ref='-52693' />
@@ -87140,6 +87156,7 @@
     <nd ref='-61188' />
     <tag k='highway' v='unclassified' />
     <tag k='oneway' v='yes' />
+    <tag k='name' v='Shorebeach Road' />
   </way>
   <way id='-49032' action='modify'>
     <nd ref='-61188' />
@@ -87147,12 +87164,14 @@
     <nd ref='-61579' />
     <tag k='highway' v='unclassified' />
     <tag k='oneway' v='yes' />
+    <tag k='name' v='Shorebeach Road' />
   </way>
   <way id='-49040' action='modify'>
     <nd ref='-61302' />
     <nd ref='-61586' />
     <nd ref='-61587' />
     <tag k='highway' v='unclassified' />
+    <tag k='name' v='Azelia Street' />
   </way>
   <way id='-49057' action='modify'>
     <nd ref='-61302' />
@@ -87163,6 +87182,7 @@
     <nd ref='-61590' />
     <nd ref='-60517' />
     <tag k='highway' v='unclassified' />
+    <tag k='name' v='North Thompson Avenue' />
   </way>
   <way id='-49126' action='modify'>
     <nd ref='-61193' />
@@ -87356,6 +87376,7 @@
     <nd ref='-58206' />
     <tag k='highway' v='unclassified' />
     <tag k='oneway' v='yes' />
+    <tag k='name' v='SW 4th Street' />
   </way>
   <way id='-49976' action='modify'>
     <nd ref='-58206' />
@@ -87364,6 +87385,7 @@
     <nd ref='-62336' />
     <tag k='highway' v='unclassified' />
     <tag k='oneway' v='yes' />
+    <tag k='name' v='Vineyard Drive' />
   </way>
   <way id='-50011' action='modify'>
     <nd ref='-62338' />
@@ -87371,11 +87393,13 @@
     <nd ref='-62340' />
     <nd ref='-52689' />
     <tag k='highway' v='tertiary' />
+    <tag k='name' v='SW 4th Street' />
   </way>
   <way id='-50056' action='modify'>
     <nd ref='-60522' />
     <nd ref='-60523' />
     <tag k='highway' v='unclassified' />
+    <tag k='name' v='Mariposa Avenue' />
   </way>
   <way id='-50062' action='modify'>
     <nd ref='-60523' />
@@ -87383,6 +87407,7 @@
     <nd ref='-60525' />
     <nd ref='-60526' />
     <tag k='highway' v='unclassified' />
+    <tag k='name' v='Mariposa Avenue' />
   </way>
   <way id='-50069' action='modify'>
     <nd ref='-60523' />
@@ -87392,11 +87417,13 @@
     <nd ref='-58217' />
     <tag k='highway' v='secondary' />
     <tag k='oneway' v='yes' />
+    <tag k='name' v='Atlantic Avenue' />
   </way>
   <way id='-50098' action='modify'>
     <nd ref='-58213' />
     <nd ref='-52684' />
     <tag k='highway' v='tertiary' />
+    <tag k='name' v='Atlantic Avenue' />
   </way>
   <way id='-50115' action='modify'>
     <nd ref='-61329' />
@@ -87495,6 +87522,7 @@
     <nd ref='-52683' />
     <nd ref='-58213' />
     <tag k='highway' v='tertiary' />
+    <tag k='name' v='Northside Avenue' />
   </way>
   <way id='-50462' action='modify'>
     <nd ref='-61726' />
@@ -87510,6 +87538,7 @@
     <nd ref='-61585' />
     <nd ref='-61302' />
     <tag k='highway' v='unclassified' />
+    <tag k='name' v='Azelia Street' />
   </way>
   <way id='-50483' action='modify'>
     <nd ref='-61585' />
@@ -87517,6 +87546,7 @@
     <nd ref='-61752' />
     <nd ref='-52695' />
     <tag k='highway' v='tertiary' />
+    <tag k='name' v='Atlantic Avenue' />
   </way>
   <way id='-50563' action='modify'>
     <nd ref='-61317' />
@@ -87695,6 +87725,7 @@
     <nd ref='-63095' />
     <nd ref='-63096' />
     <tag k='highway' v='unclassified' />
+    <tag k='name' v='Tidal Avenue' />
   </way>
   <way id='-50976' action='modify'>
     <nd ref='-63100' />
@@ -87703,6 +87734,7 @@
     <nd ref='-63096' />
     <tag k='highway' v='unclassified' />
     <tag k='oneway' v='yes' />
+    <tag k='name' v='Tidal Avenue' />
   </way>
   <way id='-50982' action='modify'>
     <nd ref='-63098' />
@@ -87712,6 +87744,7 @@
     <nd ref='-63091' />
     <tag k='highway' v='unclassified' />
     <tag k='oneway' v='yes' />
+    <tag k='name' v='Flamingo Parkway' />
   </way>
   <way id='-51034' action='modify'>
     <nd ref='-63096' />
@@ -87719,6 +87752,7 @@
     <nd ref='-63098' />
     <tag k='highway' v='unclassified' />
     <tag k='oneway' v='yes' />
+    <tag k='name' v='Tidal Avenue' />
   </way>
   <way id='-51063' action='modify'>
     <nd ref='-63136' />
@@ -87726,12 +87760,14 @@
     <nd ref='-63138' />
     <tag k='highway' v='unclassified' />
     <tag k='oneway' v='yes' />
+    <tag k='name' v='Flamingo Parkway' />
   </way>
   <way id='-51112' action='modify'>
     <nd ref='-63096' />
     <nd ref='-63165' />
     <nd ref='-63136' />
     <tag k='highway' v='unclassified' />
+    <tag k='name' v='Tidal Avenue' />
   </way>
   <way id='-51173' action='modify'>
     <nd ref='-63210' />
@@ -94401,6 +94437,7 @@
     <nd ref='-84532' />
     <tag k='highway' v='unclassified' />
     <tag k='oneway' v='yes' />
+    <tag k='name' v='North Thompson Avenue' />
   </way>
   <way id='-64865' action='modify'>
     <nd ref='-84752' />

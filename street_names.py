@@ -47,6 +47,22 @@ CLEAR = 0.85                # one name has to cover this much of the street
 CELL = 50
 
 NOT_STREETS = {"train_track", "bike_lane"}
+# GTADB abbreviates; OSM names are written out (https://wiki.openstreetmap.org/wiki/Names#Abbreviations)
+ABBREV = [(re.compile(rf"\b{a}\.?(?=\s|$)"), full) for a, full in [
+    ("Blvd", "Boulevard"), ("Avd", "Avenue"), ("Ave", "Avenue"), ("Dr", "Drive"),
+    ("St", "Street"), ("Rd", "Road"), ("Hwy", "Highway"),
+    ("Pkwy", "Parkway"), ("Ln", "Lane"), ("Ct", "Court"), ("Pl", "Place"),
+    ("Cir", "Circle"), ("Ter", "Terrace"), ("Trl", "Trail"),
+]]
+
+
+def expand(name):
+    """Blvd. Palm Drive -> Boulevard Palm Drive. Route numbers (US-82) are left alone."""
+    if ROUTE.match(name):
+        return name
+    for pattern, full in ABBREV:
+        name = pattern.sub(full, name)
+    return name
 ROUTE = re.compile(r"(I|US|SR|CR)[- ](\d+[A-Z]?)$")
 NETWORK = {"I": "US:I", "US": "US:US", "SR": "US:FL"}       # CONVENTIONS.md; for CR the county is missing
 BIG = {"motorway", "trunk", "primary", "secondary"}        # only these can be an interstate
@@ -129,7 +145,7 @@ class Streets:
                     continue
                 for cx in range(int(min(a[0], b[0]) // CELL), int(max(a[0], b[0]) // CELL) + 1):
                     for cy in range(int(min(a[1], b[1]) // CELL), int(max(a[1], b[1]) // CELL) + 1):
-                        self.grid[cx, cy].append((a, b, d["names"][way[2]]))
+                        self.grid[cx, cy].append((a, b, expand(d["names"][way[2]])))
 
     def near(self, x, y, heading):
         """{name: distance}; the name is "" for a street without one."""
