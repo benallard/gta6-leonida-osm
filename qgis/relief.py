@@ -86,7 +86,7 @@ def main():
     # offset by a hair, so ground lying exactly on a contour height doesn't fray
     gdal("gdal_contour", "-a", "elev", "-i", args.interval, "-off", 0.01, "-f", "GPKG", "-nln", "contours",
          smooth, contours)
-    for f in (land, land.with_suffix(".hdr"), metres, smooth, *OUT.glob("*.aux.xml")):
+    for f in (land, land.with_suffix(".hdr"), smooth, *OUT.glob("*.aux.xml")):
         f.unlink(missing_ok=True)
     print(f"Written: {shade.relative_to(OUT.parent)}, {contours.relative_to(OUT.parent)}")
 
