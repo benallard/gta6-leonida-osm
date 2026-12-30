@@ -23,6 +23,7 @@ names_to_paste.osm
 
 *.osm
 *.json
+boundaries.gpx
 
 *.pyc
 
