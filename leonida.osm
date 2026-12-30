@@ -99912,7 +99912,7 @@
     <nd ref='-820030150' />
     <nd ref='-820025234' />
     <tag k='highway' v='unclassified' />
-    <tag k='name' v='Ironside Brg' />
+    <tag k='name' v='Ironside Bridge' />
   </way>
   <way id='-3000342918' action='modify'>
     <nd ref='-820029753' />
@@ -100042,7 +100042,7 @@
     <nd ref='-820038975' />
     <nd ref='-820030284' />
     <tag k='highway' v='tertiary' />
-    <tag k='name' v='Rialto Cswy' />
+    <tag k='name' v='Rialto Causeway' />
   </way>
   <way id='-3000342927' action='modify'>
     <nd ref='-820030341' />
@@ -101628,7 +101628,7 @@
     <nd ref='-820031569' />
     <nd ref='-820030284' />
     <tag k='highway' v='tertiary' />
-    <tag k='name' v='Rialto Cswy' />
+    <tag k='name' v='Rialto Causeway' />
     <tag k='oneway' v='yes' />
   </way>
   <way id='-3000343019' action='modify'>
@@ -101642,7 +101642,7 @@
     <nd ref='-820030291' />
     <nd ref='-820031565' />
     <tag k='highway' v='tertiary' />
-    <tag k='name' v='Rialto Cswy' />
+    <tag k='name' v='Rialto Causeway' />
     <tag k='oneway' v='yes' />
   </way>
   <way id='-3000343020' action='modify'>
@@ -101654,7 +101654,7 @@
     <nd ref='-820030294' />
     <nd ref='-820030295' />
     <tag k='highway' v='tertiary' />
-    <tag k='name' v='Rialto Cswy' />
+    <tag k='name' v='Rialto Causeway' />
   </way>
   <way id='-3000343021' action='modify'>
     <nd ref='-3000198718' />
@@ -104788,7 +104788,7 @@
     <nd ref='-820031572' />
     <nd ref='-820031573' />
     <tag k='highway' v='unclassified' />
-    <tag k='name' v='SW 4th Street' />
+    <tag k='name' v='Southwest 4th Street' />
     <tag k='oneway' v='yes' />
   </way>
   <way id='-3000343182' action='modify'>
@@ -104806,7 +104806,7 @@
     <nd ref='-820034211' />
     <nd ref='-820027858' />
     <tag k='highway' v='tertiary' />
-    <tag k='name' v='SW 4th Street' />
+    <tag k='name' v='Southwest 4th Street' />
   </way>
   <way id='-3000343184' action='modify'>
     <nd ref='-820033548' />
@@ -104917,7 +104917,7 @@
     <nd ref='-820012091' />
     <nd ref='-820034212' />
     <tag k='highway' v='motorway' />
-    <tag k='name' v='Admiral Cswy' />
+    <tag k='name' v='Admiral Causeway' />
     <tag k='network' v='US:I' />
     <tag k='ref' v='404' />
   </way>

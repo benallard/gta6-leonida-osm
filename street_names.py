@@ -5,6 +5,7 @@ street_names.py - write GTADB's street names and route numbers onto the streets 
     python3 street_names.py --list                       # the sections, and what is left to do there
     python3 street_names.py --area "Washington Beach" --dry-run
     python3 street_names.py --area "Washington Beach"    # repeatable; --all for the whole map
+    python3 street_names.py --missing --area "Washington Beach"    # streets you don't have, see below
 
 SAVE AND CLOSE leonida.osm IN JOSM FIRST, and open it again afterwards: JOSM doesn't notice that
 the file has changed, and its next save would throw the names away.
@@ -16,6 +17,13 @@ It walks along each street without a name and looks which of GTADB's streets lie
     leonida.osm in JOSM: each node in it says what is wrong with the street it lies on. Don't merge it.
 Names, numbers, classes and positions you set yourself are never changed. Ramps (*_link) are left out.
 A street that crosses the border of a section is done as a whole.
+
+--missing is for the streets that aren't drawn yet. It only reads leonida.osm, and writes them to a
+layer of their own, streets_washington_beach.osm. Open that next to leonida.osm in JOSM, delete or
+fix what is wrong, then merge it (Ctrl+M) into leonida.osm yourself. Their ends aren't connected to
+your streets yet: the validator shows them. The highway class is a guess from GTADB's, check it.
+What runs along one of yours, within 15 m, counts as drawn. Boat lanes, bike lanes, rails, runways
+and taxiways are left out, and so are the aisles of car parks (--car-parks adds those).
 
 leonida.before-names.osm is the file as it was before the last run. Data: routes.json and
 geocoding.json of https://github.com/rolux/gtageolib (CC BY 4.0), downloaded if they aren't there.
@@ -53,6 +61,9 @@ ABBREV = [(re.compile(rf"\b{a}\.?(?=\s|$)"), full) for a, full in [
     ("St", "Street"), ("Rd", "Road"), ("Hwy", "Highway"),
     ("Pkwy", "Parkway"), ("Ln", "Lane"), ("Ct", "Court"), ("Pl", "Place"),
     ("Cir", "Circle"), ("Ter", "Terrace"), ("Trl", "Trail"),
+    ("Cswy", "Causeway"), ("Brg", "Bridge"), ("Ext", "Extension"),
+]] + [(re.compile(rf"^{a}(?=\s)"), full) for a, full in [     # only in front: SW 4th St
+    ("NE", "Northeast"), ("NW", "Northwest"), ("SE", "Southeast"), ("SW", "Southwest"),
 ]]
 
 
@@ -63,8 +74,22 @@ def expand(name):
     for pattern, full in ABBREV:
         name = pattern.sub(full, name)
     return name
+
+
+# --missing: these are no streets to draw either
+NOT_DRAWN = NOT_STREETS | {"unnamed_13"}
+NOT_DRAWN_FLAGS = ("PNF_WaterNode", "PNF_GpsOnly", "PNF_AirportRunway", "PNF_AirportTaxi", "PNF_UndergroundCarPark")
+HIGHWAY = {                 # their class -> what I mostly made of it so far
+    "highway": {"highway": "motorway"}, "expressway": {"highway": "trunk"}, "a": {"highway": "tertiary"},
+    "b": {"highway": "unclassified"}, "c": {"highway": "unclassified"}, "offroad": {"highway": "track"},
+    "alleyway": {"highway": "service", "service": "alley"},
+    "car_park": {"highway": "service", "service": "parking_aisle"},
+}                           # anything else: service
+STUB = 15                   # a loose end shorter than this (m) isn't a missing street
+# New ids: away from those of buildings_to_osm.py, and the same ones for a node in every section
+NEW_WAY, NEW_NODE = -4_000_000_000, -5_000_000_000
 ROUTE = re.compile(r"(I|US|SR|CR)[- ](\d+[A-Z]?)$")
-NETWORK = {"I": "US:I", "US": "US:US", "SR": "US:FL"}       # CONVENTIONS.md; for CR the county is missing
+NETWORK = {"I": "US:I", "US": "US:US", "SR": "US:FL"}       # for CR the county is missing
 BIG = {"motorway", "trunk", "primary", "secondary"}        # only these can be an interstate
 LEVELS = ("sublocality_level_1", "administrative_area_level_3", "locality", "administrative_area_level_2")
 
@@ -131,21 +156,25 @@ class Sections:
 
 # ---- their streets --------------------------------------------------------------------------
 
+def their_lines():
+    d = load("routes.json")
+    nodes = d["roads"]["nodes"]
+    for way in d["roads"]["ways"]:
+        if d["classes"][way[1]] not in NOT_STREETS:
+            yield [nodes[i][:2] for i in way[0]], expand(d["names"][way[2]])
+
+
 class Streets:
-    def __init__(self):
-        d = load("routes.json")
-        nodes = d["roads"]["nodes"]
+    def __init__(self, lines):
+        """lines: (points, name) of each street."""
         self.grid = defaultdict(list)
-        for way in d["roads"]["ways"]:
-            if d["classes"][way[1]] in NOT_STREETS:
-                continue
-            pts = [nodes[i][:2] for i in way[0]]
+        for pts, name in lines:
             for a, b in zip(pts, pts[1:]):
                 if a == b:
                     continue
                 for cx in range(int(min(a[0], b[0]) // CELL), int(max(a[0], b[0]) // CELL) + 1):
                     for cy in range(int(min(a[1], b[1]) // CELL), int(max(a[1], b[1]) // CELL) + 1):
-                        self.grid[cx, cy].append((a, b, expand(d["names"][way[2]])))
+                        self.grid[cx, cy].append((a, b, name))
 
     def near(self, x, y, heading):
         """{name: distance}; the name is "" for a street without one."""
@@ -396,6 +425,161 @@ def write_todo(path, todo):
     ET.ElementTree(root).write(path, encoding="utf-8", xml_declaration=True)
 
 
+# ---- the streets that aren't in leonida.osm yet -------------------------------------------------
+
+def street_tags(cls, name, flags):
+    """flags: the ones that all the nodes of the way have."""
+    tags = dict(HIGHWAY.get(cls, {"highway": "service"}))
+    if "PNF_IsRaceTrack" in flags:
+        tags = {"highway": "raceway"}
+    elif "PNF_HighwaySlipRoad" in flags and cls not in ("highway", "expressway"):
+        tags = {"highway": "motorway_link"}
+    if not (name.startswith("I-") and tags["highway"] not in BIG):
+        route = ROUTE.match(name)
+        if not route:
+            tags.update({"name": name} if name else {})
+        else:
+            tags["ref"] = route[2]
+            if route[1] in NETWORK:
+                tags["network"] = NETWORK[route[1]]
+    if "PNF_InTunnel" in flags:
+        tags["tunnel"] = "yes"
+    elif "PNF_Elevated" in flags:
+        tags["bridge"] = "yes"
+    return tags
+
+
+def join(pieces):
+    """Joins the pieces [id, node numbers, tags] that go on in each other with the same tags."""
+    ends = defaultdict(set)         # (node, tags) -> pieces that start or end there
+    alive = dict(enumerate(pieces))
+
+    def key(node, tags):
+        return node, tuple(sorted(tags.items()))
+
+    for k, (_, line, tags) in alive.items():
+        ends[key(line[0], tags)].add(k)
+        ends[key(line[-1], tags)].add(k)
+    loops = {k for k, (_, line, _) in alive.items() if line[0] == line[-1]}
+    for (node, _), here in ends.items():
+        if len(here) != 2 or here & loops:
+            continue
+        a, b = sorted(here)
+        (id_a, line_a, tags), (id_b, line_b, _) = alive[a], alive[b]
+        if tags.get("oneway") == "yes":
+            if line_a[-1] != node:
+                a, b, line_a, line_b = b, a, line_b, line_a
+            if line_a[-1] != node or line_b[0] != node:
+                continue            # they meet head-on
+        else:
+            line_a = line_a if line_a[-1] == node else line_a[::-1]
+            line_b = line_b if line_b[0] == node else line_b[::-1]
+        line = line_a + line_b[1:]
+        alive[a] = [max(id_a, id_b), line, tags]
+        del alive[b]
+        far = ends[key(line[-1], tags)]
+        far.discard(b)
+        far.add(a)
+        if line[0] == line[-1]:
+            loops.add(a)
+    return list(alive.values())
+
+
+def missing_streets(ways, car_parks):
+    """[id, node numbers, tags] of each street of theirs that I don't have, and their nodes."""
+    d = load("routes.json")
+    nodes, both_ways = d["roads"]["nodes"], set(d["roads"]["gps_both_ways"])
+    mine = Streets((w.pts, "") for w in ways if w.complete)
+    bits = {f: 1 << i for i, f in enumerate(d["node_flags"])}
+    skip = NOT_DRAWN if car_parks else NOT_DRAWN | {"car_park"}
+
+    segments = {}                   # (node, node) -> [id, forward, backward, tags]; each one only once
+    number = 0
+    for w, (line, cls, name, _, forward, backward, *_) in enumerate(d["roads"]["ways"]):
+        first, number = number, number + len(line)
+        common = ~0
+        for i in line:
+            common &= nodes[i][3]
+        flags = {f for f, bit in bits.items() if common & bit}
+        if d["classes"][cls] in skip or flags & set(NOT_DRAWN_FLAGS):
+            continue
+        if w in both_ways:
+            forward = backward = 1
+        tags = street_tags(d["classes"][cls], expand(d["names"][name]), flags)
+        for k, (a, b) in enumerate(zip(line, line[1:])):
+            pts = [nodes[a][:2], nodes[b][:2]]
+            if pts[0] == pts[1]:
+                continue
+            marks, _ = samples(pts)
+            if 2 * sum(bool(mine.near(x, y, heading)) for _, x, y, heading in marks) >= len(marks):
+                continue
+            there = segments.get((a, b)) or segments.get((b, a))
+            if there:               # the other direction of the same street
+                same = (a, b) in segments
+                there[1] |= bool(forward if same else backward)
+                there[2] |= bool(backward if same else forward)
+            else:
+                segments[a, b] = [NEW_WAY - first - k, bool(forward), bool(backward), tags]
+
+    pieces = []
+    for (a, b), (number, forward, backward, tags) in segments.items():
+        if forward != backward:
+            tags = {**tags, "oneway": "yes"}
+        pieces.append([number, [a, b] if forward or not backward else [b, a], {**tags, "source": "GTADB"}])
+    streets = join(pieces)
+    uses = Counter(i for _, line, _ in streets for i in set(line))
+    return [s for s in streets if sum(math.dist(nodes[a][:2], nodes[b][:2]) for a, b in zip(s[1], s[1][1:])) >= STUB
+            or uses[s[1][0]] > 1 and uses[s[1][-1]] > 1], nodes
+
+
+def write_missing(path, streets, nodes):
+    root = ET.Element("osm", version="0.6", upload="false", generator="street_names.py")
+    for i in dict.fromkeys(i for _, line, _ in streets for i in line):
+        lon, lat = lonlat(*nodes[i][:2])
+        ET.SubElement(root, "node", id=str(NEW_NODE - i), action="modify", visible="true",
+                      lat=f"{lat:.11f}", lon=f"{lon:.11f}")
+    for number, line, tags in streets:
+        way = ET.SubElement(root, "way", id=str(number), action="modify", visible="true")
+        for i in line:
+            ET.SubElement(way, "nd", ref=str(NEW_NODE - i))
+        for k, v in tags.items():
+            ET.SubElement(way, "tag", k=k, v=v)
+    ET.indent(root)
+    ET.ElementTree(root).write(path, encoding="utf-8", xml_declaration=True)
+
+
+def missing(args, sections, wanted, ways):
+    """--missing: never writes leonida.osm."""
+    name = re.sub(r"\W+", "_", "_".join(args.area or ["all"]).lower())
+    output = HERE / f"streets_{name}.osm"
+    if not (args.list or args.dry_run) and output.exists():
+        sys.exit(f"{output.name} is there already, maybe with your corrections. Merge it or delete it first.")
+    streets, nodes = missing_streets(ways, args.car_parks)
+    chosen, table = [], defaultdict(lambda: [0, 0.0])
+    for street in streets:
+        marks, length = samples([nodes[i][:2] for i in street[1]])
+        x, y = marks[len(marks) // 2][1:3]      # it belongs to one section only: the one of its middle
+        if wanted and not wanted & {n.lower() for n in sections.at(x, y).values()}:
+            continue
+        chosen.append(street)
+        row = table[sections.section(x, y) if args.list else street[2]["highway"]]
+        row[0] += 1
+        row[1] += length / 1000
+    if not chosen:
+        print("Nothing missing here.")
+        return
+    print(f"{'section' if args.list else 'highway':34}{'missing':>8}{'km':>8}")
+    for key, (count, km) in sorted(table.items()):
+        print(f"{key:34}{count:8}{km:8.1f}")
+    if args.list:
+        return
+    if args.dry_run:
+        print("\nDry run, nothing written.")
+        return
+    write_missing(output, chosen, nodes)
+    print(f"\n{output.name}: {len(chosen)} streets to review in JOSM. {args.osm.name} is unchanged.")
+
+
 def main():
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
@@ -405,18 +589,27 @@ def main():
                       help="section, city, county or postal code; repeatable")
     what.add_argument("--all", action="store_true", help="the whole map")
     what.add_argument("--list", action="store_true", help="list the sections and stop")
+    ap.add_argument("--missing", action="store_true",
+                    help="the streets you don't have, as a layer of their own: streets_<area>.osm")
+    ap.add_argument("--car-parks", action="store_true", help="with --missing: also the aisles of car parks")
     ap.add_argument("--dry-run", action="store_true", help="only say what would happen")
     ap.add_argument("--osm", type=Path, default=HERE / "leonida.osm")
     args = ap.parse_args()
+    if args.car_parks and not args.missing:
+        ap.error("--car-parks only works with --missing")
 
     before = args.osm.stat().st_mtime_ns
-    sections, streets = Sections(), Streets()
+    sections = Sections()
     wanted = {a.lower() for a in args.area or ()}
     unknown = wanted - set(sections.known())
     if unknown:
         sys.exit(f"No such place: {', '.join(sorted(unknown))}. See --list.")
 
     ways, used, related, lowest = read(args.osm)
+    if args.missing:
+        missing(args, sections, wanted, ways)
+        return
+    streets = Streets(their_lines())
     results = []
     for way in filter(to_do, ways):
         if wanted and not any(wanted & {n.lower() for n in sections.at(x, y).values()}

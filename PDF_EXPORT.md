@@ -16,7 +16,7 @@
 * Grab the  [OpenTopoMap QGIS stylesheet](https://github.com/FionaPrudhomme/Stylesheet-QGIS-OpenTopoMap) (clone or download ZIP).
 * For each layer: *right-click ▸ Properties ▸ Symbology ▸ Style ▸ Load Style*, and pick the matching `.qml` from that repo.
 * The style's rule filters are written for real-world OSM tags; your tagging follows OSM conventions (`highway=*`, `railway=*`, `natural=coastline`), so most rules will just match. Adjust the filters for the `gta:*` tags where you want game-specific rendering (metro, landmarks).
-* Keep your `ign-top25.mapcss` open in an editor as the color reference: JOSM MapCSS and QGIS `.qml` express the same ideas (line width, hatch, label) in different syntax, so it's a translation job, not a redesign.
+* Keep your `attic/ign-top25.mapcss` open in an editor as the color reference: JOSM MapCSS and QGIS `.qml` express the same ideas (line width, hatch, label) in different syntax, so it's a translation job, not a redesign.
 
 ## Compose the sheet
 
