@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <josm-session version="0.1">
     <viewport>
-        <center lat="0.00884064670868989" lon="-0.05656250953674317"/>
-        <scale meter-per-pixel="9.554628"/>
+        <center lat="-0.05752798782786993" lon="-0.0542664742469793"/>
+        <scale meter-per-pixel="2.388656"/>
     </viewport>
     <projection>
         <projection-choice>
