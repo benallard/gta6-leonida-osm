@@ -166,9 +166,16 @@ areas:
     only on: Land
   - name: Sports pitch
     tags: leisure=pitch|track
+    unless: sport=athletics
     level: 9
     fill: "#9fd1a0"
     outline: {colour: "#4f8a55", width: 0.1}
+  - name: Running track
+    tags: leisure=track
+    when: sport=athletics
+    level: 9
+    fill: "#c8705a"
+    outline: {colour: "#8a4030", width: 0.1}
   - name: Substation, power plant
     tags: power=substation|plant
     level: 9

@@ -156031,7 +156031,6 @@
     <nd ref='-3000050168' />
     <nd ref='-3000050169' />
     <nd ref='-3000012373' />
-    <tag k='source' v='GTADB' />
   </way>
   <way id='-3000345880' action='modify'>
     <nd ref='-3000201670' />
@@ -162674,8 +162673,9 @@
     <nd ref='-3000285456' />
     <nd ref='-3000285457' />
     <nd ref='-3000285436' />
-    <tag k='leisure' v='sports_centre' />
+    <tag k='leisure' v='track' />
     <tag k='sport' v='athletics' />
+    <tag k='surface' v='tartan' />
   </way>
   <way id='-3000346436' action='modify'>
     <nd ref='-3000285469' />
@@ -183361,6 +183361,7 @@
     <member type='way' ref='-3000345879' role='outer' />
     <member type='way' ref='-3000345878' role='inner' />
     <tag k='building' v='yes' />
+    <tag k='source' v='GTADB' />
     <tag k='type' v='multipolygon' />
   </relation>
   <relation id='-2000012443' action='modify'>
