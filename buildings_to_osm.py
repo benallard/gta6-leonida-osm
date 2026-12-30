@@ -32,8 +32,8 @@ CELL = 100
 COVERED = 0.3           # mine covers this much of theirs: it's the same building
 SMALLEST_HOLE = 2       # m2
 
-# The ids come from the position in buildings.json, so two sections never use the same ones: JOSM
-# would take them for the same object. The nodes have the lowest, see new ids in street_names.py.
+# These ids only have to be unique within the layer: JOSM gives new objects (negative ids) an id of
+# its own when it merges, and joins new nodes that have the same position and tags.
 WAY, RELATION, NODE = -1_000_000_000, -2_000_000_000, -3_000_000_000
 
 

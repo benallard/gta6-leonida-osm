@@ -25,7 +25,12 @@ fonts:
 # ---------------------------------------------------------------- areas
 # outline         with its own level it is drawn there, so other areas can't hide it
 # pattern         an SVG from patterns/, with its own optional level
-# only on: Land   cuts off what is drawn beyond the shore
+# only on: Land   cuts off what is drawn beyond the shore. So one residential area can span several
+#                 islands, but it needs a clean coastline: where there is no land, nothing is drawn,
+#                 and nothing warns you. If an area is missing, look at the land under it first.
+#                 An inner ring in the relation that is the island itself (say natural=beach +
+#                 place=islet) is a hole in the land, so a wood in it isn't drawn. Leave the wood out
+#                 of that relation and draw it on top of the beach: its level is higher.
 areas:
   - name: Land
     tags: natural=coastline place=island|islet

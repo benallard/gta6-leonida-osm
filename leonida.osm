@@ -142799,7 +142799,7 @@
     <nd ref='-820062542' />
     <nd ref='-820062543' />
     <nd ref='-820062521' />
-    <tag k='landuse' v='forest' />
+    <tag k='natural' v='wood' />
   </way>
   <way id='-3000345190' action='modify'>
     <nd ref='-820034138' />
@@ -143028,7 +143028,7 @@
     <nd ref='-820062664' />
     <nd ref='-820062665' />
     <nd ref='-820062648' />
-    <tag k='landuse' v='forest' />
+    <tag k='natural' v='wood' />
   </way>
   <way id='-3000345198' action='modify'>
     <nd ref='-820062668' />
@@ -143602,9 +143602,7 @@
     <nd ref='-820063082' />
     <nd ref='-820063083' />
     <nd ref='-820063076' />
-    <tag k='landuse' v='forest' />
     <tag k='natural' v='coastline' />
-    <tag k='place' v='islet' />
   </way>
   <way id='-3000345231' action='modify'>
     <nd ref='-820063084' />
@@ -143631,9 +143629,7 @@
     <nd ref='-820063100' />
     <nd ref='-820063101' />
     <nd ref='-820063091' />
-    <tag k='landuse' v='forest' />
     <tag k='natural' v='coastline' />
-    <tag k='place' v='islet' />
   </way>
   <way id='-3000345233' action='modify'>
     <nd ref='-820063102' />
@@ -144526,9 +144522,7 @@
     <nd ref='-820063714' />
     <nd ref='-820063715' />
     <nd ref='-820063707' />
-    <tag k='landuse' v='forest' />
     <tag k='natural' v='coastline' />
-    <tag k='place' v='islet' />
   </way>
   <way id='-3000345268' action='modify'>
     <nd ref='-820063716' />
@@ -144599,9 +144593,7 @@
     <nd ref='-820063776' />
     <nd ref='-820063777' />
     <nd ref='-820063772' />
-    <tag k='landuse' v='forest' />
     <tag k='natural' v='coastline' />
-    <tag k='place' v='islet' />
   </way>
   <way id='-3000345270' action='modify'>
     <nd ref='-820063778' />
@@ -144614,9 +144606,7 @@
     <nd ref='-820063785' />
     <nd ref='-820063786' />
     <nd ref='-820063778' />
-    <tag k='landuse' v='forest' />
     <tag k='natural' v='coastline' />
-    <tag k='place' v='islet' />
   </way>
   <way id='-3000345271' action='modify'>
     <nd ref='-820063787' />
@@ -146476,9 +146466,7 @@
     <nd ref='-820064685' />
     <nd ref='-820064686' />
     <nd ref='-820064672' />
-    <tag k='landuse' v='forest' />
     <tag k='natural' v='coastline' />
-    <tag k='place' v='islet' />
   </way>
   <way id='-3000345343' action='modify'>
     <nd ref='-820064687' />
@@ -147294,9 +147282,7 @@
     <nd ref='-820065439' />
     <nd ref='-820065440' />
     <nd ref='-820065436' />
-    <tag k='landuse' v='forest' />
     <tag k='natural' v='coastline' />
-    <tag k='place' v='islet' />
   </way>
   <way id='-3000345375' action='modify'>
     <nd ref='-820065441' />
@@ -147304,9 +147290,7 @@
     <nd ref='-820065443' />
     <nd ref='-820065444' />
     <nd ref='-820065441' />
-    <tag k='landuse' v='forest' />
     <tag k='natural' v='coastline' />
-    <tag k='place' v='islet' />
   </way>
   <way id='-3000345376' action='modify'>
     <nd ref='-820065445' />
@@ -147315,9 +147299,7 @@
     <nd ref='-820065448' />
     <nd ref='-820065449' />
     <nd ref='-820065445' />
-    <tag k='landuse' v='forest' />
     <tag k='natural' v='coastline' />
-    <tag k='place' v='islet' />
   </way>
   <way id='-3000345377' action='modify'>
     <nd ref='-820065450' />
@@ -147325,27 +147307,21 @@
     <nd ref='-820065452' />
     <nd ref='-820065453' />
     <nd ref='-820065450' />
-    <tag k='landuse' v='forest' />
     <tag k='natural' v='coastline' />
-    <tag k='place' v='islet' />
   </way>
   <way id='-3000345378' action='modify'>
     <nd ref='-820065454' />
     <nd ref='-820065455' />
     <nd ref='-820065456' />
     <nd ref='-820065454' />
-    <tag k='landuse' v='forest' />
     <tag k='natural' v='coastline' />
-    <tag k='place' v='islet' />
   </way>
   <way id='-3000345379' action='modify'>
     <nd ref='-820065457' />
     <nd ref='-820065458' />
     <nd ref='-820065459' />
     <nd ref='-820065457' />
-    <tag k='landuse' v='forest' />
     <tag k='natural' v='coastline' />
-    <tag k='place' v='islet' />
   </way>
   <way id='-3000345380' action='modify'>
     <nd ref='-820065460' />
@@ -147370,9 +147346,7 @@
     <nd ref='-820065479' />
     <nd ref='-820065480' />
     <nd ref='-820065460' />
-    <tag k='landuse' v='forest' />
     <tag k='natural' v='coastline' />
-    <tag k='place' v='islet' />
   </way>
   <way id='-3000345381' action='modify'>
     <nd ref='-820065481' />
@@ -147529,9 +147503,7 @@
     <nd ref='-820065591' />
     <nd ref='-820065592' />
     <nd ref='-820065588' />
-    <tag k='landuse' v='forest' />
     <tag k='natural' v='coastline' />
-    <tag k='place' v='islet' />
   </way>
   <way id='-3000345391' action='modify'>
     <nd ref='-820065630' />
@@ -147583,9 +147555,7 @@
     <nd ref='-820065639' />
     <nd ref='-820065640' />
     <nd ref='-820065633' />
-    <tag k='landuse' v='forest' />
     <tag k='natural' v='coastline' />
-    <tag k='place' v='island' />
   </way>
   <way id='-3000345393' action='modify'>
     <nd ref='-820065641' />
@@ -148449,9 +148419,7 @@
     <nd ref='-820066296' />
     <nd ref='-820066297' />
     <nd ref='-820066245' />
-    <tag k='landuse' v='forest' />
     <tag k='natural' v='coastline' />
-    <tag k='place' v='island' />
   </way>
   <way id='-3000345426' action='modify'>
     <nd ref='-820066298' />
@@ -148640,9 +148608,7 @@
     <nd ref='-820066441' />
     <nd ref='-820066442' />
     <nd ref='-820066436' />
-    <tag k='landuse' v='forest' />
     <tag k='natural' v='coastline' />
-    <tag k='place' v='islet' />
   </way>
   <way id='-3000345440' action='modify'>
     <nd ref='-820066443' />
@@ -148653,9 +148619,7 @@
     <nd ref='-820066448' />
     <nd ref='-820066449' />
     <nd ref='-820066443' />
-    <tag k='landuse' v='forest' />
     <tag k='natural' v='coastline' />
-    <tag k='place' v='islet' />
   </way>
   <way id='-3000345441' action='modify'>
     <nd ref='-820066450' />
@@ -148666,9 +148630,7 @@
     <nd ref='-820066455' />
     <nd ref='-820066456' />
     <nd ref='-820066450' />
-    <tag k='landuse' v='forest' />
     <tag k='natural' v='coastline' />
-    <tag k='place' v='islet' />
   </way>
   <way id='-3000345442' action='modify'>
     <nd ref='-820066457' />
@@ -148681,9 +148643,7 @@
     <nd ref='-820066464' />
     <nd ref='-820066465' />
     <nd ref='-820066457' />
-    <tag k='landuse' v='forest' />
     <tag k='natural' v='coastline' />
-    <tag k='place' v='islet' />
   </way>
   <way id='-3000345443' action='modify'>
     <nd ref='-820066466' />
@@ -148694,9 +148654,7 @@
     <nd ref='-820066471' />
     <nd ref='-820066472' />
     <nd ref='-820066466' />
-    <tag k='landuse' v='forest' />
     <tag k='natural' v='coastline' />
-    <tag k='place' v='islet' />
   </way>
   <way id='-3000345444' action='modify'>
     <nd ref='-820066473' />
@@ -148705,9 +148663,7 @@
     <nd ref='-820066476' />
     <nd ref='-820066477' />
     <nd ref='-820066473' />
-    <tag k='landuse' v='forest' />
     <tag k='natural' v='coastline' />
-    <tag k='place' v='islet' />
   </way>
   <way id='-3000345445' action='modify'>
     <nd ref='-820066478' />
@@ -148719,9 +148675,7 @@
     <nd ref='-820066484' />
     <nd ref='-820066485' />
     <nd ref='-820066478' />
-    <tag k='landuse' v='forest' />
     <tag k='natural' v='coastline' />
-    <tag k='place' v='islet' />
   </way>
   <way id='-3000345446' action='modify'>
     <nd ref='-820066486' />
@@ -148733,9 +148687,7 @@
     <nd ref='-820066492' />
     <nd ref='-820066493' />
     <nd ref='-820066486' />
-    <tag k='landuse' v='forest' />
     <tag k='natural' v='coastline' />
-    <tag k='place' v='islet' />
   </way>
   <way id='-3000345447' action='modify'>
     <nd ref='-820066494' />
@@ -148747,9 +148699,7 @@
     <nd ref='-820066500' />
     <nd ref='-820066501' />
     <nd ref='-820066494' />
-    <tag k='landuse' v='forest' />
     <tag k='natural' v='coastline' />
-    <tag k='place' v='islet' />
   </way>
   <way id='-3000345448' action='modify'>
     <nd ref='-820066502' />
@@ -148759,9 +148709,7 @@
     <nd ref='-820066506' />
     <nd ref='-820066507' />
     <nd ref='-820066502' />
-    <tag k='landuse' v='forest' />
     <tag k='natural' v='coastline' />
-    <tag k='place' v='islet' />
   </way>
   <way id='-3000345449' action='modify'>
     <nd ref='-820066508' />
@@ -148771,9 +148719,7 @@
     <nd ref='-820066512' />
     <nd ref='-820066513' />
     <nd ref='-820066508' />
-    <tag k='landuse' v='forest' />
     <tag k='natural' v='coastline' />
-    <tag k='place' v='islet' />
   </way>
   <way id='-3000345450' action='modify'>
     <nd ref='-820066514' />
@@ -148786,9 +148732,7 @@
     <nd ref='-820066521' />
     <nd ref='-820066522' />
     <nd ref='-820066514' />
-    <tag k='landuse' v='forest' />
     <tag k='natural' v='coastline' />
-    <tag k='place' v='islet' />
   </way>
   <way id='-3000345451' action='modify'>
     <nd ref='-820066523' />
@@ -148797,9 +148741,7 @@
     <nd ref='-820066526' />
     <nd ref='-820066527' />
     <nd ref='-820066523' />
-    <tag k='landuse' v='forest' />
     <tag k='natural' v='coastline' />
-    <tag k='place' v='islet' />
   </way>
   <way id='-3000345452' action='modify'>
     <nd ref='-820066528' />
@@ -182689,7 +182631,7 @@
     <member type='way' ref='-3000344983' role='outer' />
     <member type='way' ref='-3000345019' role='inner' />
     <member type='way' ref='-3000345018' role='inner' />
-    <tag k='landuse' v='forest' />
+    <tag k='natural' v='wood' />
     <tag k='type' v='multipolygon' />
   </relation>
   <relation id='-560' action='modify'>
@@ -182758,7 +182700,7 @@
     <member type='way' ref='-3000345188' role='outer' />
     <member type='way' ref='-3000345186' role='inner' />
     <member type='way' ref='-3000345591' role='inner' />
-    <tag k='landuse' v='forest' />
+    <tag k='natural' v='wood' />
     <tag k='type' v='multipolygon' />
   </relation>
   <relation id='-616' action='modify'>
@@ -183129,7 +183071,7 @@
     <member type='way' ref='-3000345493' role='outer' />
     <member type='way' ref='-3000345491' role='outer' />
     <member type='way' ref='-3000345265' role='outer' />
-    <tag k='landuse' v='forest' />
+    <tag k='natural' v='wood' />
     <tag k='type' v='multipolygon' />
   </relation>
   <relation id='-1167' action='modify'>
@@ -183151,7 +183093,7 @@
   <relation id='-1186' action='modify'>
     <member type='way' ref='-3000345495' role='outer' />
     <member type='way' ref='-3000345496' role='outer' />
-    <tag k='landuse' v='forest' />
+    <tag k='natural' v='wood' />
     <tag k='type' v='multipolygon' />
   </relation>
   <relation id='-1200' action='modify'>
@@ -183173,13 +183115,13 @@
     <member type='way' ref='-3000345499' role='outer' />
     <member type='way' ref='-3000345253' role='outer' />
     <member type='way' ref='-3000345502' role='outer' />
-    <tag k='landuse' v='forest' />
+    <tag k='natural' v='wood' />
     <tag k='type' v='multipolygon' />
   </relation>
   <relation id='-1239' action='modify'>
     <member type='way' ref='-3000345504' role='outer' />
     <member type='way' ref='-3000345371' role='outer' />
-    <tag k='landuse' v='forest' />
+    <tag k='natural' v='wood' />
     <tag k='place' v='island' />
     <tag k='type' v='multipolygon' />
   </relation>
@@ -183199,7 +183141,7 @@
   <relation id='-1277' action='modify'>
     <member type='way' ref='-3000345365' role='outer' />
     <member type='way' ref='-3000345506' role='outer' />
-    <tag k='landuse' v='forest' />
+    <tag k='natural' v='wood' />
     <tag k='place' v='island' />
     <tag k='type' v='multipolygon' />
   </relation>
@@ -183315,13 +183257,13 @@
     <member type='way' ref='-3000345650' role='outer' />
     <member type='way' ref='-3000345654' role='outer' />
     <member type='way' ref='-3000345651' role='outer' />
-    <tag k='landuse' v='forest' />
+    <tag k='natural' v='wood' />
     <tag k='type' v='multipolygon' />
   </relation>
   <relation id='-1460' action='modify'>
     <member type='way' ref='-3000345642' role='outer' />
     <member type='way' ref='-3000345647' role='outer' />
-    <tag k='landuse' v='forest' />
+    <tag k='natural' v='wood' />
     <tag k='type' v='multipolygon' />
   </relation>
   <relation id='-1510' action='modify'>
@@ -183335,7 +183277,7 @@
   <relation id='-1528' action='modify'>
     <member type='way' ref='-3000345667' role='outer' />
     <member type='way' ref='-3000345666' role='outer' />
-    <tag k='landuse' v='forest' />
+    <tag k='natural' v='wood' />
     <tag k='type' v='multipolygon' />
   </relation>
   <relation id='-1539' action='modify'>
@@ -183353,7 +183295,7 @@
     <member type='way' ref='-3000345662' role='outer' />
     <member type='way' ref='-3000345664' role='outer' />
     <member type='way' ref='-3000345668' role='outer' />
-    <tag k='landuse' v='forest' />
+    <tag k='natural' v='wood' />
     <tag k='type' v='multipolygon' />
   </relation>
   <relation id='-1571' action='modify'>
@@ -183382,7 +183324,7 @@
     <member type='way' ref='-3000345656' role='outer' />
     <member type='way' ref='-3000345655' role='outer' />
     <member type='way' ref='-3000345657' role='outer' />
-    <tag k='landuse' v='forest' />
+    <tag k='natural' v='wood' />
     <tag k='type' v='multipolygon' />
   </relation>
   <relation id='-1667' action='modify'>
@@ -183400,7 +183342,7 @@
   <relation id='-1682' action='modify'>
     <member type='way' ref='-3000345688' role='outer' />
     <member type='way' ref='-3000345391' role='outer' />
-    <tag k='landuse' v='forest' />
+    <tag k='natural' v='wood' />
     <tag k='type' v='multipolygon' />
   </relation>
   <relation id='-2000012419' action='modify'>
@@ -183587,7 +183529,6 @@
   </relation>
   <relation id='-2000012740' action='modify'>
     <member type='way' ref='-3000342258' role='outer' />
-    <member type='way' ref='-3000346283' role='inner' />
     <tag k='natural' v='beach' />
     <tag k='place' v='islet' />
     <tag k='type' v='multipolygon' />
@@ -183741,6 +183682,180 @@
     <member type='way' ref='-3000349699' role='inner' />
     <member type='way' ref='-3000349698' role='inner' />
     <tag k='building' v='yes' />
+    <tag k='type' v='multipolygon' />
+  </relation>
+  <relation id='-3000350960' action='modify'>
+    <member type='way' ref='-3000345230' role='outer' />
+    <tag k='natural' v='wood' />
+    <tag k='place' v='islet' />
+    <tag k='type' v='multipolygon' />
+  </relation>
+  <relation id='-3000350961' action='modify'>
+    <member type='way' ref='-3000345232' role='outer' />
+    <tag k='natural' v='wood' />
+    <tag k='place' v='islet' />
+    <tag k='type' v='multipolygon' />
+  </relation>
+  <relation id='-3000350962' action='modify'>
+    <member type='way' ref='-3000345267' role='outer' />
+    <tag k='natural' v='wood' />
+    <tag k='place' v='islet' />
+    <tag k='type' v='multipolygon' />
+  </relation>
+  <relation id='-3000350963' action='modify'>
+    <member type='way' ref='-3000345269' role='outer' />
+    <tag k='natural' v='wood' />
+    <tag k='place' v='islet' />
+    <tag k='type' v='multipolygon' />
+  </relation>
+  <relation id='-3000350964' action='modify'>
+    <member type='way' ref='-3000345270' role='outer' />
+    <tag k='natural' v='wood' />
+    <tag k='place' v='islet' />
+    <tag k='type' v='multipolygon' />
+  </relation>
+  <relation id='-3000350965' action='modify'>
+    <member type='way' ref='-3000345342' role='outer' />
+    <tag k='natural' v='wood' />
+    <tag k='place' v='islet' />
+    <tag k='type' v='multipolygon' />
+  </relation>
+  <relation id='-3000350966' action='modify'>
+    <member type='way' ref='-3000345374' role='outer' />
+    <tag k='natural' v='wood' />
+    <tag k='place' v='islet' />
+    <tag k='type' v='multipolygon' />
+  </relation>
+  <relation id='-3000350967' action='modify'>
+    <member type='way' ref='-3000345375' role='outer' />
+    <tag k='natural' v='wood' />
+    <tag k='place' v='islet' />
+    <tag k='type' v='multipolygon' />
+  </relation>
+  <relation id='-3000350968' action='modify'>
+    <member type='way' ref='-3000345376' role='outer' />
+    <tag k='natural' v='wood' />
+    <tag k='place' v='islet' />
+    <tag k='type' v='multipolygon' />
+  </relation>
+  <relation id='-3000350969' action='modify'>
+    <member type='way' ref='-3000345377' role='outer' />
+    <tag k='natural' v='wood' />
+    <tag k='place' v='islet' />
+    <tag k='type' v='multipolygon' />
+  </relation>
+  <relation id='-3000350970' action='modify'>
+    <member type='way' ref='-3000345378' role='outer' />
+    <tag k='natural' v='wood' />
+    <tag k='place' v='islet' />
+    <tag k='type' v='multipolygon' />
+  </relation>
+  <relation id='-3000350971' action='modify'>
+    <member type='way' ref='-3000345379' role='outer' />
+    <tag k='natural' v='wood' />
+    <tag k='place' v='islet' />
+    <tag k='type' v='multipolygon' />
+  </relation>
+  <relation id='-3000350972' action='modify'>
+    <member type='way' ref='-3000345380' role='outer' />
+    <tag k='natural' v='wood' />
+    <tag k='place' v='islet' />
+    <tag k='type' v='multipolygon' />
+  </relation>
+  <relation id='-3000350973' action='modify'>
+    <member type='way' ref='-3000345390' role='outer' />
+    <tag k='natural' v='wood' />
+    <tag k='place' v='islet' />
+    <tag k='type' v='multipolygon' />
+  </relation>
+  <relation id='-3000350974' action='modify'>
+    <member type='way' ref='-3000345392' role='outer' />
+    <tag k='natural' v='wood' />
+    <tag k='place' v='island' />
+    <tag k='type' v='multipolygon' />
+  </relation>
+  <relation id='-3000350975' action='modify'>
+    <member type='way' ref='-3000345425' role='outer' />
+    <tag k='natural' v='wood' />
+    <tag k='place' v='island' />
+    <tag k='type' v='multipolygon' />
+  </relation>
+  <relation id='-3000350976' action='modify'>
+    <member type='way' ref='-3000345439' role='outer' />
+    <tag k='natural' v='wood' />
+    <tag k='place' v='islet' />
+    <tag k='type' v='multipolygon' />
+  </relation>
+  <relation id='-3000350977' action='modify'>
+    <member type='way' ref='-3000345440' role='outer' />
+    <tag k='natural' v='wood' />
+    <tag k='place' v='islet' />
+    <tag k='type' v='multipolygon' />
+  </relation>
+  <relation id='-3000350978' action='modify'>
+    <member type='way' ref='-3000345441' role='outer' />
+    <tag k='natural' v='wood' />
+    <tag k='place' v='islet' />
+    <tag k='type' v='multipolygon' />
+  </relation>
+  <relation id='-3000350979' action='modify'>
+    <member type='way' ref='-3000345442' role='outer' />
+    <tag k='natural' v='wood' />
+    <tag k='place' v='islet' />
+    <tag k='type' v='multipolygon' />
+  </relation>
+  <relation id='-3000350980' action='modify'>
+    <member type='way' ref='-3000345443' role='outer' />
+    <tag k='natural' v='wood' />
+    <tag k='place' v='islet' />
+    <tag k='type' v='multipolygon' />
+  </relation>
+  <relation id='-3000350981' action='modify'>
+    <member type='way' ref='-3000345444' role='outer' />
+    <tag k='natural' v='wood' />
+    <tag k='place' v='islet' />
+    <tag k='type' v='multipolygon' />
+  </relation>
+  <relation id='-3000350982' action='modify'>
+    <member type='way' ref='-3000345445' role='outer' />
+    <tag k='natural' v='wood' />
+    <tag k='place' v='islet' />
+    <tag k='type' v='multipolygon' />
+  </relation>
+  <relation id='-3000350983' action='modify'>
+    <member type='way' ref='-3000345446' role='outer' />
+    <tag k='natural' v='wood' />
+    <tag k='place' v='islet' />
+    <tag k='type' v='multipolygon' />
+  </relation>
+  <relation id='-3000350984' action='modify'>
+    <member type='way' ref='-3000345447' role='outer' />
+    <tag k='natural' v='wood' />
+    <tag k='place' v='islet' />
+    <tag k='type' v='multipolygon' />
+  </relation>
+  <relation id='-3000350985' action='modify'>
+    <member type='way' ref='-3000345448' role='outer' />
+    <tag k='natural' v='wood' />
+    <tag k='place' v='islet' />
+    <tag k='type' v='multipolygon' />
+  </relation>
+  <relation id='-3000350986' action='modify'>
+    <member type='way' ref='-3000345449' role='outer' />
+    <tag k='natural' v='wood' />
+    <tag k='place' v='islet' />
+    <tag k='type' v='multipolygon' />
+  </relation>
+  <relation id='-3000350987' action='modify'>
+    <member type='way' ref='-3000345450' role='outer' />
+    <tag k='natural' v='wood' />
+    <tag k='place' v='islet' />
+    <tag k='type' v='multipolygon' />
+  </relation>
+  <relation id='-3000350988' action='modify'>
+    <member type='way' ref='-3000345451' role='outer' />
+    <tag k='natural' v='wood' />
+    <tag k='place' v='islet' />
     <tag k='type' v='multipolygon' />
   </relation>
 </osm>

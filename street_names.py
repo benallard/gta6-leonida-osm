@@ -86,7 +86,7 @@ HIGHWAY = {                 # their class -> what I mostly made of it so far
     "car_park": {"highway": "service", "service": "parking_aisle"},
 }                           # anything else: service
 STUB = 15                   # a loose end shorter than this (m) isn't a missing street
-# New ids: away from those of buildings_to_osm.py, and the same ones for a node in every section
+# --missing: these ids only have to be unique within the layer, JOSM gives them new ones when it merges
 NEW_WAY, NEW_NODE = -4_000_000_000, -5_000_000_000
 ROUTE = re.compile(r"(I|US|SR|CR)[- ](\d+[A-Z]?)$")
 NETWORK = {"I": "US:I", "US": "US:US", "SR": "US:FL"}       # for CR the county is missing

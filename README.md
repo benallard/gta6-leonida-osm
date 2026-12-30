@@ -35,6 +35,11 @@ interstate corridors. Next: metro details, trails, landuse, county import.
 ## JOSM setup notes
 
 - Plugins: `piclayer`, `contour`, `measurement`, `utilsplugin2`, `OpenData`.
+- **Run the validator (Shift+V) before every commit**, there is no other check: it finds areas
+  that aren't closed, broken multipolygons, crossing or unconnected ways and misspelt tags.
+- Wild forest is `natural=wood`; `landuse=forest` is only for managed forest (by the lumber mill).
+  Where the shore is the edge of the wood, the way keeps `natural=coastline`, and a multipolygon
+  with that way as outer gets `natural=wood` (and `place=islet`, if it is the whole islet).
 - Background layers, bottom to top: YANIS/GTADB tiles (TMS or PicLayer),
   GTADB GeoJSON reference points, your data on top.
 - Contours: build a GeoTIFF from [LeonidaHeightmap](https://github.com/MelonHell/LeonidaHeightmap),
