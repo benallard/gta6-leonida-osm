@@ -67,7 +67,16 @@ def styled_tags(style):
     for table, sections in (("points", ["points"]), ("lines", ["roads", "lines"]), ("multipolygons", ["areas"])):
         out[table] = {(k, None if v == "*" else v) for s in sections for e in style[s]
                       for k, vs in parse_tags(e["tags"]) for v in vs}
+    out["multipolygons"].add(("boundary", "administrative"))
     return out
+
+
+ADMIN = "\"boundary\" = 'administrative'"
+
+
+def is_boundary(entry):
+    """The line rules that are drawn from the boundary relations."""
+    return "admin_level" in entry.get("when", "")
 
 
 def used_keys(style):
@@ -184,6 +193,9 @@ def make_project(style):
     bridges = vector_layer(f"{GPKG}|layername=lines|subset=\"bridge\" = 'yes'", "Bridges")
     points = vector_layer(f"{GPKG}|layername=points", "Symbols")
 
+    # boundary relations arrive as areas, not as lines
+    boundaries = vector_layer(f"{GPKG}|layername=multipolygons|subset={ADMIN}", "Boundaries")
+
     def covered_by(area_name):
         """All areas of that kind that touch the object, in one piece. buffer(0) repairs overlaps."""
         return (f"buffer(collect_geometries(overlay_intersects('{areas.id()}', @geometry, "
@@ -270,6 +282,7 @@ def make_project(style):
     areas.setRenderer(rule_renderer(
         [(e["name"], rule_filter(e), area_symbol(e)) for e in style["areas"]]
         + [("Site with an icon", has_icon, QgsFillSymbol([fill(None, 29, {"colour": "#888888", "width": 0.12})])),
+           ("Boundary relation", ADMIN, QgsFillSymbol([fill(None, 0)])),    # drawn by its own layer
            ("NOT STYLED YET", None, QgsFillSymbol([fill("#ffb3e0", 90, {"colour": PINK, "width": 0.4})]))]))
 
     centroid = QgsCentroidFillSymbolLayer()
@@ -277,6 +290,13 @@ def make_project(style):
     centroid.setPointOnSurface(True)
     centroid.setPointOnAllParts(False)
     area_icons.setRenderer(rule_renderer([("Icon", has_icon, QgsFillSymbol([centroid]))]))
+
+    # ---- boundaries: the outlines of the relations, the tinted bands half transparent
+    boundaries.setRenderer(rule_renderer(
+        [(e["name"], rule_filter(e), QgsFillSymbol(
+            [stroke(s["colour"], s["width"], s["level"], s.get("dash"), s.get("cap"),
+                    opacity=1.0 if s.get("dash") else 0.5) for s in e["strokes"]]))
+         for e in style["lines"] if is_boundary(e)]))
 
     # ---- lines
     def road_symbol(e, rank):
@@ -316,7 +336,7 @@ def make_project(style):
     roads = [(e, len(style["roads"]) - i) for i, e in enumerate(style["roads"])]
     lines.setRenderer(rule_renderer(
         [(e["name"], rule_filter(e), road_symbol(e, rank)) for e, rank in roads]
-        + [(e["name"], rule_filter(e), line_symbol(e)) for e in style["lines"]]
+        + [(e["name"], rule_filter(e), line_symbol(e)) for e in style["lines"] if not is_boundary(e)]
         + [("NOT STYLED YET", None, QgsLineSymbol([stroke(PINK, 0.8, 90)]))]))
     bridges.setRenderer(rule_renderer(
         [(e["name"], rule_filter(e), road_bridge(e, rank)) for e, rank in roads]
@@ -439,7 +459,7 @@ def make_project(style):
         layer.setLabelsEnabled(True)
 
     set_labels(points, style["labels"]["points"], never=plain)
-    set_labels(areas, style["labels"]["areas"])
+    set_labels(areas, style["labels"]["areas"], never=ADMIN)
     set_labels(lines, style["labels"]["lines"])
 
     # ---- relief
@@ -484,7 +504,7 @@ def make_project(style):
     else:
         print("No relief yet: run relief.py once, then this again.")
 
-    for layer in [areas, *relief, lines, bridges, area_icons, points]:       # bottom to top
+    for layer in [areas, *relief, lines, bridges, boundaries, area_icons, points]:       # bottom to top
         project.addMapLayer(layer)
 
     # ---- the sheet
@@ -563,9 +583,9 @@ def make_project(style):
     legend.setAutoUpdateModel(False)
     root = legend.model().rootGroup()
     root.clear()
-    hidden = {"NOT STYLED YET", "Site with an icon"} | {
+    hidden = {"NOT STYLED YET", "Site with an icon", "Boundary relation"} | {
         e["name"] for s in ("areas", "roads", "lines") for e in style[s] if e.get("legend") is False}
-    for layer in [lines, *([contours] if contours else []), areas]:
+    for layer in [lines, boundaries, *([contours] if contours else []), areas]:
         node = root.addLayer(layer)
         QgsLegendRenderer.setNodeLegendStyle(node, part.Hidden)
         names = [r.label() for r in layer.renderer().rootRule().children()]

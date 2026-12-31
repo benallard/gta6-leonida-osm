@@ -282,9 +282,27 @@ lines:
   - name: Golf hole
     tags: golf=hole
     strokes: [{colour: "#5d8f3c", width: 0.15, dash: [1.0, 0.8], level: 6}]
-  - name: Boundary
+  # Boundaries after IGN's TOP25: black broken lines; state and county get a tinted band under them
+  - name: State boundary
     tags: boundary=administrative
-    strokes: [{colour: "#8a2be2", width: 0.35, dash: [2.5, 1.0], level: 50}]
+    when: admin_level=4
+    strokes:
+      - {colour: "#e3c4ea", width: 2.4, cap: flat, level: 0}
+      - {colour: "#000000", width: 0.45, dash: [3.5, 0.8, 0.5, 0.8], level: 53}
+  - name: County boundary
+    tags: boundary=administrative
+    when: admin_level=6
+    strokes:
+      - {colour: "#efdcf3", width: 1.6, cap: flat, level: 0}
+      - {colour: "#000000", width: 0.3, dash: [2.5, 0.7, 0.4, 0.7], level: 52}
+  - name: City limit
+    tags: boundary=administrative
+    when: admin_level=8
+    strokes: [{colour: "#000000", width: 0.2, dash: [1.6, 0.8], level: 51}]
+  - name: District limit
+    tags: boundary=administrative
+    when: admin_level=10
+    strokes: [{colour: "#000000", width: 0.15, dash: [0.4, 0.6], level: 50}]
   - name: Road under construction
     tags: highway=construction
     strokes:
