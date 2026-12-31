@@ -121,6 +121,11 @@ areas:
     level: 11
     fill: "#bdbdbd"
     outline: {colour: "#6a6a6a", width: 0.12}
+  - name: Aerostat mooring
+    tags: aeroway:balloon=launchpad
+    level: 11
+    fill: "#e2e0e6"
+    outline: {colour: "#8a8a8a", width: 0.12, dash: [1.2, 0.8]}
   - name: Runway
     tags: aeroway=runway
     level: 12
@@ -354,7 +359,7 @@ points:
     size: 0.8
     outline: {colour: "#5b5566", width: 0.15}
   - name: Too small for this scale
-    tags: barrier=entrance|gate|lift_gate aeroway=aircraft_crossing ford=yes railway=crossing|level_crossing aeroway=threshold public_transport=stop_position
+    tags: barrier=entrance|gate|lift_gate aeroway=aircraft_crossing ford=yes railway=crossing|level_crossing aeroway=threshold public_transport=stop_position aeroway:balloon=anchor
     hidden: yes
 
 # ---------------------------------------------------------------- names
@@ -431,7 +436,7 @@ import:
   # A closed way with one of these is an area. Any other closed way is a line that ends where
   # it started, like a roundabout. area=yes and area=no on the way itself decide first.
   area tags: >-
-    aeroway amenity area:aeroway boundary building geological golf historic landuse leisure man_made
+    aeroway aeroway:balloon amenity area:aeroway boundary building geological golf historic landuse leisure man_made
     military natural office place police shop sport tomb tourism water wetland
     power=substation power=plant barrier=toll_booth highway=platform public_transport=platform
     railway=platform waterway=riverbank waterway=dam waterway=dock
