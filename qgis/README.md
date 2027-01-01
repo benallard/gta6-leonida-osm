@@ -7,7 +7,7 @@ A1 poster at 1:25 000, made from `../leonida.osm`.
 | `style.yaml` | **What the map looks like**: colours, widths, names, the sheet. Edit this. |
 | `build.py` | `leonida.osm` + `style.yaml` → `leonida.qgz`. Run it after every change. |
 | `make_project.py` | The machinery behind it: turns `style.yaml` into a QGIS project |
-| `relief.py` | Makes the contours and the hillshade in `relief/`. Run it once after cloning. |
+| `relief.py` | Makes the contours, the hillshade and the sea depths in `relief/`. Run it once after cloning. |
 | `icons/<key>/<value>.svg` | Symbols, looked up by tag: `amenity=hospital` → `icons/amenity/hospital.svg` |
 | `patterns/` | Fill patterns (forest, wetland, sand, orchard) |
 | `leonida.qgz`, `leonida.gpkg`, `osmconf.ini` | Generated, not in git |
@@ -46,8 +46,11 @@ one in `style.yaml`. Where lines with different colours share a street or track,
 ## Relief
 
 `python3 relief.py` downloads GTADB's 10 m elevation grid and writes `relief/contours.gpkg` (every
-5 m) and `relief/hillshade.tif`. It doesn't depend on `leonida.osm`, so once is enough. Options:
+5 m), `relief/hillshade.tif` and `relief/depth.gpkg` (the seabed, down to 300 m). It doesn't depend on `leonida.osm`, so once is enough. Options:
 `--interval 10` for fewer contours, `--exaggerate 1` for softer shading.
+
+The sea gets darker with depth, with a line at 2, 5, 10, 20, 50, 100 and 200 m; colours and lines are
+under `depth:` in `style.yaml`. It is drawn under the areas, so the traced coastline cuts it off.
 
 ## Poster
 
