@@ -27,6 +27,8 @@ boundaries.gpx
 
 *.pyc
 
+*-preview.png
+
 qgis/relief/
 __pycache__/
 qgis/leonida.new.*
