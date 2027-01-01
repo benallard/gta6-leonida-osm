@@ -446,6 +446,17 @@ relief:
     others: {name: "Contour, every 5 m", width: 0.09, opacity: 0.75}
     shortest: 150                    # metres; leaves out tiny rings
     label: {size: 5, colour: "#9a5a3f", halo: 0.4, repeat: 70, shortest: 800}
+  # The sea. It lies under everything else, so land, lakes and rivers hide it.
+  # tints: from this depth on, in metres. Only depths that relief.py knows: 0 2 5 10 20 50 100 200
+  depth:
+    tints:
+      - {from: 0, colour: sea}
+      - {from: 10, colour: "#c6e2f3"}
+      - {from: 50, colour: "#b5d7ed"}
+      - {from: 200, colour: "#a5cce6"}
+    lines: {name: Depth contour, depths: [2, 5, 10, 20, 50, 100, 200], colour: "#4f97c9", width: 0.09, opacity: 0.7}
+    shortest: 400                    # metres; leaves out tiny rings
+    label: {depths: [10, 50, 100], size: 5, colour: "#2f7ab3", halo: 0.3, repeat: 90, shortest: 1500}
   # brightness of the hillshade (0 dark, 180 flat ground, 255 bright): colour, opacity
   hillshade:
     20: ["#3e3446", 0.69]

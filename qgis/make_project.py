@@ -500,6 +500,21 @@ def make_project(style):
     set_labels(lines, style["labels"]["lines"])
 
     # ---- relief
+    def label_contours(layer, lb, which, name):
+        s = QgsPalLayerSettings()
+        s.fieldName, s.isExpression, s.priority = 'abs(round("elev"))', True, 1
+        s.setFormat(text_format(lb["size"], lb["colour"], halo=lb["halo"], halo_opacity=0.78))
+        s.placement = Qgis.LabelPlacement.Curved
+        on_line = s.lineSettings()
+        on_line.setPlacementFlags(Qgis.LabelLinePlacementFlag.OnLine)
+        s.setLineSettings(on_line)
+        s.repeatDistance = lb["repeat"]
+        root = QgsRuleBasedLabeling.Rule(None)
+        root.appendChild(QgsRuleBasedLabeling.Rule(
+            s, 0, 0, expression(f"{which} AND length(@geometry) > {lb['shortest']}"), name))
+        layer.setLabeling(QgsRuleBasedLabeling(root))
+        layer.setLabelsEnabled(True)
+
     relief = []
     contour_file, shade_file = HERE / "relief" / "contours.gpkg", HERE / "relief" / "hillshade.tif"
     contours = None
@@ -512,20 +527,7 @@ def make_project(style):
              QgsLineSymbol([stroke(c["colour"], c[k]["width"], opacity=c[k]["opacity"])]))
             for op, k in (("=", "index"), ("<>", "others"))],
             levels=False))
-        lb = c["label"]
-        s = QgsPalLayerSettings()
-        s.fieldName, s.isExpression, s.priority = 'round("elev")', True, 1
-        s.setFormat(text_format(lb["size"], lb["colour"], halo=lb["halo"], halo_opacity=0.78))
-        s.placement = Qgis.LabelPlacement.Curved
-        on_line = s.lineSettings()
-        on_line.setPlacementFlags(Qgis.LabelLinePlacementFlag.OnLine)
-        s.setLineSettings(on_line)
-        s.repeatDistance = lb["repeat"]
-        root = QgsRuleBasedLabeling.Rule(None)
-        root.appendChild(QgsRuleBasedLabeling.Rule(
-            s, 0, 0, f"round(\"elev\") % {every} = 0 AND length(@geometry) > {lb['shortest']}", "Heights"))
-        contours.setLabeling(QgsRuleBasedLabeling(root))
-        contours.setLabelsEnabled(True)
+        label_contours(contours, c["label"], f"round(\"elev\") % {every} = 0", "Heights")
 
         shade = QgsRasterLayer(str(shade_file), "Hillshade")
         ramp = QgsColorRampShader(0, 255)
@@ -541,7 +543,37 @@ def make_project(style):
     else:
         print("No relief yet: run relief.py once, then this again.")
 
-    for layer in [areas, *relief, lines, bridges, boundaries, area_icons, points]:       # bottom to top
+    # ---- the sea, under the areas: so the traced coastline cuts it off, not the coarse grid
+    sea, open_sea = [], "sea"
+    depth_file = HERE / "relief" / "depth.gpkg"
+    if depth_file.exists():
+        d = style["relief"]["depth"]
+        tints = sorted(d["tints"], key=lambda t: t["from"])
+        open_sea = tints[-1]["colour"]
+        bands = vector_layer(f"{depth_file}|layername=bands", "Sea depth")
+        rules = []
+        for t, deeper in zip(tints, tints[1:] + [None]):
+            top, end = t["from"], deeper and deeper["from"]
+            limits = ([f"round(\"high\") <= {-top}"] if top else []) + ([f"round(\"high\") > {-end}"] if end else [])
+            rules.append((f"Sea, {top} to {end} m deep" if end else f"Sea, deeper than {top} m",
+                          " AND ".join(limits) or "true",
+                          # the thin outline closes the seams between the bands
+                          QgsFillSymbol([fill(t["colour"], 0, {"colour": t["colour"], "width": 0.1})])))
+        bands.setRenderer(rule_renderer(rules, levels=False))
+        depths = vector_layer(f"{depth_file}|layername=lines", "Depth contours")
+        ln = d["lines"]
+
+        def at(values):
+            return "round(\"elev\") IN (" + ", ".join(str(-v) for v in values) + ")"
+        depths.setRenderer(rule_renderer(
+            [(ln["name"], f"{at(ln['depths'])} AND length(@geometry) > {d['shortest']}",
+              QgsLineSymbol([stroke(ln["colour"], ln["width"], opacity=ln["opacity"])]))], levels=False))
+        label_contours(depths, d["label"], at(d["label"]["depths"]), "Depths")
+        sea = [bands, depths]
+    else:
+        print("No sea depths yet: run relief.py again, then this.")
+
+    for layer in [*sea, areas, *relief, lines, bridges, boundaries, area_icons, points]:       # bottom to top
         project.addMapLayer(layer)
 
     # ---- the sheet
@@ -565,10 +597,10 @@ def make_project(style):
     (cx, cy), w, h = poster["centre"], frame["width"] * scale, frame["height"] * scale
     extent = QgsRectangle(cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2)
     m.setExtent(extent)
-    m.setBackgroundColor(colour("sea"))
+    m.setBackgroundColor(colour(open_sea))
     m.setFrameEnabled(True)
     m.setFrameStrokeWidth(QgsLayoutMeasurement(0.5))
-    project.setBackgroundColor(colour("sea"))
+    project.setBackgroundColor(colour(open_sea))
     project.viewSettings().setDefaultViewExtent(QgsReferencedRectangle(extent, project.crs()))
 
     g = poster["grid"]
@@ -622,7 +654,7 @@ def make_project(style):
     root.clear()
     hidden = {"NOT STYLED YET", "Site with an icon", "Boundary relation"} | {
         e["name"] for s in ("areas", "roads", "lines") for e in style[s] if e.get("legend") is False}
-    for layer in [lines, boundaries, *([contours] if contours else []), areas]:
+    for layer in [lines, boundaries, *([contours] if contours else []), *reversed(sea), areas]:
         node = root.addLayer(layer)
         QgsLegendRenderer.setNodeLegendStyle(node, part.Hidden)
         names = [r.label() for r in layer.renderer().rootRule().children()]
