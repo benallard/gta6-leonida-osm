@@ -326,7 +326,7 @@ lines:
 # Anything with a file icons/<key>/<value>.svg gets that icon, whether point or area.
 # The first key in the list that has one wins. disc: the white circle behind it.
 icons:
-  keys: [tourism, amenity, man_made, historic, aeroway, leisure, shop, natural, railway, waterway, highway]
+  keys: [tourism, amenity, man_made, historic, aeroway, leisure, shop, natural, railway, waterway, highway, sport]
   size: 3
   disc: 4
   colour: ink
@@ -336,6 +336,7 @@ icons:
     - {tags: highway=bus_stop,  colour: "#1f5fa8", size: 1.5, disc: 1.9}
     - {tags: aeroway=helipad,   size: 1.5, disc: 1.9}
     - {tags: natural=peak,      colour: "#8b4513", size: 2, disc: 0}
+    - {tags: sport=scuba_diving, colour: water text}
     - {tags: waterway=*,        colour: shore}
 
 # ---------------------------------------------------------------- points without an icon
