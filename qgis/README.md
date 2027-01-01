@@ -34,6 +34,15 @@ Anything without a style is drawn in **pink**, and `build.py` lists it. For each
   `fill="param(fill) #000000"` to its `<svg>` element.
 - **Leave it out on purpose:** for points, add it to *Too small for this scale*.
 
+## Bus and metro lines
+
+They are drawn from the route relations (`type=route` + `route=bus` or `route=subway`): add the
+streets or tracks as members, not only the stops. `build.py` lists the routes that have none. Members
+with a role `platform...` or `stop...` are left out. A street with several lines is drawn once.
+
+The colour comes from the relation too: `colour=#e8312a` or `colour=red`. Without that tag it is the
+one in `style.yaml`. Where lines with different colours share a street or track, the colours take turns.
+
 ## Relief
 
 `python3 relief.py` downloads GTADB's 10 m elevation grid and writes `relief/contours.gpkg` (every

@@ -7,7 +7,8 @@ build.py - make leonida.qgz, the QGIS project with the poster, from ../leonida.o
 What it does:
   1. collects every tag key used in the .osm file and writes osmconf.ini, so each
      key becomes a column; nothing to maintain by hand
-  2. joins the coastline into land areas and converts everything to leonida.gpkg
+  2. joins the coastline into land areas, marks the streets and tracks that are in a route
+     relation, and converts everything to leonida.gpkg
   3. makes leonida.qgz from style.yaml (make_project.py)
   4. lists the tags that have neither a rule in style.yaml nor an icon in icons/.
      QGIS draws those in pink.
@@ -179,11 +180,49 @@ def write_conf(keys, area_tags, notes):
     return len(unique)
 
 
-def close_coast(osm, out):
-    """Copy the file with one extra multipolygon made of the open coastline ways: a long coast is
-    several ways end to end, and GDAL would leave them as lines (the mainland would be sea)."""
+def mark_routes(root):
+    """Give every way in a route relation a tag like route:bus=N02;1618, for the rules in style.yaml,
+    and route:bus:colour=#ff0000;none with the different colours of those relations (none: no colour
+    tag). So a street with several lines, or one relation per direction, is still drawn only once."""
+    from qgis.PyQt.QtGui import QColor
+    ways = {w.get("id"): w for w in root.findall("way") if w.get("action") != "delete"}
+    marks, empty = {}, []
+    for rel in root.findall("relation"):
+        tags = {t.get("k"): t.get("v") for t in rel.findall("tag")}
+        if rel.get("action") == "delete" or tags.get("type") != "route" or "route" not in tags:
+            continue
+        line, found = tags.get("ref") or tags.get("name") or "yes", False
+        colour = QColor(tags.get("colour", "").strip())         # "#rrggbb" or a name like red
+        if "colour" in tags and not colour.isValid():
+            print(f"\nRoute {line}: colour={tags['colour']} isn't a colour, it gets the one from style.yaml.")
+        colour = colour.name() if colour.isValid() else "none"
+        for m in rel.findall("member"):
+            way = ways.get(m.get("ref")) if m.get("type") == "way" else None
+            if way is None or m.get("role", "").startswith(("platform", "stop")) or any(
+                    t.get("v") == "platform" for t in way.findall("tag")):
+                continue
+            found = True
+            key = "route:" + tags["route"]
+            for k, v in ((key, line), (key + ":colour", colour)):
+                values = marks.setdefault((m.get("ref"), k), [])
+                if v not in values:
+                    values.append(v)
+        if not found:
+            empty.append(f"  {tags['route']} {tags.get('ref', '')} {tags.get('name', '')}")
+    for (way, key), values in marks.items():
+        ET.SubElement(ways[way], "tag", k=key, v=";".join(sorted(values)))
+    if empty:
+        print("\nRoutes without any street or track in the relation, so not drawn:")
+        print("\n".join(empty))
+
+
+def prepare(osm, out):
+    """Copy the file with the routes marked, and one extra multipolygon made of the open coastline
+    ways: a long coast is several ways end to end, and GDAL would leave them as lines (the mainland
+    would be sea)."""
     tree = ET.parse(osm)
     root = tree.getroot()
+    mark_routes(root)
     ends, ways = Counter(), []
     for w in root.findall("way"):
         refs = [n.get("ref") for n in w.findall("nd")]
@@ -207,14 +246,14 @@ def close_coast(osm, out):
 
 
 def convert(ogr, osm):
-    tmp, joined = HERE / "leonida.new.gpkg", HERE / "leonida.new.osm"
+    tmp, prepared = HERE / "leonida.new.gpkg", HERE / "leonida.new.osm"
     tmp.unlink(missing_ok=True)
-    close_coast(osm, joined)
+    prepare(osm, prepared)
     # JOSM gives new objects negative ids; GDAL only reads those with its own index switched off
-    cmd = [ogr, "-f", "GPKG", str(tmp), str(joined), "points", "lines", "multipolygons",
+    cmd = [ogr, "-f", "GPKG", str(tmp), str(prepared), "points", "lines", "multipolygons",
            "--config", "OSM_USE_CUSTOM_INDEXING", "NO", "--config", "OSM_CONFIG_FILE", str(CONF)]
     result = subprocess.run(cmd, env=gdal_env(ogr))
-    joined.unlink()
+    prepared.unlink()
     if result.returncode or not tmp.exists():
         sys.exit("ogr2ogr failed, leonida.gpkg is unchanged.")
     try:

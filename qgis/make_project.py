@@ -79,6 +79,11 @@ def is_boundary(entry):
     return "admin_level" in entry.get("when", "")
 
 
+def route_colours(entry):
+    """The columns with the colours of the route relations, for a rule like route:bus=*."""
+    return [key.replace(":", "_") + "_colour" for key, _ in parse_tags(entry["tags"])]
+
+
 def used_keys(style):
     """Every key style.yaml mentions: these columns must exist, even while nobody uses the tag."""
     keys = {"name", "ref", "network", "ele", "layer", "bridge", "tunnel", "width"} | set(style["icons"]["keys"])
@@ -94,6 +99,7 @@ def used_keys(style):
             for v in x:
                 walk(v)
     walk(style)
+    keys.update(key + ":colour" for e in style["lines"] if "alternate" in e for key, _ in parse_tags(e["tags"]))
     return keys
 
 
@@ -312,8 +318,37 @@ def make_project(style):
         return QgsLineSymbol([stroke(dark, w + 0.65, 30, cap="flat"), stroke("#ffffff", w + 0.35, 31, cap="flat"),
                               stroke(dark, w + 0.2, 32, cap="flat"), stroke(e["colour"], w, 40 + rank)])
 
+    def route_strokes(e, level=None):
+        """In the colours of the route relations. Where lines with different colours share a way,
+        the colours take turns along it: one dashed stroke for each, moved along by its turn."""
+        fields = route_colours(e)
+        found = "string_to_array(coalesce(" + ", ".join(f"try(\"{f}\")" for f in fields) + ", 'none'), ';')"
+        most = max([1] + [len(f[c].split(";")) for c in fields for f in lines.getFeatures(f'"{c}" IS NOT NULL')])
+        count, parts = f"array_length({found})", []
+        for s in e["strokes"]:
+            own, opacity = colour(s["colour"]).name(), s.get("opacity", 1.0)
+            on, off = s.get("dash") or (e["alternate"], 0)
+            for turn in range(-1, most if most > 1 else 0):         # -1: the only colour here
+                one = turn < 0
+                part = stroke(s["colour"], s["width"], level or s["level"], s.get("dash") if one else [on, off],
+                              s.get("cap"), opacity)
+                this = f"array_get({found}, {max(turn, 0)})"
+                data_defined(part, QgsSymbolLayer.Property.StrokeColor,
+                             f"set_color_part(if({this} = 'none', '{own}', {this}), 'alpha', {round(opacity * 255)})")
+                data_defined(part, QgsSymbolLayer.Property.LayerEnabled,
+                             f"{count} = 1" if one else f"{count} > {max(turn, 1)}")
+                if not one:
+                    data_defined(part, QgsSymbolLayer.Property.CustomDash,
+                                 f"'{on};' || ({count} * {on + off} - {on})")
+                    data_defined(part, QgsSymbolLayer.Property.DashPatternOffset, str(turn * (on + off)))
+                parts.append(part)
+        return QgsLineSymbol(parts)
+
     def line_symbol(e):
-        parts = [stroke(s["colour"], s["width"], s["level"], s.get("dash"), s.get("cap")) for s in e["strokes"]]
+        if "alternate" in e:
+            return route_strokes(e)
+        parts = [stroke(s["colour"], s["width"], s["level"], s.get("dash"), s.get("cap"), s.get("opacity", 1.0))
+                 for s in e["strokes"]]
         if "width in metres" in e:
             narrowest = min(s["width"] for s in e["strokes"])
             for part, s in zip(parts, e["strokes"]):
@@ -328,6 +363,8 @@ def make_project(style):
         return symbol
 
     def line_bridge(e):
+        if e["bridge"] is True:         # lies on a road: above the road's own bridge, below the railway's
+            return route_strokes(e, 50)
         dark, light = e["bridge"]
         return QgsLineSymbol(
             [stroke("#000000", dark, 60, cap="flat"), stroke("#ffffff", light, 60, cap="flat")]

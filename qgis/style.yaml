@@ -16,6 +16,8 @@ colours:
   water text: "#1f6fb0"
   ink: "#1d1d1b"
   metro: "#7a4a8c"
+  metro glow: "#c04df0"
+  bus: "#1f5fa8"
   not styled: "#ff1fa8"
 
 fonts:
@@ -208,7 +210,14 @@ roads:
 # ---------------------------------------------------------------- other lines
 # strokes            drawn on top of each other
 # dash               [line, gap]
-# bridge             widths of the black and the white line under it on a bridge
+# bridge             widths of the black and the white line under it on a bridge;
+#                    yes: it lies on a road, so just draw it on the road's bridge as well
+# opacity            0 to 1
+# route:bus=*        the ways in a relation type=route + route=bus (build.py marks them); works for
+#                    every kind of route. Kinds without a rule here, like train, aren't drawn.
+# alternate          for routes: take the colour from the relation's tag colour=*; the one here is for
+#                    relations without it. Where lines with different colours share a way, the colours
+#                    take turns: each one this long, or one dash each if the stroke has a dash
 # hidden under       leaves out what lies in such an area
 # width in metres    takes the real width from the tag "width", or this one if there is none
 lines:
@@ -243,6 +252,19 @@ lines:
     tags: railway=subway
     when: tunnel=yes
     strokes: [{colour: "#9a7aa8", width: 0.45, dash: [1.4, 1.0], level: 36}]
+  - name: Metro line                  # the glow under the track
+    tags: route:subway=* route:light_rail=*
+    alternate: 5
+    strokes:
+      - {colour: metro glow, width: 3.0, cap: flat, opacity: 0.14, level: 33}
+      - {colour: metro glow, width: 2.3, cap: flat, opacity: 0.18, level: 33}
+      - {colour: metro glow, width: 1.6, cap: flat, opacity: 0.24, level: 33}
+      - {colour: metro glow, width: 1.0, cap: flat, opacity: 0.32, level: 33}
+  - name: Bus line
+    tags: route:bus=*
+    alternate: 1
+    strokes: [{colour: bus, width: 0.2, dash: [1.0, 0.7], level: 28}]
+    bridge: yes
   - name: River, canal
     tags: waterway=river|canal
     unless: tunnel=yes
@@ -333,7 +355,7 @@ icons:
   exceptions:
     - {tags: amenity=hospital|clinic|doctors|pharmacy, colour: "#c8102e"}
     - {tags: amenity=police,    colour: "#1f3f8f"}
-    - {tags: highway=bus_stop,  colour: "#1f5fa8", size: 1.5, disc: 1.9}
+    - {tags: highway=bus_stop,  colour: bus, size: 1.5, disc: 1.9}
     - {tags: aeroway=helipad,   size: 1.5, disc: 1.9}
     - {tags: natural=peak,      colour: "#8b4513", size: 2, disc: 0}
     - {tags: sport=scuba_diving, colour: water text}
