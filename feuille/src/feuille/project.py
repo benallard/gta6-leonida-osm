@@ -1,6 +1,5 @@
-#!/usr/bin/env python3
 """
-make_project.py - turn a map's style into its QGIS project. build.py calls this; it runs in QGIS's Python.
+project.py - turn a map's style into its QGIS project. build.py calls this; it runs in QGIS's Python.
 
 The look of the map is in style.yaml. This is the machinery behind it, and only needs a change
 when the map has to do something new.
@@ -256,9 +255,12 @@ def make_project(chart):
 
     # ---- icons, for points and areas alike
     icons = style["icons"]
-    to_icons = Path(os.path.relpath(HERE / "icons", chart.folder)).as_posix()      # the project can be moved
+    try:            # from the project's folder, so the two can be moved together
+        to_icons = "@project_folder || '/" + Path(os.path.relpath(HERE / "icons", chart.folder)).as_posix()
+    except ValueError:                                          # on another Windows drive
+        to_icons = "'" + (HERE / "icons").as_posix()
     icon_file = ("array_first(array_filter(array_foreach(array(" + ", ".join(f"'{k}'" for k in icons["keys"]) + "), "
-                 f"@project_folder || '/{to_icons}/' || @element || '/' || coalesce(attribute(@feature, @element), '')"
+                 f"{to_icons}/' || @element || '/' || coalesce(attribute(@feature, @element), '')"
                  " || '.svg'), file_exists(@element)))")
     has_icon = f"{icon_file} IS NOT NULL"
 
@@ -537,8 +539,8 @@ def make_project(chart):
         shade.resampleFilter().setZoomedInResampler(QgsBilinearRasterResampler())
         shade.resampleFilter().setZoomedOutResampler(QgsBilinearRasterResampler())
         relief = [shade, contours]
-    else:
-        print("No relief yet: run relief.py once, then this again.")
+    elif chart.elevation:
+        print("No relief yet: run feuille relief once, then this again.")
 
     # ---- the sea, under the areas: so the traced coastline cuts it off, not the coarse grid
     sea, open_sea = [], "sea"
@@ -568,7 +570,7 @@ def make_project(chart):
         label_contours(depths, d["label"], at(d["label"]["depths"]), "Depths")
         sea = [bands, depths]
     elif chart.seabed:
-        print("No sea depths yet: run relief.py, then this again.")
+        print("No sea depths yet: run feuille relief, then this again.")
 
     for layer in [*sea, areas, *relief, lines, bridges, boundaries, area_icons, points]:       # bottom to top
         project.addMapLayer(layer)
@@ -678,7 +680,3 @@ def make_project(chart):
     if not project.write():
         sys.exit(f"Can't write {chart.project.name}: {project.error()}")
     print(f"{chart.project.name}: made from {chart.file.name}")
-
-
-if __name__ == "__main__":
-    make_project(load_style())

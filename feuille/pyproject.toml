@@ -1,0 +1,24 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "feuille"
+version = "0.1.0"
+description = "Printed topographic maps from OpenStreetMap files, made with QGIS and a readable style file"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "Benoît Allard", email = "benoit.allard@gmx.de" }]
+# PyQGIS is needed too, but comes with QGIS and not from PyPI: feuille finds QGIS's own Python
+# and continues in there.
+dependencies = ["PyYAML"]
+
+[project.scripts]
+feuille = "feuille.__main__:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/feuille"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]

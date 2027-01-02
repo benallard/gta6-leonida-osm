@@ -1,8 +1,5 @@
-#!/usr/bin/env python3
 """
 relief.py - make the contour lines, the hillshade and the sea depths of a map.
-
-    python3 relief.py [MAP]      (MAP: the map file, leonida.yaml if not given)
 
 Once is enough, until the elevation changes, or the heights and depths of the lines in the style.
 It reads the file called "elevation" in the map file: anything GDAL can read, in metres, in a
@@ -10,10 +7,7 @@ projection in metres. With "seabed: yes" in the map file, below zero is the seab
 data, the sea is as deep as it gets. Many elevation models stop at the coast: leave it out for those.
 
 Writes relief/contours.gpkg, relief/hillshade.tif and, with a seabed, relief/depth.gpkg.
-build.py uses them. The QGIS project needs them to stay in relief/.
-Options: --exaggerate N (heights in the hillshade, default 1.5), --ogr2ogr PATH, --qgis-python PATH.
 """
-import argparse
 import array
 import json
 import math
@@ -21,28 +15,19 @@ import subprocess
 import sys
 from pathlib import Path
 
-from build import DEFAULT_MAP, continue_in_qgis_python, find_ogr2ogr, gdal_env, in_qgis_python
+from feuille.tools import gdal_env, need_ogr2ogr
 
 
-def main():
-    ap = argparse.ArgumentParser(description="elevation -> contours, hillshade and sea depths")
-    ap.add_argument("map", nargs="?", type=Path, default=DEFAULT_MAP)
-    ap.add_argument("--exaggerate", type=float, default=1.5)
-    ap.add_argument("--ogr2ogr", help="path to ogr2ogr if it isn't found by itself")
-    ap.add_argument("--qgis-python", help="path to QGIS's Python if it isn't found by itself")
-    args = ap.parse_args()
-    if not in_qgis_python():
-        continue_in_qgis_python(args.qgis_python)
-    from maps import Map
-    chart = Map(args.map)
-    ogr = args.ogr2ogr or find_ogr2ogr()
-    if not ogr:
-        sys.exit("ogr2ogr not found. It comes with QGIS; give its path with --ogr2ogr.")
+def options(parser):
+    parser.add_argument("--exaggerate", type=float, default=1.5, help="heights in the hillshade (default: 1.5)")
+
+
+def run(chart, args):
+    ogr = need_ogr2ogr(args.ogr2ogr)
     if not chart.elevation:
         sys.exit(f"{chart.file.name} has no 'elevation'.")
     if not chart.elevation.exists():
-        sys.exit(f"{chart.elevation} doesn't exist yet."
-                 + (" Run leonida_elevation.py first." if chart.file == DEFAULT_MAP else ""))
+        sys.exit(f"The elevation {chart.elevation} doesn't exist (yet).")
     ogr, env, out = Path(ogr), gdal_env(ogr), chart.relief
 
     def tool(name):
@@ -131,7 +116,3 @@ def main():
     for f in (metres, smooth, coarse, bands, srs, *out.glob("*.aux.xml")):
         f.unlink(missing_ok=True)
     print("Written: " + ", ".join(f"relief/{f.name}" for f in (shade, contours, depth) if f.exists()))
-
-
-if __name__ == "__main__":
-    main()

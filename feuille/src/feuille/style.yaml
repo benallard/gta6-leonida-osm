@@ -1,5 +1,5 @@
-# What the maps look like. build.py turns this into a QGIS project, together with a map file like
-# leonida.yaml. What only concerns one map goes in there, and wins from what is here.
+# What the maps look like. "feuille build" turns this into a QGIS project, together with a map file.
+# What only concerns one map goes in there, and wins from what is here.
 #
 # tags     which objects: "landuse=forest natural=wood" means either one,
 #          "highway=path|footway" lists values, "building=*" is any value except "no".
@@ -437,7 +437,7 @@ labels:
     - {name: Road name,     tags: highway=*,  size: 5.5, place: along, priority: 5, repeat: 120, halo: 0.7}
     - {name: Waterway name, tags: waterway=*, size: 7.5, font: serif, italic: yes, colour: water text, place: along, priority: 5, repeat: 150, halo: 0.7}
 
-# ---------------------------------------------------------------- relief (made by relief.py)
+# ---------------------------------------------------------------- relief (made by feuille relief)
 relief:
   contours:
     colour: "#b17158"
@@ -446,7 +446,7 @@ relief:
     shortest: 150                    # metres; leaves out tiny rings
     label: {size: 5, colour: "#9a5a3f", halo: 0.4, repeat: 70, shortest: 800}
   # The sea. It lies under everything else, so land, lakes and rivers hide it.
-  # tints: from this depth on, in metres. Run relief.py again after changing a depth
+  # tints: from this depth on, in metres. Run "feuille relief" again after changing one
   depth:
     tints:
       - {from: 0, colour: sea}

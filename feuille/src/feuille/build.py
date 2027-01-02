@@ -1,141 +1,28 @@
-#!/usr/bin/env python3
 """
-build.py - make the QGIS project with the poster from a map file, like leonida.yaml.
-
-    python3 build.py [MAP]     (after mapping or after changing the style, then reopen it in QGIS)
-
-MAP is leonida.yaml if not given. It names the .osm file and the style it builds on (style.yaml).
-Below, "leonida" stands for the name of the map file.
+build.py - make the QGIS project with the poster from a map file, say leonida.yaml.
 
 What it does:
   1. collects every tag key used in the .osm file and writes osmconf.ini, so each
      key becomes a column; nothing to maintain by hand
   2. joins the coastline into land areas, marks the streets and tracks that are in a route
      relation, and converts everything to leonida.gpkg
-  3. makes leonida.qgz from style.yaml (make_project.py)
-  4. lists the tags that have neither a rule in style.yaml nor an icon in icons/.
+  3. makes leonida.qgz from the style (project.py)
+  4. lists the tags that have neither a rule in the style nor an icon in icons/.
      QGIS draws those in pink.
 
 leonida.qgz is overwritten every time: change the style, not the project. The version before
-is kept as leonida.previous.qgz.
-
-Needs Python 3 and QGIS; it finds QGIS's own Python by itself and continues in there.
-Options: --ogr2ogr PATH, --qgis-python PATH, --style-only (skip steps 1 and 2).
+is kept as leonida.previous.qgz. If it is open in QGIS: Project > Revert.
 """
-import argparse
-import glob
 import os
-import re
-import shutil
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
 from collections import Counter
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
-DEFAULT_MAP = HERE / "leonida.yaml"
-ICONS = HERE / "icons"
+from feuille.tools import gdal_env, need_ogr2ogr
 
-
-def find_ogr2ogr():
-    found = shutil.which("ogr2ogr")
-    if found:
-        return found
-    hits = []
-    for pattern in (r"C:\Program Files\QGIS*\bin\ogr2ogr.exe", r"C:\OSGeo4W*\bin\ogr2ogr.exe",
-                    os.path.expanduser(r"~\AppData\Local\Programs\OSGeo4W*\bin\ogr2ogr.exe"),
-                    "/Applications/QGIS*.app/Contents/MacOS/ogr2ogr",
-                    "/Applications/QGIS*.app/Contents/MacOS/bin/ogr2ogr",
-                    "/opt/homebrew/bin/ogr2ogr", "/usr/local/bin/ogr2ogr"):
-        hits += glob.glob(pattern)
-    return sorted(hits)[-1] if hits else None
-
-
-def gdal_env(ogr):
-    """QGIS's GDAL tools need to be told where their data files are when run outside QGIS."""
-    ours = os.environ.get("MAP_BUILD", "").split(",")       # meant for QGIS's Python only
-    env = {k: v for k, v in os.environ.items() if k not in ours}
-    share = Path(ogr).resolve().parent.parent
-    for var, sub in (("GDAL_DATA", "share/gdal"), ("PROJ_LIB", "share/proj"), ("GDAL_DATA", "apps/gdal/share/gdal"),
-                     ("GDAL_DATA", "Resources/gdal"), ("PROJ_LIB", "Resources/proj")):
-        if var not in env and (share / sub).is_dir():
-            env[var] = str(share / sub)
-    return env
-
-
-def in_qgis_python():
-    try:
-        import qgis.core    # noqa: F401
-        import yaml         # noqa: F401
-        return True
-    except ImportError:
-        return False
-
-
-def look_inside(app):
-    """A macOS app: its Pythons, and the settings they need. The app itself knows where its parts
-    are, but its Python doesn't when it is started from outside."""
-    pythons, paths, env, homes = [], [], {}, []
-    for folder, _, files in os.walk(app / "Contents"):
-        folder, files = Path(folder), set(files)
-        pythons += [folder / f for f in files
-                    if re.fullmatch(r"python(3(\.\d+)?)?", f) and os.access(folder / f, os.X_OK)]
-        if "__init__.py" in files:
-            # the Processing plugin has a folder called qgis as well, so look for what we need in it
-            if (folder.name == "qgis" and (folder / "core" / "__init__.py").is_file()
-                    or folder.name == "yaml" and "loader.py" in files):
-                if str(folder.parent) not in paths:
-                    paths.append(str(folder.parent))
-            elif folder.name == "encodings":                # <home>/lib/python3.x/encodings
-                homes.append(str(folder.parents[2]))
-        if "proj.db" in files:
-            env["PROJ_LIB"] = env["PROJ_DATA"] = str(folder)
-        if "gdalvrt.xsd" in files:
-            env["GDAL_DATA"] = str(folder)
-    env["PYTHONPATH"] = os.pathsep.join(paths)
-    env["QGIS_PREFIX_PATH"] = str(app / "Contents" / "MacOS")
-    pythons.sort(key=lambda p: (p.is_symlink(), str(p)))
-    return pythons, [env] + [dict(env, PYTHONHOME=h) for h in homes]
-
-
-def continue_in_qgis_python(given):
-    """Run this same command in the Python that comes with QGIS, and end with its result."""
-    if "MAP_BUILD" in os.environ:
-        sys.exit("QGIS's Python can't load PyQGIS or PyYAML. Try another one with --qgis-python.")
-    tries = []                  # (program, extra settings)
-    if given:
-        app = next((p for p in Path(given).absolute().parents if p.suffix == ".app"), None)
-        tries += [(given, env) for env in (look_inside(app)[1] if app else [{}])]
-    else:
-        for pattern in (r"C:\Program Files\QGIS*\bin\python-qgis*.bat", r"C:\OSGeo4W*\bin\python-qgis*.bat",
-                        os.path.expanduser(r"~\AppData\Local\Programs\OSGeo4W*\bin\python-qgis*.bat")):
-            tries += [(p, {}) for p in sorted(glob.glob(pattern), reverse=True)]
-        for app in sorted(glob.glob("/Applications/QGIS*.app")
-                          + glob.glob(os.path.expanduser("~/Applications/QGIS*.app")), reverse=True):
-            pythons, envs = look_inside(Path(app))
-            if not pythons:
-                print(f"No Python program in {app}")
-            tries += [(p, env) for p in pythons for env in envs]
-        tries.append(("/usr/bin/python3", {}))
-    failed, searched = [], set()
-    for python, extra in tries:
-        searched.update(p for p in extra.get("PYTHONPATH", "").split(os.pathsep) if p)
-        # the names of the extra settings, so that gdal_env can take them out again
-        env = {**os.environ, **extra, "PYTHONUTF8": "1", "MAP_BUILD": ",".join(extra)}
-        try:
-            test = subprocess.run([str(python), "-c", "import qgis.core, yaml"], env=env,
-                                  capture_output=True, text=True)
-        except OSError as e:
-            failed.append(f"  {python}: {e.strerror}")
-            continue
-        if test.returncode == 0:
-            sys.exit(subprocess.run([str(python), str(Path(sys.argv[0]).resolve()), *sys.argv[1:]], env=env).returncode)
-        why = (test.stderr.strip().splitlines() or [f"stopped with code {test.returncode}"])[-1]
-        failed.append(f"  {python}{' (with PYTHONHOME)' if 'PYTHONHOME' in extra else ''}: {why}")
-    sys.exit("QGIS's Python not found. Tried:\n" + "\n".join(failed or ["  nothing, there is no QGIS app"])
-             + "\nPyQGIS and PyYAML are in: " + (", ".join(sorted(searched)) or "not found in the app")
-             + "\nIf you know where it is, give it with --qgis-python PATH.")
+ICONS = Path(__file__).resolve().parent / "icons"
 
 
 def is_area(tags, area_tags):
@@ -169,7 +56,7 @@ def write_conf(path, keys, area_tags, notes):
     for k in sorted(keys):
         unique.setdefault(k.lower().replace(":", "_"), k)
     attributes = ",".join(unique.values())
-    out = ["# Written by build.py on every run, don't edit.",
+    out = ["# Written by feuille build on every run, don't edit.",
            "closed_ways_are_polygons=" + ",".join(area_tags),
            "attribute_name_laundering=yes", ""]
     for table in ("points", "lines", "multipolygons", "multilinestrings", "other_relations"):
@@ -300,7 +187,7 @@ def prepare(chart, out):
     loose = {n for n, count in ends.items() if count % 2}
     box = None
     if chart.land == "sheet":
-        from make_project import start_qgis
+        from feuille.project import start_qgis
         start_qgis()
         box = sheet_outline(chart)
         wanted = {ref for refs in coast for ref in refs}
@@ -364,26 +251,17 @@ def report(features, styled, ignored, icon_keys):
         print("\nEverything has a style.")
 
 
-def main():
-    ap = argparse.ArgumentParser(description="map file + .osm file + style -> QGIS project")
-    ap.add_argument("map", nargs="?", type=Path, default=DEFAULT_MAP, help="the map file (default: leonida.yaml)")
-    ap.add_argument("--ogr2ogr", help="path to ogr2ogr if it isn't found by itself")
-    ap.add_argument("--qgis-python", help="path to QGIS's Python if it isn't found by itself")
-    ap.add_argument("--style-only", action="store_true", help="only the style changed, not the map data")
-    args = ap.parse_args()
-    if not in_qgis_python():
-        continue_in_qgis_python(args.qgis_python)
+def options(parser):
+    parser.add_argument("--style-only", action="store_true", help="only the style changed, not the map data")
 
-    from make_project import make_project, styled_tags, used_keys
-    from maps import Map
-    chart = Map(args.map)
+
+def run(chart, args):
+    from feuille.project import make_project, styled_tags, used_keys
     style = chart.style
     area_tags, notes, details = (style["import"][k].split() for k in ("area tags", "notes", "details"))
     features = list(read_osm(chart.osm, area_tags))
     if not args.style_only:
-        ogr = args.ogr2ogr or find_ogr2ogr()
-        if not ogr:
-            sys.exit("ogr2ogr not found. It comes with QGIS; give its path with --ogr2ogr.")
+        ogr = need_ogr2ogr(args.ogr2ogr)
         keys = {k for _, tags in features for k in tags} | used_keys(style)
         n = write_conf(chart.conf, keys - set(notes), area_tags, notes)
         convert(ogr, chart)
@@ -391,7 +269,3 @@ def main():
     make_project(chart)
     if chart.show_unstyled:
         report(features, styled_tags(style), {*notes, *details}, style["icons"]["keys"])
-
-
-if __name__ == "__main__":
-    main()

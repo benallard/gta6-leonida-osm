@@ -1,5 +1,5 @@
 """
-maps.py - read a map file, like leonida.yaml, and the style it builds on.
+maps.py - read a map file and the style it builds on.
 
 The map file says what is special about one map: where its data is, its projection, its sheet, and
 whatever differs from the base style. Everything that is made goes in the folder of the map file, so
@@ -10,7 +10,7 @@ from pathlib import Path
 
 import yaml
 
-HERE = Path(__file__).resolve().parent
+STYLE = Path(__file__).resolve().parent / "style.yaml"
 LAND = ("coastline", "sheet")
 UNSTYLED = ("pink", "hidden")
 
@@ -45,7 +45,7 @@ class Map:
         path = Path(path).resolve()
         own = read_yaml(path)
         about = own.pop("map", None) or sys.exit(f"{path.name} has no section 'map'")
-        for key in ("base style", "osm", "crs", "land"):
+        for key in ("osm", "crs", "land"):
             if key not in about:
                 sys.exit(f"{path.name}: '{key}' is missing in the section 'map'")
         if about["land"] not in LAND:
@@ -58,7 +58,7 @@ class Map:
         self.osm = self.folder / about["osm"]
         self.elevation = self.folder / about["elevation"] if "elevation" in about else None
         self.crs, self.land, self.seabed = about["crs"], about["land"], about.get("seabed", False)
-        self.style = merge(read_yaml(self.folder / about["base style"]), own)
+        self.style = merge(read_yaml(self.folder / about["base style"] if "base style" in about else STYLE), own)
         # what is made
         self.relief = self.folder / "relief"
         self.conf = self.folder / "osmconf.ini"
