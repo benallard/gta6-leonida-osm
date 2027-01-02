@@ -231327,6 +231327,8 @@
     <nd ref='-5000129091' />
     <tag k='highway' v='track' />
     <tag k='source' v='GTADB' />
+    <tag k='ref' v='183' />
+    <tag k='network' v='US:US' />
   </way>
   <way id='-5000181944' action='modify'>
     <nd ref='-5000129074' />
@@ -231750,6 +231752,8 @@
     <nd ref='-5000129272' />
     <tag k='highway' v='service' />
     <tag k='source' v='GTADB' />
+    <tag k='ref' v='183' />
+    <tag k='network' v='US:US' />
   </way>
   <way id='-5000181991' action='modify'>
     <nd ref='-5000129285' />
@@ -231772,6 +231776,7 @@
     <tag k='highway' v='service' />
     <tag k='oneway' v='yes' />
     <tag k='source' v='GTADB' />
+    <tag k='name' v='Omega Parkway' />
   </way>
   <way id='-5000181994' action='modify'>
     <nd ref='-5000129289' />
@@ -231861,6 +231866,7 @@
     <tag k='highway' v='service' />
     <tag k='oneway' v='yes' />
     <tag k='source' v='GTADB' />
+    <tag k='name' v='Omega Parkway' />
   </way>
   <way id='-5000182007' action='modify'>
     <nd ref='-5000131159' />
