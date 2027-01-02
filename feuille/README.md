@@ -42,7 +42,8 @@ in front of the others, and any other list is replaced. To start from another st
 it in the map file: `base style: my-style.yaml`.
 
 - `icons/<key>/<value>.svg`: symbols, looked up by tag: `amenity=hospital` → `icons/amenity/hospital.svg`
-- `patterns/`: fill patterns (forest, wetland, sand, orchard)
+- `patterns/`: fill patterns (woods, scrub, orchard, vineyard, wetland, sand, cemetery). Woods follow `leaf_type`:
+  rings for broadleaved, firs for needleleaved, both for mixed
 
 ## What is in a .qgz
 
@@ -56,4 +57,4 @@ it in the map file: `base style: my-style.yaml`.
 
 ## Credits
 
-Icons: [Maki](https://github.com/mapbox/maki) and [Temaki](https://github.com/rapideditor/temaki), both CC0.
+Icons: [Maki](https://github.com/mapbox/maki) and [Temaki](https://github.com/rapideditor/temaki), both CC0. Some icons and the patterns are our own, after the legend of IGN's TOP25.
