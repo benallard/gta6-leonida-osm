@@ -121,8 +121,8 @@ def make_project(chart):
         QgsReferencedRectangle, QgsRuleBasedLabeling, QgsRuleBasedRenderer, QgsSimpleFillSymbolLayer,
         QgsSimpleLineSymbolLayer, QgsSimpleMarkerSymbolLayer, QgsSingleBandPseudoColorRenderer, QgsSvgMarkerSymbolLayer, QgsSVGFillSymbolLayer,
         QgsSymbolLayer, QgsTextBackgroundSettings, QgsTextBufferSettings, QgsTextFormat, QgsVectorLayer)
-    from qgis.PyQt.QtCore import QSizeF, Qt
-    from qgis.PyQt.QtGui import QColor, QFont
+    from qgis.PyQt.QtCore import QT_VERSION, QSizeF, Qt
+    from qgis.PyQt.QtGui import QColor, QFont, QFontDatabase
 
     start_qgis()
     style, gpkg = chart.style, chart.gpkg
@@ -415,8 +415,18 @@ def make_project(chart):
         + [("NOT STYLED YET", None, dot({"colour": PINK, "size": 2.5}))]))
 
     # ---- text
+    def font_family(name):
+        """The first font of the list in the style that this computer has."""
+        wanted = style["fonts"][name]
+        wanted = wanted if isinstance(wanted, list) else [wanted]
+        return next((f for f in wanted if f in installed), wanted[-1])
+
+    installed = set(QFontDatabase.families() if QT_VERSION >= 0x060000 else QFontDatabase().families())
+    if font_family("names") not in installed:
+        print(f"The font {font_family('names')} isn't installed, so the names will look different.")
+
     def text_format(size, col="ink", font="sans", bold=False, italic=False, halo=0.0, halo_opacity=0.92, spacing=0.0):
-        f = QFont(style["fonts"][font])
+        f = QFont(font_family(font))
         f.setBold(bold)
         f.setItalic(italic)
         if spacing:
@@ -437,7 +447,7 @@ def make_project(chart):
     def label(e):
         size, by_area = e["size"], isinstance(e["size"], list)
         s = QgsPalLayerSettings()
-        t = text_format(size[0] if by_area else size, e.get("colour", "ink"), e.get("font", "sans"),
+        t = text_format(size[0] if by_area else size, e.get("colour", "ink"), e.get("font", "names"),
                         e.get("bold", False), e.get("italic", False), e.get("halo", 0), spacing=e.get("spacing", 0))
         text = f'"{e.get("text", "name")}"'
         if e.get("upper"):
