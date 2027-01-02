@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """
-build.py - make leonida.qgz, the QGIS project with the poster, from ../leonida.osm and style.yaml.
+build.py - make the QGIS project with the poster from a map file, like leonida.yaml.
 
-    python3 build.py        (after mapping or after changing style.yaml, then reopen it in QGIS)
+    python3 build.py [MAP]     (after mapping or after changing the style, then reopen it in QGIS)
+
+MAP is leonida.yaml if not given. It names the .osm file and the style it builds on (style.yaml).
+Below, "leonida" stands for the name of the map file.
 
 What it does:
   1. collects every tag key used in the .osm file and writes osmconf.ini, so each
@@ -13,11 +16,11 @@ What it does:
   4. lists the tags that have neither a rule in style.yaml nor an icon in icons/.
      QGIS draws those in pink.
 
-leonida.qgz is overwritten every time: change style.yaml, not the project. The version before
+leonida.qgz is overwritten every time: change the style, not the project. The version before
 is kept as leonida.previous.qgz.
 
 Needs Python 3 and QGIS; it finds QGIS's own Python by itself and continues in there.
-Options: --osm FILE, --ogr2ogr PATH, --qgis-python PATH, --style-only (skip steps 1 and 2).
+Options: --ogr2ogr PATH, --qgis-python PATH, --style-only (skip steps 1 and 2).
 """
 import argparse
 import glob
@@ -31,8 +34,7 @@ from collections import Counter
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-GPKG = HERE / "leonida.gpkg"
-CONF = HERE / "osmconf.ini"
+DEFAULT_MAP = HERE / "leonida.yaml"
 ICONS = HERE / "icons"
 
 
@@ -52,7 +54,7 @@ def find_ogr2ogr():
 
 def gdal_env(ogr):
     """QGIS's GDAL tools need to be told where their data files are when run outside QGIS."""
-    ours = os.environ.get("LEONIDA_BUILD", "").split(",")       # meant for QGIS's Python only
+    ours = os.environ.get("MAP_BUILD", "").split(",")       # meant for QGIS's Python only
     env = {k: v for k, v in os.environ.items() if k not in ours}
     share = Path(ogr).resolve().parent.parent
     for var, sub in (("GDAL_DATA", "share/gdal"), ("PROJ_LIB", "share/proj"), ("GDAL_DATA", "apps/gdal/share/gdal"),
@@ -99,7 +101,7 @@ def look_inside(app):
 
 def continue_in_qgis_python(given):
     """Run this same command in the Python that comes with QGIS, and end with its result."""
-    if "LEONIDA_BUILD" in os.environ:
+    if "MAP_BUILD" in os.environ:
         sys.exit("QGIS's Python can't load PyQGIS or PyYAML. Try another one with --qgis-python.")
     tries = []                  # (program, extra settings)
     if given:
@@ -120,7 +122,7 @@ def continue_in_qgis_python(given):
     for python, extra in tries:
         searched.update(p for p in extra.get("PYTHONPATH", "").split(os.pathsep) if p)
         # the names of the extra settings, so that gdal_env can take them out again
-        env = {**os.environ, **extra, "PYTHONUTF8": "1", "LEONIDA_BUILD": ",".join(extra)}
+        env = {**os.environ, **extra, "PYTHONUTF8": "1", "MAP_BUILD": ",".join(extra)}
         try:
             test = subprocess.run([str(python), "-c", "import qgis.core, yaml"], env=env,
                                   capture_output=True, text=True)
@@ -128,7 +130,7 @@ def continue_in_qgis_python(given):
             failed.append(f"  {python}: {e.strerror}")
             continue
         if test.returncode == 0:
-            sys.exit(subprocess.run([str(python), str(Path(__file__).resolve()), *sys.argv[1:]], env=env).returncode)
+            sys.exit(subprocess.run([str(python), str(Path(sys.argv[0]).resolve()), *sys.argv[1:]], env=env).returncode)
         why = (test.stderr.strip().splitlines() or [f"stopped with code {test.returncode}"])[-1]
         failed.append(f"  {python}{' (with PYTHONHOME)' if 'PYTHONHOME' in extra else ''}: {why}")
     sys.exit("QGIS's Python not found. Tried:\n" + "\n".join(failed or ["  nothing, there is no QGIS app"])
@@ -161,7 +163,7 @@ def read_osm(path, area_tags):
             yield "multipolygons", tags
 
 
-def write_conf(keys, area_tags, notes):
+def write_conf(path, keys, area_tags, notes):
     # a column name can only be there once, whatever its case
     unique = {}
     for k in sorted(keys):
@@ -176,7 +178,7 @@ def write_conf(keys, area_tags, notes):
             out.append("osm_way_id=yes")
         out += ["attributes=" + attributes, "ignore=" + ",".join(sorted(notes)),
                 "unsignificant=" + ",".join(sorted(notes)), "other_tags=no", ""]
-    CONF.write_text("\n".join(out), encoding="utf-8")
+    path.write_text("\n".join(out), encoding="utf-8")
     return len(unique)
 
 
@@ -216,27 +218,106 @@ def mark_routes(root):
         print("\n".join(empty))
 
 
-def prepare(osm, out):
-    """Copy the file with the routes marked, and one extra multipolygon made of the open coastline
-    ways: a long coast is several ways end to end, and GDAL would leave them as lines (the mainland
-    would be sea)."""
-    tree = ET.parse(osm)
+def sheet_outline(chart, margin=200):
+    """The edge of the sheet and a bit more, as a polygon in degrees."""
+    from qgis.core import (QgsCoordinateReferenceSystem, QgsCoordinateTransform, QgsCoordinateTransformContext,
+                           QgsGeometry, QgsRectangle)
+    box = QgsGeometry.fromRect(QgsRectangle(*chart.extent()).buffered(margin)).densifyByCount(50)
+    box.transform(QgsCoordinateTransform(QgsCoordinateReferenceSystem(chart.crs),
+                                         QgsCoordinateReferenceSystem("EPSG:4326"), QgsCoordinateTransformContext()))
+    return box
+
+
+def land_on_sheet(box, coast):
+    """The sheet cut along the coast, a list of lines; returns the pieces that are land. In OSM the
+    land is on the left of the coastline. Without a coast, the whole sheet is land."""
+    from qgis.core import QgsGeometry, QgsPoint, QgsPointXY
+    edge = QgsGeometry(box.constGet().boundary())
+    # the whole lines: cut at the edge first, their ends would miss it by a rounding error
+    lines = [QgsGeometry.fromPolylineXY([QgsPointXY(*p) for p in line]) for line in coast]
+    pieces = QgsGeometry.polygonize([QgsGeometry.unaryUnion([edge, *lines])])
+    probes = []                     # a point just left of each bit of coast, and one just right
+    for line in coast:
+        for (x1, y1), (x2, y2) in zip(line, line[1:]):
+            dx, dy = x2 - x1, y2 - y1
+            length = (dx * dx + dy * dy) ** 0.5
+            if length:
+                x, y, k = (x1 + x2) / 2, (y1 + y2) / 2, 1e-7 / length
+                probes += [(QgsPoint(x - dy * k, y + dx * k), length), (QgsPoint(x + dy * k, y - dx * k), -length)]
+    land = []
+    for piece in pieces.asGeometryCollection():
+        if not box.contains(piece.pointOnSurface()):        # a loop of the coast outside the sheet
+            continue
+        engine = QgsGeometry.createGeometryEngine(piece.constGet())
+        engine.prepareGeometry()
+        if sum(side for point, side in probes if engine.contains(point)) >= 0:
+            land.append(piece)
+    return land
+
+
+def add_land(root, pieces):
+    """Add polygons to the .osm file as multipolygons natural=coastline."""
+    new = -2_000_000_000            # ids that nothing else has
+    for piece in pieces:
+        members = []
+        for i, ring in enumerate(piece.asPolygon()):
+            refs = []
+            for p in ring[:-1]:
+                new -= 1
+                ET.SubElement(root, "node", id=str(new), version="1", lat=f"{p.y():.8f}", lon=f"{p.x():.8f}")
+                refs.append(str(new))
+            new -= 1
+            way = ET.SubElement(root, "way", id=str(new), version="1")
+            for ref in refs + refs[:1]:
+                ET.SubElement(way, "nd", ref=ref)
+            members.append((str(new), "inner" if i else "outer"))
+        new -= 1
+        rel = ET.SubElement(root, "relation", id=str(new), version="1")
+        for ref, role in members:
+            ET.SubElement(rel, "member", type="way", ref=ref, role=role)
+        ET.SubElement(rel, "tag", k="type", v="multipolygon")
+        ET.SubElement(rel, "tag", k="natural", v="coastline")
+    order = {"node": 1, "way": 2, "relation": 3}        # GDAL reads the file only once
+    root[:] = sorted(root, key=lambda el: order.get(el.tag, 0))
+
+
+def prepare(chart, out):
+    """Copy the file with the routes marked, and with the land as areas. A long coast is several ways
+    end to end, and GDAL would leave them as lines (the mainland would be sea). So with
+    land: coastline they become one multipolygon. With land: sheet, for an extract of a bigger map,
+    they are closed along the edge of the sheet."""
+    tree = ET.parse(chart.osm)
     root = tree.getroot()
     mark_routes(root)
-    ends, ways = Counter(), []
+    ends, ways, coast = Counter(), [], []
     for w in root.findall("way"):
         refs = [n.get("ref") for n in w.findall("nd")]
         if w.get("action") != "delete" and len(refs) > 1 and refs[0] != refs[-1] and any(
                 t.get("k") == "natural" and t.get("v") == "coastline" for t in w.findall("tag")):
             ways.append(w.get("id"))
             ends.update((refs[0], refs[-1]))
+            coast.append(refs)
     loose = {n for n, count in ends.items() if count % 2}
+    box = None
+    if chart.land == "sheet":
+        from make_project import start_qgis
+        start_qgis()
+        box = sheet_outline(chart)
+        wanted = {ref for refs in coast for ref in refs}
+        at = {n.get("id"): (float(n.get("lon")), float(n.get("lat")))
+              for n in root.findall("node") if n.get("id") in wanted}
+        # an extract can stop in the middle of a way, but not on the sheet
+        coast = [refs for refs in ([ref for ref in refs if ref in at] for refs in coast) if len(refs) > 1]
+        ends = Counter(ref for refs in coast for ref in (refs[0], refs[-1]))
+        loose = {n for n, count in ends.items() if count % 2 and box.contains(*at[n])}
     if loose:
         print("\nThe coastline has a gap, so land may be missing. Loose ends (lat, lon):")
         for n in root.findall("node"):
             if n.get("id") in loose:
                 print(f"  {n.get('lat')}, {n.get('lon')}")
-    if ways:
+    if box:
+        add_land(root, land_on_sheet(box, [[at[ref] for ref in refs] for refs in coast]))
+    elif ways:
         rel = ET.SubElement(root, "relation", id="-999999999", version="1")
         for w in ways:
             ET.SubElement(rel, "member", type="way", ref=w, role="outer")
@@ -245,22 +326,22 @@ def prepare(osm, out):
     tree.write(out, encoding="utf-8", xml_declaration=True)
 
 
-def convert(ogr, osm):
-    tmp, prepared = HERE / "leonida.new.gpkg", HERE / "leonida.new.osm"
+def convert(ogr, chart):
+    tmp, prepared = (chart.folder / (chart.file.stem + end) for end in (".new.gpkg", ".new.osm"))
     tmp.unlink(missing_ok=True)
-    prepare(osm, prepared)
+    prepare(chart, prepared)
     # JOSM gives new objects negative ids; GDAL only reads those with its own index switched off
     cmd = [ogr, "-f", "GPKG", str(tmp), str(prepared), "points", "lines", "multipolygons",
-           "--config", "OSM_USE_CUSTOM_INDEXING", "NO", "--config", "OSM_CONFIG_FILE", str(CONF)]
+           "--config", "OSM_USE_CUSTOM_INDEXING", "NO", "--config", "OSM_CONFIG_FILE", str(chart.conf)]
     result = subprocess.run(cmd, env=gdal_env(ogr))
     prepared.unlink()
     if result.returncode or not tmp.exists():
-        sys.exit("ogr2ogr failed, leonida.gpkg is unchanged.")
+        sys.exit(f"ogr2ogr failed, {chart.gpkg.name} is unchanged.")
     try:
-        os.replace(tmp, GPKG)
+        os.replace(tmp, chart.gpkg)
     except PermissionError:
         tmp.unlink(missing_ok=True)
-        sys.exit("leonida.gpkg is in use: close the project in QGIS and run this again.")
+        sys.exit(f"{chart.gpkg.name} is in use: close the project in QGIS and run this again.")
 
 
 def report(features, styled, ignored, icon_keys):
@@ -284,29 +365,32 @@ def report(features, styled, ignored, icon_keys):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="leonida.osm + style.yaml -> leonida.qgz")
-    ap.add_argument("--osm", type=Path, default=HERE.parent / "leonida.osm")
+    ap = argparse.ArgumentParser(description="map file + .osm file + style -> QGIS project")
+    ap.add_argument("map", nargs="?", type=Path, default=DEFAULT_MAP, help="the map file (default: leonida.yaml)")
     ap.add_argument("--ogr2ogr", help="path to ogr2ogr if it isn't found by itself")
     ap.add_argument("--qgis-python", help="path to QGIS's Python if it isn't found by itself")
-    ap.add_argument("--style-only", action="store_true", help="only style.yaml changed, not the map data")
+    ap.add_argument("--style-only", action="store_true", help="only the style changed, not the map data")
     args = ap.parse_args()
     if not in_qgis_python():
         continue_in_qgis_python(args.qgis_python)
 
-    from make_project import load_style, make_project, styled_tags, used_keys
-    style = load_style()
+    from make_project import make_project, styled_tags, used_keys
+    from maps import Map
+    chart = Map(args.map)
+    style = chart.style
     area_tags, notes, details = (style["import"][k].split() for k in ("area tags", "notes", "details"))
-    features = list(read_osm(args.osm, area_tags))
+    features = list(read_osm(chart.osm, area_tags))
     if not args.style_only:
         ogr = args.ogr2ogr or find_ogr2ogr()
         if not ogr:
             sys.exit("ogr2ogr not found. It comes with QGIS; give its path with --ogr2ogr.")
         keys = {k for _, tags in features for k in tags} | used_keys(style)
-        n = write_conf(keys - set(notes), area_tags, notes)
-        convert(ogr, args.osm)
-        print(f"{GPKG.name}: {len(features)} tagged objects, {n} tag keys as columns")
-    make_project(style)
-    report(features, styled_tags(style), {*notes, *details}, style["icons"]["keys"])
+        n = write_conf(chart.conf, keys - set(notes), area_tags, notes)
+        convert(ogr, chart)
+        print(f"{chart.gpkg.name}: {len(features)} tagged objects, {n} tag keys as columns")
+    make_project(chart)
+    if chart.show_unstyled:
+        report(features, styled_tags(style), {*notes, *details}, style["icons"]["keys"])
 
 
 if __name__ == "__main__":

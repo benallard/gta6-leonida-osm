@@ -1,13 +1,15 @@
 # QGIS poster
 
-A1 poster at 1:25 000, made from `../leonida.osm`.
+A1 poster at 1:25 000, made from `../leonida.osm`. The scripts and the style know nothing about
+Leonida: everything special about it is in `leonida.yaml`, and they can draw other maps too.
 
 | File | What it is |
 |---|---|
 | `style.yaml` | **What the map looks like**: colours, widths, names, the sheet. Edit this. |
-| `build.py` | `leonida.osm` + `style.yaml` → `leonida.qgz`. Run it after every change. |
-| `make_project.py` | The machinery behind it: turns `style.yaml` into a QGIS project |
-| `relief.py` | Makes the contours, the hillshade and the sea depths in `relief/`. Run it once after cloning. |
+| `leonida.yaml` | **The Leonida map**: its data, centre, title, credits, and where it differs from `style.yaml` |
+| `build.py` | Map file + `leonida.osm` + `style.yaml` → `leonida.qgz`. Run it after every change. |
+| `make_project.py`, `maps.py` | The machinery behind it: the QGIS project, and reading the map file |
+| `leonida_elevation.py`, `relief.py` | Download the elevation; make the contours, the hillshade and the sea depths in `relief/`. Run both once after cloning. |
 | `icons/<key>/<value>.svg` | Symbols, looked up by tag: `amenity=hospital` → `icons/amenity/hospital.svg` |
 | `patterns/` | Fill patterns (forest, wetland, sand, orchard) |
 | `leonida.qgz`, `leonida.gpkg`, `osmconf.ini` | Generated, not in git |
@@ -45,9 +47,10 @@ one in `style.yaml`. Where lines with different colours share a street or track,
 
 ## Relief
 
-`python3 relief.py` downloads GTADB's 10 m elevation grid and writes `relief/contours.gpkg` (every
-5 m), `relief/hillshade.tif` and `relief/depth.gpkg` (the seabed, down to 300 m). It doesn't depend on `leonida.osm`, so once is enough. Options:
-`--interval 10` for fewer contours, `--exaggerate 1` for softer shading.
+`python3 leonida_elevation.py` downloads GTADB's 10 m elevation grid, then `python3 relief.py` writes
+`relief/contours.gpkg`, `relief/hillshade.tif` and `relief/depth.gpkg` (the seabed, down to 300 m).
+They don't depend on `leonida.osm`, so once is enough. `--exaggerate 1` gives softer shading. The
+heights and depths of the lines are in `style.yaml`: after changing them, run `relief.py` again.
 
 The sea gets darker with depth, with a line at 2, 5, 10, 20, 50, 100 and 200 m; colours and lines are
 under `depth:` in `style.yaml`. It is drawn under the areas, so the traced coastline cuts it off.
@@ -58,6 +61,29 @@ Project > Layouts > *Poster 1:25000*, then Layout > Export as PDF.
 
 For the final print, save the project as `leonida-print.qgz` first: `build.py` never touches that
 one, so names moved by hand stay where you put them.
+
+## Another map
+
+Make a folder with a map file, say `cannes/cannes.yaml`, and run `python3 relief.py cannes/cannes.yaml`
+and `python3 build.py cannes/cannes.yaml`. Everything they make goes in that folder.
+
+```yaml
+map:
+  base style: ../style.yaml
+  osm: cannes.osm                    # with whole ways, also where they leave the sheet
+  elevation: elevation.tif           # optional; in metres, in a projection in metres
+  seabed: no                         # yes if the elevation goes on below the sea
+  crs: "EPSG:2154"                   # a projection with true metres, here Lambert-93
+  land: sheet                        # an extract: closes the land along the edge of the sheet
+  not styled: hidden                 # instead of pink
+poster:
+  centre: [1024700, 6280700]         # in that projection
+  title: {text: CANNES}
+  credits: {text: "© OpenStreetMap contributors (ODbL)"}
+```
+
+Anything in `style.yaml` can be changed there too. A rule with the same name is changed, a new one
+goes in front of the others.
 
 ## Credits
 

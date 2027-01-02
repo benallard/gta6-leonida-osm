@@ -1,4 +1,5 @@
-# What the poster looks like. build.py turns this into leonida.qgz.
+# What the maps look like. build.py turns this into a QGIS project, together with a map file like
+# leonida.yaml. What only concerns one map goes in there, and wins from what is here.
 #
 # tags     which objects: "landuse=forest natural=wood" means either one,
 #          "highway=path|footway" lists values, "building=*" is any value except "no".
@@ -423,7 +424,7 @@ labels:
     - {name: Archipelago, tags: place=archipelago, size: 9, italic: yes, spacing: 0.6, place: over, priority: 9.3, halo: 0.8}
     - {name: Island,   tags: place=island|islet, size: 7, italic: yes, spacing: 0.6, place: over, priority: 9.3, halo: 0.8}
     - {name: Ocean,    tags: place=sea|ocean, size: 26, font: serif, italic: yes, colour: water text, place: over, priority: 8, halo: 0.8}
-    - {name: Strait,   tags: natural=strait, size: 10, exceptions: {Leonida Straits: 20}, font: serif, italic: yes, colour: water text, place: over, priority: 8, halo: 0.8}
+    - {name: Strait,   tags: natural=strait, size: 10, font: serif, italic: yes, colour: water text, place: over, priority: 8, halo: 0.8}
     - {name: Bay,      tags: natural=bay, size: 10, font: serif, italic: yes, colour: water text, place: over, priority: 8, halo: 0.8}
     - {name: Peak,     tags: natural=peak|volcano, size: 7.5, bold: yes, colour: "#6b3410", second line: ele, place: around, distance: 1.8, priority: 9, halo: 0.8}
     - {name: Others,   others: yes, size: 5.5, place: around, distance: 2.2, priority: 5, halo: 0.8}
@@ -432,9 +433,7 @@ labels:
     - {name: Water,    tags: natural=water, size: [6.5, 17], font: serif, italic: yes, colour: water text, place: inside, priority: 9, halo: 0.7}
     - {name: Others,   others: yes, size: 5.5, place: around, distance: 2.2, priority: 4, halo: 0.7}
   lines:
-    - {name: Interstate shield, tags: network=US:I,  text: ref, size: 5.5, bold: yes, colour: "#ffffff", shield: {fill: "#1f4fa0", edge: "#ffffff"}, priority: 7, repeat: 90}
-    - {name: US route shield,   tags: network=US:US, text: ref, size: 5.5, bold: yes, colour: "#000000", shield: {fill: "#ffffff", edge: "#000000"}, priority: 7, repeat: 90}
-    - {name: Other road number, tags: highway=*, unless: "network=US:I|US:US", text: ref, size: 5.5, bold: yes, colour: "#000000", shield: {fill: "#fff6b0", edge: "#555555"}, priority: 7, repeat: 90}
+    - {name: Other road number, tags: highway=*, text: ref, size: 5.5, bold: yes, colour: "#000000", shield: {fill: "#fff6b0", edge: "#555555"}, priority: 7, repeat: 90}
     - {name: Road name,     tags: highway=*,  size: 5.5, place: along, priority: 5, repeat: 120, halo: 0.7}
     - {name: Waterway name, tags: waterway=*, size: 7.5, font: serif, italic: yes, colour: water text, place: along, priority: 5, repeat: 150, halo: 0.7}
 
@@ -443,11 +442,11 @@ relief:
   contours:
     colour: "#b17158"
     index: {name: "Contour, every 25 m", every: 25, width: 0.22, opacity: 0.9}
-    others: {name: "Contour, every 5 m", width: 0.09, opacity: 0.75}
+    others: {name: "Contour, every 5 m", every: 5, width: 0.09, opacity: 0.75}
     shortest: 150                    # metres; leaves out tiny rings
     label: {size: 5, colour: "#9a5a3f", halo: 0.4, repeat: 70, shortest: 800}
   # The sea. It lies under everything else, so land, lakes and rivers hide it.
-  # tints: from this depth on, in metres. Only depths that relief.py knows: 0 2 5 10 20 50 100 200
+  # tints: from this depth on, in metres. Run relief.py again after changing a depth
   depth:
     tints:
       - {from: 0, colour: sea}
@@ -465,13 +464,13 @@ relief:
     255: ["#ffffff", 0]
 
 # ---------------------------------------------------------------- the sheet, millimetres
+# The map file adds the centre (in metres, in the map's projection), the title and the credits.
 poster:
   page: [594, 841]                   # A1
   scale: 25000
-  centre: [-3581, 569]               # game metres
   map: {x: 22, y: 22, width: 550, height: 730}
-  grid: {every: 1000, false origin: 16384, colour: "#4a78b8", opacity: 0.55, width: 0.12}
-  title: {text: LEONIDA, x: 22, y: 764, size: 54, colour: "#c8102e"}
+  grid: {every: 1000, false origin: 0, colour: "#4a78b8", opacity: 0.55, width: 0.12}
+  title: {x: 22, y: 764, size: 54, colour: ink}
   subtitle: {text: "1:25 000   ·   1 cm = 250 m   ·   grid 1 km", x: 22, y: 786, size: 12}
   scale bar: {x: 21, y: 794}
   legend: {x: 200, y: 761, columns: 6, size: 8.5}
@@ -479,11 +478,8 @@ poster:
     x: 22
     y: 810
     size: 6.5
-    text: |-
-      Map data: Benoît Allard, Leonida Map (CC BY 4.0), including GTA VI Landmarks Data (CC BY 4.0), map.gtadb.org. Place names, shops and relief: GTADB and gtageolib (CC BY 4.0). Icons: Maki, Temaki (CC0).
-      Unofficial fan project, not affiliated with Rockstar Games or Take-Two. Not for sale.
 
-# ---------------------------------------------------------------- reading leonida.osm
+# ---------------------------------------------------------------- reading the .osm file
 import:
   # A closed way with one of these is an area. Any other closed way is a line that ends where
   # it started, like a roundabout. area=yes and area=no on the way itself decide first.
