@@ -7,7 +7,8 @@ What it does:
   2. joins the coastline into land areas, marks the streets and tracks that are in a route
      relation, and converts everything to leonida.gpkg
   3. makes leonida.qgz from the style (project.py)
-  4. lists the tags that have neither a rule in the style nor an icon in icons/.
+  4. lists the areas that go over the shore
+  5. lists the tags that have neither a rule in the style nor an icon in icons/.
      QGIS draws those in pink.
 
 leonida.qgz is overwritten every time: change the style, not the project. The version before
@@ -269,6 +270,55 @@ def measure_blocks(chart, gpkg):
         sys.exit("Can't write the size of the blocks.")
 
 
+def over_the_shore(chart, smallest=100):
+    """The areas with "only on" that go further than that, by more than so many m2: a list of
+    (m2 too far, rule, name, id, lat, lon), the worst first. The place is in the biggest part outside."""
+    from qgis.core import (QgsCoordinateReferenceSystem, QgsCoordinateTransform, QgsCoordinateTransformContext,
+                           QgsExpression, QgsFeatureRequest, QgsGeometry, QgsVectorLayer)
+    from feuille.project import rule_filter
+    layer = QgsVectorLayer(f"{chart.gpkg}|layername=multipolygons", "areas", "ogr")
+    to_metres = QgsCoordinateTransform(layer.crs(), QgsCoordinateReferenceSystem(chart.crs),
+                                       QgsCoordinateTransformContext())
+
+    def areas(rule):
+        for f in layer.getFeatures(QgsFeatureRequest(QgsExpression(rule_filter(rule)))):
+            g = f.geometry()
+            g.transform(to_metres)
+            yield f, g.makeValid()
+
+    rules, grounds, found = {e["name"]: e for e in chart.style["areas"]}, {}, []
+    for rule in rules.values():
+        name = rule.get("only on")
+        if not name:
+            continue
+        if name not in grounds:
+            ground = QgsGeometry.unaryUnion([g for _, g in areas(rules[name])])
+            engine = QgsGeometry.createGeometryEngine(ground.constGet())
+            engine.prepareGeometry()
+            grounds[name] = ground, engine
+        ground, engine = grounds[name]
+        for f, g in areas(rule):
+            if engine.contains(g.constGet()):
+                continue
+            outside = g.difference(ground)
+            if outside.area() <= smallest:
+                continue
+            part = max(outside.asGeometryCollection(), key=lambda p: p.area()).pointOnSurface()
+            part.transform(to_metres, QgsCoordinateTransform.ReverseTransform)
+            at = part.asPoint()
+            ids = [f"{kind} {f[k]}" for k, kind in (("osm_id", "relation"), ("osm_way_id", "way")) if f[k]]
+            found.append((outside.area(), rule["name"], f["name"] or "", " ".join(ids), at.y(), at.x()))
+    return sorted(found, reverse=True)
+
+
+def report_shore(chart):
+    found = over_the_shore(chart)
+    if found:
+        print("\nOver the shore. The map cuts it off, but the area should end there (hectares too far, where):")
+        for m2, rule, name, which, lat, lon in found:
+            print(f"  {m2 / 10000:6.2f}  {lat:.6f}, {lon:.6f}  {rule}{' ' + name if name else ''}   [{which}]")
+
+
 def report(features, styled, ignored, icon_keys, left_out=()):
     missing, nokind = Counter(), 0
     for table, tags in features:
@@ -305,6 +355,8 @@ def run(chart, args):
         convert(ogr, chart)
         print(f"{chart.gpkg.name}: {len(features)} tagged objects, {n} tag keys as columns")
     make_project(chart)
+    if chart.land == "coastline":           # in an extract of a bigger map it isn't ours to repair
+        report_shore(chart)
     if chart.show_unstyled:
         left_out = {(k, None if v == "*" else v) for k, vs in parse_tags(style["icons"].get("leave out") or "") for v in vs}
         report(features, styled_tags(style), {*notes, *details}, style["icons"]["keys"], left_out)
