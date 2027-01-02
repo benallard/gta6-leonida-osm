@@ -227,6 +227,8 @@ def convert(ogr, chart):
         sys.exit(f"ogr2ogr failed, {chart.gpkg.name} is unchanged.")
     measure_blocks(chart, tmp)
     try:
+        for end in ("-wal", "-shm"):        # QGIS can leave these behind; they belong to the old file
+            chart.gpkg.with_name(chart.gpkg.name + end).unlink(missing_ok=True)
         os.replace(tmp, chart.gpkg)
     except PermissionError:
         tmp.unlink(missing_ok=True)
@@ -236,38 +238,43 @@ def convert(ogr, chart):
 def measure_blocks(chart, gpkg):
     """Write the size of its block, in m2, with every building: all the buildings that touch each
     other, together. Town houses are small, but their block is a big mass on the map."""
-    from qgis.core import (QgsCoordinateReferenceSystem, QgsCoordinateTransform,
-                           QgsCoordinateTransformContext, QgsExpression, QgsFeatureRequest, QgsField, QgsGeometry,
-                           QgsSpatialIndex, QgsVectorLayer)
-    from qgis.PyQt.QtCore import QMetaType
+    from osgeo import gdal, ogr
+    from qgis.core import (QgsCoordinateReferenceSystem, QgsCoordinateTransform, QgsCoordinateTransformContext,
+                           QgsGeometry, QgsSpatialIndex)
     from feuille.project import block_rules, start_qgis, tag_filter
     rules = block_rules(chart.style)
     if not rules:
         return
     start_qgis()
-    layer = QgsVectorLayer(f"{gpkg}|layername=multipolygons", "areas", "ogr")
-    layer.dataProvider().addAttributes([QgsField("block_area", QMetaType.Type.Double)])
-    layer.updateFields()
-    to_metres = QgsCoordinateTransform(layer.crs(), QgsCoordinateReferenceSystem(chart.crs),
-                                       QgsCoordinateTransformContext())
+    # with GDAL and not as a QGIS layer: QGIS would keep the file open, and it is renamed after this
+    source = gdal.OpenEx(str(gpkg), gdal.OF_VECTOR | gdal.OF_UPDATE)
+    layer = source.GetLayerByName("multipolygons")
+    layer.CreateField(ogr.FieldDefn("block_area", ogr.OFTReal))
+    to_metres = QgsCoordinateTransform(QgsCoordinateReferenceSystem.fromWkt(layer.GetSpatialRef().ExportToWkt()),
+                                       QgsCoordinateReferenceSystem(chart.crs), QgsCoordinateTransformContext())
+    layer.SetAttributeFilter(" OR ".join(f"({tag_filter(e['tags'])})" for e in rules))
     shapes = {}
-    wanted = " OR ".join(f"({tag_filter(e['tags'])})" for e in rules)
-    for f in layer.getFeatures(QgsFeatureRequest(QgsExpression(wanted))):
-        g = f.geometry()
+    for f in layer:
+        g = QgsGeometry()
+        g.fromWkb(bytes(f.GetGeometryRef().ExportToWkb()))
         g.transform(to_metres)
-        shapes[f.id()] = g.makeValid().buffer(0.25, 1)          # closes the cracks between neighbours
-    blocks = QgsGeometry.unaryUnion(list(shapes.values())).asGeometryCollection()
+        shapes[f.GetFID()] = g.makeValid().buffer(0.25, 1)      # closes the cracks between neighbours
+    layer.SetAttributeFilter(None)
+    blocks = QgsGeometry.unaryUnion(list(shapes.values())).asGeometryCollection() if shapes else []
     index = QgsSpatialIndex()
     for i, block in enumerate(blocks):
         index.addFeature(i, block.boundingBox())
-    sizes = {}
+    source.StartTransaction()
     for fid, g in shapes.items():
         inside = g.pointOnSurface()
-        sizes[fid] = next((blocks[i].area() for i in index.intersects(inside.boundingBox())
-                           if blocks[i].intersects(inside)), g.area())
-    column = layer.fields().indexOf("block_area")
-    if not layer.dataProvider().changeAttributeValues({fid: {column: round(a)} for fid, a in sizes.items()}):
-        sys.exit("Can't write the size of the blocks.")
+        size = next((blocks[i].area() for i in index.intersects(inside.boundingBox())
+                     if blocks[i].intersects(inside)), g.area())
+        f = layer.GetFeature(fid)
+        f["block_area"] = round(size)
+        layer.SetFeature(f)
+    source.CommitTransaction()
+    f = layer = None
+    source = None           # closes the file
 
 
 def over_the_shore(chart, smallest=100):
