@@ -10,6 +10,12 @@ map:
                                      # bigger map, so the land is closed along the edge of the sheet
   not styled: pink                   # or hidden, for data that isn't ours to style completely
 
+icons:
+  leave out: no                      # all of it is ours: shops, hotels and bus stops stay
+areas:
+  - {name: Building, names: yes}
+  - {name: "Large building, dense block", names: yes}
+
 labels:
   points:
     - {name: Strait, exceptions: {Leonida Straits: 20}}

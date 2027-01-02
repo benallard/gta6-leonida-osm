@@ -224,6 +224,7 @@ def convert(ogr, chart):
     prepared.unlink()
     if result.returncode or not tmp.exists():
         sys.exit(f"ogr2ogr failed, {chart.gpkg.name} is unchanged.")
+    measure_blocks(chart, tmp)
     try:
         os.replace(tmp, chart.gpkg)
     except PermissionError:
@@ -231,13 +232,50 @@ def convert(ogr, chart):
         sys.exit(f"{chart.gpkg.name} is in use: close the project in QGIS and run this again.")
 
 
-def report(features, styled, ignored, icon_keys):
+def measure_blocks(chart, gpkg):
+    """Write the size of its block, in m2, with every building: all the buildings that touch each
+    other, together. Town houses are small, but their block is a big mass on the map."""
+    from qgis.core import (QgsCoordinateReferenceSystem, QgsCoordinateTransform,
+                           QgsCoordinateTransformContext, QgsExpression, QgsFeatureRequest, QgsField, QgsGeometry,
+                           QgsSpatialIndex, QgsVectorLayer)
+    from qgis.PyQt.QtCore import QMetaType
+    from feuille.project import block_rules, start_qgis, tag_filter
+    rules = block_rules(chart.style)
+    if not rules:
+        return
+    start_qgis()
+    layer = QgsVectorLayer(f"{gpkg}|layername=multipolygons", "areas", "ogr")
+    layer.dataProvider().addAttributes([QgsField("block_area", QMetaType.Type.Double)])
+    layer.updateFields()
+    to_metres = QgsCoordinateTransform(layer.crs(), QgsCoordinateReferenceSystem(chart.crs),
+                                       QgsCoordinateTransformContext())
+    shapes = {}
+    wanted = " OR ".join(f"({tag_filter(e['tags'])})" for e in rules)
+    for f in layer.getFeatures(QgsFeatureRequest(QgsExpression(wanted))):
+        g = f.geometry()
+        g.transform(to_metres)
+        shapes[f.id()] = g.makeValid().buffer(0.25, 1)          # closes the cracks between neighbours
+    blocks = QgsGeometry.unaryUnion(list(shapes.values())).asGeometryCollection()
+    index = QgsSpatialIndex()
+    for i, block in enumerate(blocks):
+        index.addFeature(i, block.boundingBox())
+    sizes = {}
+    for fid, g in shapes.items():
+        inside = g.pointOnSurface()
+        sizes[fid] = next((blocks[i].area() for i in index.intersects(inside.boundingBox())
+                           if blocks[i].intersects(inside)), g.area())
+    column = layer.fields().indexOf("block_area")
+    if not layer.dataProvider().changeAttributeValues({fid: {column: round(a)} for fid, a in sizes.items()}):
+        sys.exit("Can't write the size of the blocks.")
+
+
+def report(features, styled, ignored, icon_keys, left_out=()):
     missing, nokind = Counter(), 0
     for table, tags in features:
         kinds = {(k, v) for k, v in tags.items() if k not in ignored}
         if not kinds:
             nokind += 1
-        elif not (kinds | {(k, None) for k, _ in kinds}) & styled[table] and not (
+        elif not (kinds | {(k, None) for k, _ in kinds}) & (styled[table] | set(left_out)) and not (
                 table != "lines" and any((ICONS / k.replace(":", "_") / f"{v}.svg").is_file()
                                      for k, v in kinds if k in icon_keys)):
             missing[table, " ".join(f"{k}={v}" for k, v in sorted(kinds))] += 1
@@ -256,7 +294,7 @@ def options(parser):
 
 
 def run(chart, args):
-    from feuille.project import make_project, styled_tags, used_keys
+    from feuille.project import make_project, parse_tags, styled_tags, used_keys
     style = chart.style
     area_tags, notes, details = (style["import"][k].split() for k in ("area tags", "notes", "details"))
     features = list(read_osm(chart.osm, area_tags))
@@ -268,4 +306,5 @@ def run(chart, args):
         print(f"{chart.gpkg.name}: {len(features)} tagged objects, {n} tag keys as columns")
     make_project(chart)
     if chart.show_unstyled:
-        report(features, styled_tags(style), {*notes, *details}, style["icons"]["keys"])
+        left_out = {(k, None if v == "*" else v) for k, vs in parse_tags(style["icons"].get("leave out") or "") for v in vs}
+        report(features, styled_tags(style), {*notes, *details}, style["icons"]["keys"], left_out)

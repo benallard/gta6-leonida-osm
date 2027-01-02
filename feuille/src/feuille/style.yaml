@@ -8,6 +8,8 @@
 # width, size   millimetres on paper; text sizes are points
 # colours  "#rrggbb", or a name from the list below
 # legend: no    keeps a rule out of the legend
+# names: no     no names for these, unless they have an icon
+# block from, block under    only if it and all buildings touching it are together this big, in m2
 
 colours:
   paper: "#ffffff"
@@ -43,7 +45,7 @@ areas:
   - name: Built-up area
     tags: landuse=residential|commercial|retail|industrial|construction|garages
     level: 2
-    fill: "#f2d7c9"
+    fill: "#fbf1ea"
     only on: Land
   - name: Farmland
     tags: landuse=farmland|farmyard
@@ -157,8 +159,17 @@ areas:
     outline: {colour: "#6e6a74", width: 0.12}
   - name: Building
     tags: building=* aeroway=hangar man_made=tower|lighthouse|antenna|water_tower tomb=mausoleum barrier=toll_booth
+    block under: 2000
     level: 30
-    fill: "#4a4442"
+    fill: "#2e2a28"
+    names: no
+  - name: Large building, dense block
+    tags: building=* aeroway=hangar
+    block from: 2000
+    level: 31
+    fill: "#a09890"
+    outline: {colour: "#2e2a28", width: 0.2, level: 29}     # below the fill: only around the block
+    names: no
   - name: Military area
     tags: landuse=military
     level: 2
@@ -350,6 +361,12 @@ lines:
 # The first key in the list that has one wins. disc: the white circle behind it.
 icons:
   keys: [tourism, amenity, man_made, historic, aeroway, leisure, shop, natural, railway, waterway, highway, sport]
+  # neither an icon nor a name. no: nothing is left out
+  leave out: >-
+    shop=* highway=bus_stop natural=tree railway=subway_entrance historic=memorial
+    amenity=parking|parking_space|toilets|drinking_water|fountain|shelter|pharmacy|doctors|clinic|bank|bar|cafe|pub|fast_food|restaurant|nightclub|car_rental|car_wash|charging_station|fuel|library|cinema|theatre|post_office|school|college|atm
+    tourism=hotel|hostel|motel|information|gallery|attraction|picnic_site
+    leisure=playground|fitness_centre|sports_centre|slipway|bowling_alley
   size: 3
   disc: 4
   colour: ink

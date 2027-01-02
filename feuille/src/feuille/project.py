@@ -45,7 +45,16 @@ def rule_filter(entry):
         f = f"({f}) AND ({tag_filter(entry['when'])})"
     if "unless" in entry:
         f = f"({f}) AND NOT coalesce({tag_filter(entry['unless'])}, false)"
+    if "block from" in entry:
+        f = f"({f}) AND coalesce(\"block_area\", 0) >= {entry['block from']}"
+    if "block under" in entry:
+        f = f"({f}) AND coalesce(\"block_area\", 0) < {entry['block under']}"
     return f
+
+
+def block_rules(style):
+    """The area rules that depend on the size of the block: build.py measures it for these."""
+    return [e for e in style["areas"] if "block from" in e or "block under" in e]
 
 
 def styled_tags(style):
@@ -78,7 +87,7 @@ def used_keys(style):
     def walk(x):
         if isinstance(x, dict):
             for k, v in x.items():
-                if k in ("tags", "when", "unless"):
+                if k in ("tags", "when", "unless", "leave out") and v:
                     keys.update(key for key, _ in parse_tags(v))
                 else:
                     walk(v)
@@ -197,6 +206,9 @@ def make_project(chart):
     # boundary relations arrive as areas, not as lines
     boundaries = vector_layer(f"{gpkg}|layername=multipolygons|subset={ADMIN}", "Boundaries")
 
+    if block_rules(style) and areas.fields().indexOf("block_area") < 0:
+        sys.exit(f"{gpkg.name} doesn't have the size of the blocks yet: run feuille build without --style-only.")
+
     def covered_by(area_name):
         """All areas of that kind that touch the object, in one piece. buffer(0) repairs overlaps."""
         return (f"buffer(collect_geometries(overlay_intersects('{areas.id()}', @geometry, "
@@ -262,7 +274,8 @@ def make_project(chart):
     icon_file = ("array_first(array_filter(array_foreach(array(" + ", ".join(f"'{k}'" for k in icons["keys"]) + "), "
                  f"{to_icons}/' || @element || '/' || coalesce(attribute(@feature, @element), '')"
                  " || '.svg'), file_exists(@element)))")
-    has_icon = f"{icon_file} IS NOT NULL"
+    left_out = f"coalesce({tag_filter(icons['leave out'])}, false)" if icons.get("leave out") else "false"
+    has_icon = f"({icon_file} IS NOT NULL AND NOT {left_out})"
 
     def icon_symbol():
         def choose(what, show):
@@ -288,6 +301,7 @@ def make_project(chart):
         [(e["name"], rule_filter(e), area_symbol(e)) for e in style["areas"]]
         + [("Site with an icon", has_icon, QgsFillSymbol([fill(None, 29, {"colour": "#888888", "width": 0.12})])),
            ("Boundary relation", ADMIN, QgsFillSymbol([fill(None, 0)])),    # drawn by its own layer
+           ("Left out", left_out, QgsFillSymbol([fill(None, 0)])),
            ("NOT STYLED YET", None, QgsFillSymbol([fill("#ffb3e0", 90, {"colour": PINK, "width": 0.4})]))]))
 
     centroid = QgsCentroidFillSymbolLayer()
@@ -394,7 +408,8 @@ def make_project(chart):
     not_plain = f" AND NOT coalesce({plain}, false)" if plain else ""
     points.setRenderer(rule_renderer(
         [("Icon", has_icon + not_plain, icon_symbol())]
-        + [(e["name"], rule_filter(e), dot(e)) for e in style["points"]]
+        + [(e["name"], f"({rule_filter(e)}) AND NOT {left_out}", dot(e)) for e in style["points"]]
+        + [("Left out", left_out, dot({"hidden": True}))]
         + [("NOT STYLED YET", None, dot({"colour": PINK, "size": 2.5}))]))
 
     # ---- text
@@ -488,14 +503,23 @@ def make_project(chart):
             if e.get("others"):
                 flt = f"NOT coalesce({' OR '.join(seen)}, false)"
             else:
-                flt = rule_filter(e)
-                seen.append(f"({flt})")
+                flt = f"({rule_filter(e)}) AND NOT coalesce({never or 'false'}, false)"
+                seen.append(f"({rule_filter(e)})")
             root.appendChild(QgsRuleBasedLabeling.Rule(label(e), 0, 0, expression(flt), e["name"]))
         layer.setLabeling(QgsRuleBasedLabeling(root))
         layer.setLabelsEnabled(True)
 
-    set_labels(points, style["labels"]["points"], never=plain)
-    set_labels(areas, style["labels"]["areas"], never=ADMIN)
+    def nameless(section, *more):
+        """What gets no name: left out, "names: no", or without any rule while those are hidden."""
+        out = [f"({x})" for x in more if x] + [left_out]
+        out += [f"(({rule_filter(e)}) AND NOT {has_icon})" for e in style[section] if e.get("names") is False]
+        if not chart.show_unstyled:
+            known = " OR ".join([has_icon, *(f"({rule_filter(e)})" for e in style[section])])
+            out.append(f"NOT coalesce({known}, false)")
+        return " OR ".join(out)
+
+    set_labels(points, style["labels"]["points"], never=nameless("points", plain))
+    set_labels(areas, style["labels"]["areas"], never=nameless("areas", ADMIN))
     set_labels(lines, style["labels"]["lines"])
 
     # ---- relief
@@ -650,7 +674,7 @@ def make_project(chart):
     legend.setAutoUpdateModel(False)
     root = legend.model().rootGroup()
     root.clear()
-    hidden = {"NOT STYLED YET", "Site with an icon", "Boundary relation"} | {
+    hidden = {"NOT STYLED YET", "Site with an icon", "Boundary relation", "Left out"} | {
         e["name"] for s in ("areas", "roads", "lines") for e in style[s] if e.get("legend") is False}
     for layer in [lines, boundaries, *([contours] if contours else []), *reversed(sea), areas]:
         node = root.addLayer(layer)
