@@ -328,8 +328,8 @@ def make_project(chart):
 
     def road_bridge(e, rank):
         dark, w = e.get("edge colour", "#000000"), e["width"]
-        return QgsLineSymbol([stroke(dark, w + 0.65, 30, cap="flat"), stroke("#ffffff", w + 0.35, 31, cap="flat"),
-                              stroke(dark, w + 0.2, 32, cap="flat"), stroke(e["colour"], w, 40 + rank)])
+        return QgsLineSymbol([stroke(dark, w + 0.7, 30, cap="flat"), stroke("#ffffff", w + 0.42, 31, cap="flat"),
+                              stroke(dark, w + e["edge"], 32, cap="flat"), stroke(e["colour"], w, 40 + rank)])
 
     def route_strokes(e, level=None):
         """In the colours of the route relations. Where lines with different colours share a way,
@@ -358,6 +358,8 @@ def make_project(chart):
         return QgsLineSymbol(parts)
 
     def line_symbol(e):
+        if e.get("hidden"):
+            return no_line()
         if "alternate" in e:
             return route_strokes(e)
         parts = [stroke(s["colour"], s["width"], s["level"], s.get("dash"), s.get("cap"), s.get("opacity", 1.0))
@@ -390,7 +392,7 @@ def make_project(chart):
         + [("NOT STYLED YET", None, QgsLineSymbol([stroke(PINK, 0.8, 90)]))]))
     bridges.setRenderer(rule_renderer(
         [(e["name"], rule_filter(e), road_bridge(e, rank)) for e, rank in roads]
-        + [(e["name"], tag_filter(e["tags"]), line_bridge(e)) for e in style["lines"] if "bridge" in e]))
+        + [(e["name"], tag_filter(e["tags"]), line_bridge(e)) for e in style["lines"] if "bridge" in e and not e.get("hidden")]))
 
     # ---- points
     def dot(e):
@@ -675,7 +677,7 @@ def make_project(chart):
     root = legend.model().rootGroup()
     root.clear()
     hidden = {"NOT STYLED YET", "Site with an icon", "Boundary relation", "Left out"} | {
-        e["name"] for s in ("areas", "roads", "lines") for e in style[s] if e.get("legend") is False}
+        e["name"] for s in ("areas", "roads", "lines") for e in style[s] if e.get("legend") is False or e.get("hidden")}
     for layer in [lines, boundaries, *([contours] if contours else []), *reversed(sea), areas]:
         node = root.addLayer(layer)
         QgsLegendRenderer.setNodeLegendStyle(node, part.Hidden)

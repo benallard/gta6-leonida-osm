@@ -208,16 +208,17 @@ areas:
     legend: no
 
 # ---------------------------------------------------------------- roads
+# The widths are measured on IGN's TOP25: an ordinary street is 0.35 mm of white between two edges.
 # Most important first: it is drawn on top. They use the levels 11 to 27.
 # edge: width of the dark edge, both sides together. Tunnels and bridges come by themselves.
 roads:
-  - {name: Motorway,       tags: highway=motorway|motorway_link,   colour: "#e8312a", width: 1.5, edge: 0.2}
-  - {name: Trunk road,     tags: highway=trunk|trunk_link,         colour: "#f0662d", width: 1.3, edge: 0.2}
-  - {name: Primary road,   tags: highway=primary|primary_link,     colour: "#f7a823", width: 1.1, edge: 0.2}
-  - {name: Secondary road, tags: highway=secondary|secondary_link, colour: "#fbe04a", width: 0.9, edge: 0.2}
-  - {name: Tertiary road,  tags: highway=tertiary|tertiary_link,   colour: "#fff6b0", width: 0.7, edge: 0.2}
-  - {name: Minor road,     tags: highway=unclassified|residential|living_street|road, colour: "#ffffff", width: 0.5, edge: 0.2}
-  - {name: Service road,   tags: highway=service, colour: "#ffffff", width: 0.3, edge: 0.16, edge colour: "#555555"}
+  - {name: Motorway,       tags: highway=motorway|motorway_link,   colour: "#d67f3c", width: 0.7, edge: 0.28}
+  - {name: Trunk road,     tags: highway=trunk|trunk_link,         colour: "#dc9352", width: 0.62, edge: 0.28}
+  - {name: Primary road,   tags: highway=primary|primary_link,     colour: "#e6aa6c", width: 0.55, edge: 0.28}
+  - {name: Secondary road, tags: highway=secondary|secondary_link, colour: "#f5e76e", width: 0.47, edge: 0.28}
+  - {name: Tertiary road,  tags: highway=tertiary|tertiary_link,   colour: "#faf3b0", width: 0.4, edge: 0.28}
+  - {name: Minor road,     tags: highway=unclassified|residential|living_street|road|pedestrian, colour: "#ffffff", width: 0.35, edge: 0.26}
+  - {name: Service road,   tags: highway=service, unless: service=driveway|parking_aisle|drive-through, colour: "#ffffff", width: 0.22, edge: 0.2, edge colour: "#555555"}
 
 # ---------------------------------------------------------------- other lines
 # strokes            drawn on top of each other
@@ -231,14 +232,26 @@ roads:
 #                    relations without it. Where lines with different colours share a way, the colours
 #                    take turns: each one this long, or one dash each if the stroke has a dash
 # hidden under       leaves out what lies in such an area
+# hidden: yes        known, but not drawn
 # width in metres    takes the real width from the tag "width", or this one if there is none
 lines:
   - name: Track
     tags: highway=track
-    strokes: [{colour: "#000000", width: 0.3, dash: [1.6, 0.8], level: 9}]
+    strokes: [{colour: "#000000", width: 0.2, dash: [2.3, 0.5], level: 9}]
   - name: Path
-    tags: highway=path|footway|bridleway|cycleway|steps|pedestrian
-    strokes: [{colour: "#c4451c", width: 0.25, dash: [1.2, 0.7], level: 9}]
+    tags: highway=path|bridleway
+    strokes: [{colour: "#000000", width: 0.13, dash: [1.1, 0.5], level: 9}]
+  - name: Footway, steps                # in town there are too many, and the streets show the way
+    tags: highway=footway|cycleway|steps
+    unless: footway=sidewalk|crossing|traffic_island
+    strokes: [{colour: "#000000", width: 0.13, dash: [1.1, 0.5], level: 9}]
+    hidden under: Built-up area
+  - name: Driveway
+    tags: service=driveway
+    strokes: [{colour: "#000000", width: 0.13, level: 9}]
+  - name: Too small for this scale
+    tags: footway=sidewalk|crossing|traffic_island service=parking_aisle|drive-through
+    hidden: yes
   - name: Race track
     tags: highway=raceway leisure=track
     strokes:
@@ -275,7 +288,7 @@ lines:
   - name: Bus line
     tags: route:bus=*
     alternate: 1
-    strokes: [{colour: bus, width: 0.2, dash: [1.0, 0.7], level: 28}]
+    strokes: [{colour: bus, width: 0.1, dash: [1.0, 1.0], level: 28}]
     bridge: yes
   - name: River, canal
     tags: waterway=river|canal
@@ -340,9 +353,9 @@ lines:
   - name: Road under construction
     tags: highway=construction
     strokes:
-      - {colour: "#777777", width: 1.3, cap: flat, level: 9}
-      - {colour: "#ffffff", width: 1.1, cap: flat, level: 10}
-      - {colour: "#f0a080", width: 1.1, dash: [2.0, 1.4], level: 11}
+      - {colour: "#777777", width: 0.9, cap: flat, level: 9}
+      - {colour: "#ffffff", width: 0.65, cap: flat, level: 10}
+      - {colour: "#f0a080", width: 0.65, dash: [2.0, 1.4], level: 11}
   - name: Stopway
     tags: aeroway=stopway
     width in metres: 40
