@@ -275,16 +275,24 @@ def make_project(chart):
                  f"{to_icons}/' || @element || '/' || coalesce(attribute(@feature, @element), '')"
                  " || '.svg'), file_exists(@element)))")
     left_out = f"coalesce({tag_filter(icons['leave out'])}, false)" if icons.get("leave out") else "false"
+    other_icons = "".join(f" WHEN {rule_filter(x)} THEN {to_icons}/{x['icon']}.svg'" for x in icons["exceptions"] if "icon" in x)
+    if other_icons:
+        icon_file = f"(CASE{other_icons} ELSE {icon_file} END)"
     has_icon = f"({icon_file} IS NOT NULL AND NOT {left_out})"
 
     def icon_symbol():
         def choose(what, show):
-            cases = "".join(f" WHEN {tag_filter(x['tags'])} THEN {show(x[what])}"
-                            for x in icons["exceptions"] if what in x)
-            return f"CASE{cases} ELSE {show(icons[what])} END" if cases else show(icons[what])
+            usual = icons.get(what, False)
+            cases = "".join(f" WHEN {rule_filter(x)} THEN {show(x.get(what, usual))}" for x in icons["exceptions"])
+            return f"CASE{cases} ELSE {show(usual)} END" if cases else show(usual)
+
+        def rgb(c):
+            return f"'{colour(c).name()}'"
 
         disc = QgsSimpleMarkerSymbolLayer()             # a circle, unless told otherwise
-        disc.setStrokeStyle(Qt.PenStyle.NoPen)
+        disc.setStrokeWidth(0.18)
+        data_defined(disc, QgsSymbolLayer.Property.StrokeStyle, choose("ring", lambda r: "'solid'" if r else "'no'"))
+        data_defined(disc, QgsSymbolLayer.Property.StrokeColor, choose("colour", rgb))
         disc.setColor(QColor(255, 255, 255, 205))
         disc.setSize(icons["disc"])
         data_defined(disc, QgsSymbolLayer.Property.Size, choose("disc", str))
@@ -294,7 +302,7 @@ def make_project(chart):
         svg.setStrokeWidth(0)
         data_defined(svg, QgsSymbolLayer.Property.Name, icon_file)
         data_defined(svg, QgsSymbolLayer.Property.Size, choose("size", str))
-        data_defined(svg, QgsSymbolLayer.Property.FillColor, choose("colour", lambda c: f"'{colour(c).name()}'"))
+        data_defined(svg, QgsSymbolLayer.Property.FillColor, choose("colour", rgb))
         return QgsMarkerSymbol([disc, svg])
 
     areas.setRenderer(rule_renderer(

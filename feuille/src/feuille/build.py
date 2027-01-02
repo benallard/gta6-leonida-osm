@@ -7,7 +7,8 @@ What it does:
   2. joins the coastline into land areas, marks the streets and tracks that are in a route
      relation, and converts everything to leonida.gpkg
   3. makes leonida.qgz from the style (project.py)
-  4. lists the tags that have neither a rule in the style nor an icon in icons/.
+  4. lists the areas that go over the shore
+  5. lists the tags that have neither a rule in the style nor an icon in icons/.
      QGIS draws those in pink.
 
 leonida.qgz is overwritten every time: change the style, not the project. The version before
@@ -226,6 +227,8 @@ def convert(ogr, chart):
         sys.exit(f"ogr2ogr failed, {chart.gpkg.name} is unchanged.")
     measure_blocks(chart, tmp)
     try:
+        for end in ("-wal", "-shm"):        # QGIS can leave these behind; they belong to the old file
+            chart.gpkg.with_name(chart.gpkg.name + end).unlink(missing_ok=True)
         os.replace(tmp, chart.gpkg)
     except PermissionError:
         tmp.unlink(missing_ok=True)
@@ -235,38 +238,92 @@ def convert(ogr, chart):
 def measure_blocks(chart, gpkg):
     """Write the size of its block, in m2, with every building: all the buildings that touch each
     other, together. Town houses are small, but their block is a big mass on the map."""
-    from qgis.core import (QgsCoordinateReferenceSystem, QgsCoordinateTransform,
-                           QgsCoordinateTransformContext, QgsExpression, QgsFeatureRequest, QgsField, QgsGeometry,
-                           QgsSpatialIndex, QgsVectorLayer)
-    from qgis.PyQt.QtCore import QMetaType
+    from osgeo import gdal, ogr
+    from qgis.core import (QgsCoordinateReferenceSystem, QgsCoordinateTransform, QgsCoordinateTransformContext,
+                           QgsGeometry, QgsSpatialIndex)
     from feuille.project import block_rules, start_qgis, tag_filter
     rules = block_rules(chart.style)
     if not rules:
         return
     start_qgis()
-    layer = QgsVectorLayer(f"{gpkg}|layername=multipolygons", "areas", "ogr")
-    layer.dataProvider().addAttributes([QgsField("block_area", QMetaType.Type.Double)])
-    layer.updateFields()
-    to_metres = QgsCoordinateTransform(layer.crs(), QgsCoordinateReferenceSystem(chart.crs),
-                                       QgsCoordinateTransformContext())
+    # with GDAL and not as a QGIS layer: QGIS would keep the file open, and it is renamed after this
+    source = gdal.OpenEx(str(gpkg), gdal.OF_VECTOR | gdal.OF_UPDATE)
+    layer = source.GetLayerByName("multipolygons")
+    layer.CreateField(ogr.FieldDefn("block_area", ogr.OFTReal))
+    to_metres = QgsCoordinateTransform(QgsCoordinateReferenceSystem.fromWkt(layer.GetSpatialRef().ExportToWkt()),
+                                       QgsCoordinateReferenceSystem(chart.crs), QgsCoordinateTransformContext())
+    layer.SetAttributeFilter(" OR ".join(f"({tag_filter(e['tags'])})" for e in rules))
     shapes = {}
-    wanted = " OR ".join(f"({tag_filter(e['tags'])})" for e in rules)
-    for f in layer.getFeatures(QgsFeatureRequest(QgsExpression(wanted))):
-        g = f.geometry()
+    for f in layer:
+        g = QgsGeometry()
+        g.fromWkb(bytes(f.GetGeometryRef().ExportToWkb()))
         g.transform(to_metres)
-        shapes[f.id()] = g.makeValid().buffer(0.25, 1)          # closes the cracks between neighbours
-    blocks = QgsGeometry.unaryUnion(list(shapes.values())).asGeometryCollection()
+        shapes[f.GetFID()] = g.makeValid().buffer(0.25, 1)      # closes the cracks between neighbours
+    layer.SetAttributeFilter(None)
+    blocks = QgsGeometry.unaryUnion(list(shapes.values())).asGeometryCollection() if shapes else []
     index = QgsSpatialIndex()
     for i, block in enumerate(blocks):
         index.addFeature(i, block.boundingBox())
-    sizes = {}
+    source.StartTransaction()
     for fid, g in shapes.items():
         inside = g.pointOnSurface()
-        sizes[fid] = next((blocks[i].area() for i in index.intersects(inside.boundingBox())
-                           if blocks[i].intersects(inside)), g.area())
-    column = layer.fields().indexOf("block_area")
-    if not layer.dataProvider().changeAttributeValues({fid: {column: round(a)} for fid, a in sizes.items()}):
-        sys.exit("Can't write the size of the blocks.")
+        size = next((blocks[i].area() for i in index.intersects(inside.boundingBox())
+                     if blocks[i].intersects(inside)), g.area())
+        f = layer.GetFeature(fid)
+        f["block_area"] = round(size)
+        layer.SetFeature(f)
+    source.CommitTransaction()
+    f = layer = None
+    source = None           # closes the file
+
+
+def over_the_shore(chart, smallest=100):
+    """The areas with "only on" that go further than that, by more than so many m2: a list of
+    (m2 too far, rule, name, id, lat, lon), the worst first. The place is in the biggest part outside."""
+    from qgis.core import (QgsCoordinateReferenceSystem, QgsCoordinateTransform, QgsCoordinateTransformContext,
+                           QgsExpression, QgsFeatureRequest, QgsGeometry, QgsVectorLayer)
+    from feuille.project import rule_filter
+    layer = QgsVectorLayer(f"{chart.gpkg}|layername=multipolygons", "areas", "ogr")
+    to_metres = QgsCoordinateTransform(layer.crs(), QgsCoordinateReferenceSystem(chart.crs),
+                                       QgsCoordinateTransformContext())
+
+    def areas(rule):
+        for f in layer.getFeatures(QgsFeatureRequest(QgsExpression(rule_filter(rule)))):
+            g = f.geometry()
+            g.transform(to_metres)
+            yield f, g.makeValid()
+
+    rules, grounds, found = {e["name"]: e for e in chart.style["areas"]}, {}, []
+    for rule in rules.values():
+        name = rule.get("only on")
+        if not name:
+            continue
+        if name not in grounds:
+            ground = QgsGeometry.unaryUnion([g for _, g in areas(rules[name])])
+            engine = QgsGeometry.createGeometryEngine(ground.constGet())
+            engine.prepareGeometry()
+            grounds[name] = ground, engine
+        ground, engine = grounds[name]
+        for f, g in areas(rule):
+            if engine.contains(g.constGet()):
+                continue
+            outside = g.difference(ground)
+            if outside.area() <= smallest:
+                continue
+            part = max(outside.asGeometryCollection(), key=lambda p: p.area()).pointOnSurface()
+            part.transform(to_metres, QgsCoordinateTransform.ReverseTransform)
+            at = part.asPoint()
+            ids = [f"{kind} {f[k]}" for k, kind in (("osm_id", "relation"), ("osm_way_id", "way")) if f[k]]
+            found.append((outside.area(), rule["name"], f["name"] or "", " ".join(ids), at.y(), at.x()))
+    return sorted(found, reverse=True)
+
+
+def report_shore(chart):
+    found = over_the_shore(chart)
+    if found:
+        print("\nOver the shore. The map cuts it off, but the area should end there (hectares too far, where):")
+        for m2, rule, name, which, lat, lon in found:
+            print(f"  {m2 / 10000:6.2f}  {lat:.6f}, {lon:.6f}  {rule}{' ' + name if name else ''}   [{which}]")
 
 
 def report(features, styled, ignored, icon_keys, left_out=()):
@@ -305,6 +362,8 @@ def run(chart, args):
         convert(ogr, chart)
         print(f"{chart.gpkg.name}: {len(features)} tagged objects, {n} tag keys as columns")
     make_project(chart)
+    if chart.land == "coastline":           # in an extract of a bigger map it isn't ours to repair
+        report_shore(chart)
     if chart.show_unstyled:
         left_out = {(k, None if v == "*" else v) for k, vs in parse_tags(style["icons"].get("leave out") or "") for v in vs}
         report(features, styled_tags(style), {*notes, *details}, style["icons"]["keys"], left_out)

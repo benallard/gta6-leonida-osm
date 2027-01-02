@@ -21,6 +21,8 @@ colours:
   metro: "#7a4a8c"
   metro glow: "#c04df0"
   bus: "#1f5fa8"
+  leisure: "#b8286c"      # symbols in a ring
+  water sports: "#25337a"
   not styled: "#ff1fa8"
 
 # A list means: the first one this computer has.
@@ -54,16 +56,29 @@ areas:
     level: 2
     fill: "#f8f4de"
     only on: Land
-  - name: Orchard
-    tags: landuse=orchard|vineyard|plant_nursery
+  - name: Orchard, plantation
+    tags: landuse=orchard|plant_nursery
     level: 2
-    fill: "#f0f4d2"
-    pattern: {svg: orchard, colour: "#6fa050", size: 4}
+    fill: "#f4f8e4"
+    pattern: {svg: orchard, colour: "#6fa050", size: 2.4}
+    only on: Land
+  - name: Vineyard
+    tags: landuse=vineyard
+    level: 2
+    fill: "#f4f8e4"
+    pattern: {svg: vineyard, colour: "#6fa050", size: 1.6}
     only on: Land
   - name: Meadow, grass
-    tags: landuse=meadow|grass|village_green|recreation_ground|cemetery natural=grassland leisure=horse_riding
+    tags: landuse=meadow|grass|village_green|recreation_ground natural=grassland leisure=horse_riding
     level: 3
     fill: "#e4f2ca"
+    only on: Land
+  - name: Cemetery
+    tags: landuse=cemetery amenity=grave_yard
+    level: 7
+    fill: "#f3f6ea"
+    outline: {colour: ink, width: 0.12}
+    pattern: {svg: cemetery, colour: ink, size: 4.4}
     only on: Land
   - name: Park, nature reserve
     tags: leisure=park|garden|nature_reserve boundary=national_park
@@ -74,13 +89,14 @@ areas:
   - name: Scrub, heath
     tags: natural=scrub|heath
     level: 4
-    fill: "#dce9aa"
+    fill: "#e6f1d6"
+    pattern: {svg: scrub, colour: "#6fa050", size: 6}
     only on: Land
   - name: Wetland
     tags: natural=wetland
     level: 4
     fill: "#dceee6"
-    pattern: {svg: wetland, colour: "#4f9cc8", size: 6}
+    pattern: {svg: wetland, colour: "#4f9cc8", size: 9}
   - name: Beach, sand
     tags: natural=beach|sand
     level: 5
@@ -91,11 +107,26 @@ areas:
     level: 5
     fill: "#dcd6cf"
     only on: Land
-  - name: Forest
+  - name: Forest                        # broadleaved, or nobody said
     tags: landuse=forest natural=wood
+    unless: leaf_type=needleleaved|mixed
     level: 6
     fill: "#d3e8bf"
-    pattern: {svg: forest, colour: "#a3cb88", size: 4.5}
+    pattern: {svg: forest, colour: "#5f8f56", size: 9}
+    only on: Land
+  - name: Coniferous forest
+    tags: landuse=forest natural=wood
+    when: leaf_type=needleleaved
+    level: 6
+    fill: "#d3e8bf"
+    pattern: {svg: conifers, colour: "#5f8f56", size: 9}
+    only on: Land
+  - name: Mixed forest
+    tags: landuse=forest natural=wood
+    when: leaf_type=mixed
+    level: 6
+    fill: "#d3e8bf"
+    pattern: {svg: mixed_forest, colour: "#5f8f56", size: 9}
     only on: Land
   - name: Golf course
     tags: leisure=golf_course|miniature_golf
@@ -143,6 +174,13 @@ areas:
     level: 20
     fill: water
     outline: {colour: shore, width: 0.24, level: 19}    # below the fill: no seam between river sections
+  - name: Swimming pool
+    tags: leisure=swimming_pool
+    level: 32
+    fill: water
+    outline: {colour: shore, width: 0.06}
+    names: no
+    legend: no
   - name: Race track, square
     tags: highway=raceway|pedestrian place=square
     level: 21
@@ -374,6 +412,9 @@ lines:
 # ---------------------------------------------------------------- icons
 # Anything with a file icons/<key>/<value>.svg gets that icon, whether point or area.
 # The first key in the list that has one wins. disc: the white circle behind it.
+# Exceptions, the first one that fits wins:
+#   ring: yes        a circle around it in its colour, like IGN's leisure symbols
+#   icon             another file than the one of the tag
 icons:
   keys: [tourism, amenity, man_made, historic, aeroway, leisure, shop, natural, railway, waterway, highway, sport]
   # neither an icon nor a name. no: nothing is left out
@@ -391,7 +432,14 @@ icons:
     - {tags: highway=bus_stop,  colour: bus, size: 1.5, disc: 1.9}
     - {tags: aeroway=helipad,   size: 1.5, disc: 1.9}
     - {tags: natural=peak,      colour: "#8b4513", size: 2, disc: 0}
-    - {tags: sport=scuba_diving, colour: water text}
+    - {tags: amenity=place_of_worship, when: religion=christian, icon: amenity/church, size: 2.8, disc: 3.3}
+    - {tags: historic=wayside_cross, size: 1.9, disc: 0}
+    - {tags: historic=ruins,    size: 2, disc: 0}
+    - {tags: natural=cave_entrance, size: 1.2, disc: 0}
+    - {tags: man_made=lighthouse, size: 3, disc: 0}
+    - {tags: man_made=water_tower, colour: water text, size: 1.3, disc: 0}
+    - {tags: tourism=camp_site|picnic_site leisure=golf_course|miniature_golf|horse_riding, colour: leisure, size: 2.4, disc: 3.9, ring: yes}
+    - {tags: leisure=marina sport=scuba_diving, colour: water sports, size: 2.3, disc: 3.9, ring: yes}
     - {tags: waterway=*,        colour: shore}
 
 # ---------------------------------------------------------------- points without an icon
