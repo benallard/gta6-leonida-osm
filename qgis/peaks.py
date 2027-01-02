@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """peaks.py - the highest peaks of GTADB's elevation grid, as a JOSM file (peaks.osm).
-Put it next to relief.py and run it after relief.py. Elevation: GTADB / gtageolib (CC BY 4.0)."""
+Run it after leonida_elevation.py. Elevation: GTADB / gtageolib (CC BY 4.0)."""
 import array, math, sys
 from pathlib import Path
 

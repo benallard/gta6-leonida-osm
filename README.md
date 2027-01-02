@@ -21,7 +21,8 @@ interstate corridors. Next: metro details, trails, landuse, county import.
 | `street_names.py` | GTADB's street names onto the streets in `leonida.osm`; `--missing`: the streets not drawn yet, as a layer to review |
 | `buildings_to_osm.py` | GTADB's building outlines, one section at a time, as a layer to review |
 | `boundaries_to_gpx.py` | GTADB's state, county, city and district boundaries as a background layer for JOSM |
-| `qgis/` | The map itself: `style.yaml` + `leonida.osm` → QGIS project, see [qgis/README.md](qgis/README.md) |
+| `qgis/` | The map itself: `leonida.yaml` + `leonida.osm` → QGIS project, see [qgis/README.md](qgis/README.md) |
+| `feuille/` | The program and the style behind it. It can draw other maps too, see [feuille/README.md](feuille/README.md) |
 | `attic/` | No longer used: the first PDF renderer (`osm_to_top25.py`) and the JOSM style (`ign-top25.mapcss`) |
 | `scripts/gtabd_to_geojson.py` | api.gtadb.org (landmarks, geocode) → GeoJSON for JOSM |
 | `make_tiles.sh`, `make_gtadb_tiles.py`, `gcp_tools.py` | Tile pipeline: R* poster + GTADB basemap → local TMS |

@@ -1,12 +1,11 @@
-#!/usr/bin/env python3
 """
 qgzdiff.py - print a .qgz as text, so that git can show what changed in it.
 
-Set up once per clone, from the top folder (.gitattributes does the rest):
+Set up once per clone:
 
-    git config diff.qgz.textconv "python3 qgis/qgzdiff.py"
+    git config diff.qgz.textconv "feuille text"
 
-Then git diff, git log -p and git show work on leonida.qgz. What QGIS shuffles or
+and "*.qgz diff=qgz" in .gitattributes. Then git diff, git log -p and git show work on them. What QGIS shuffles or
 renumbers on every save is left out. The output is for reading, not for merging.
 """
 import re
@@ -34,16 +33,12 @@ def clean(el):
         el.text = UUID.sub("{id}", el.text)
 
 
-def main():
+def print_text(qgz):
     sys.stdout.reconfigure(encoding="utf-8", newline="\n")
-    with zipfile.ZipFile(sys.argv[1]) as z:
+    with zipfile.ZipFile(qgz) as z:
         root = ET.fromstring(z.read(next(n for n in z.namelist() if n.endswith(".qgs"))))
     for k in ("saveDateTime", "saveUser", "saveUserFull"):
         root.attrib.pop(k, None)
     clean(root)
     ET.indent(root)
     print(ET.canonicalize(ET.tostring(root, encoding="unicode")))      # sorts the attributes
-
-
-if __name__ == "__main__":
-    main()

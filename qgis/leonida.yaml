@@ -1,0 +1,34 @@
+# The Leonida map: its data, its sheet, and where it differs from ../feuille/src/feuille/style.yaml.
+# Anything in there can be changed here. A rule with the same name is changed, a new one is added.
+
+map:
+  osm: ../leonida.osm
+  elevation: relief/elevation.vrt    # made by leonida_elevation.py
+  seabed: yes                        # the elevation goes on below the sea
+  crs: "EPSG:3857"                   # game metres around 0/0
+  land: coastline                    # the coastline in the file is complete. "sheet": it is an extract of a
+                                     # bigger map, so the land is closed along the edge of the sheet
+  not styled: pink                   # or hidden, for data that isn't ours to style completely
+
+icons:
+  leave out: no                      # all of it is ours: shops, hotels and bus stops stay
+areas:
+  - {name: Building, names: yes}
+  - {name: "Large building, dense block", names: yes}
+
+labels:
+  points:
+    - {name: Strait, exceptions: {Leonida Straits: 20}}
+  lines:
+    - {name: Interstate shield, tags: network=US:I,  text: ref, size: 5.5, bold: yes, colour: "#ffffff", shield: {fill: "#1f4fa0", edge: "#ffffff"}, priority: 7, repeat: 90}
+    - {name: US route shield,   tags: network=US:US, text: ref, size: 5.5, bold: yes, colour: "#000000", shield: {fill: "#ffffff", edge: "#000000"}, priority: 7, repeat: 90}
+    - {name: Other road number, unless: "network=US:I|US:US"}
+
+poster:
+  centre: [-3581, 569]
+  grid: {false origin: 16384}
+  title: {text: LEONIDA, colour: "#c8102e"}
+  credits:
+    text: |-
+      Map data: Benoît Allard, Leonida Map (CC BY 4.0), including GTA VI Landmarks Data (CC BY 4.0), map.gtadb.org. Place names, shops and relief: GTADB and gtageolib (CC BY 4.0). Icons: Maki, Temaki (CC0).
+      Unofficial fan project, not affiliated with Rockstar Games or Take-Two. Not for sale.

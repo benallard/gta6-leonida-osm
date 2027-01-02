@@ -1,40 +1,27 @@
-#!/usr/bin/env python3
 """
-make_project.py - turn style.yaml into leonida.qgz. build.py calls this; it runs in QGIS's Python.
+project.py - turn a map's style into its QGIS project. build.py calls this; it runs in QGIS's Python.
 
 The look of the map is in style.yaml. This is the machinery behind it, and only needs a change
 when the map has to do something new.
 """
+import os
 import shutil
 import sys
 from pathlib import Path
 
-import yaml
-
-HERE = Path(__file__).resolve().parent
-STYLE = HERE / "style.yaml"
-PROJECT = HERE / "leonida.qgz"
-PREVIOUS = HERE / "leonida.previous.qgz"
-GPKG = HERE / "leonida.gpkg"
+HERE = Path(__file__).resolve().parent      # icons/ and patterns/ are here
 
 
 # --------------------------------------------------------------------------
 # style.yaml: tags -> QGIS filters (no QGIS needed up to here)
 # --------------------------------------------------------------------------
-def load_style():
-    try:
-        return yaml.safe_load(STYLE.read_text(encoding="utf-8"))
-    except yaml.YAMLError as e:
-        sys.exit(f"{STYLE.name} isn't valid YAML:\n{e}")
-
-
 def parse_tags(text):
     """'highway=path|steps building=*' -> [('highway', ['path', 'steps']), ('building', ['*'])]"""
     out = []
     for item in text.split():
         key, eq, values = item.partition("=")
         if not eq or not key or not values:
-            sys.exit(f"{STYLE.name}: '{item}' should look like key=value (in '{text}')")
+            sys.exit(f"Style: '{item}' should look like key=value (in '{text}')")
         out.append((key, values.split("|")))
     return out
 
@@ -58,7 +45,16 @@ def rule_filter(entry):
         f = f"({f}) AND ({tag_filter(entry['when'])})"
     if "unless" in entry:
         f = f"({f}) AND NOT coalesce({tag_filter(entry['unless'])}, false)"
+    if "block from" in entry:
+        f = f"({f}) AND coalesce(\"block_area\", 0) >= {entry['block from']}"
+    if "block under" in entry:
+        f = f"({f}) AND coalesce(\"block_area\", 0) < {entry['block under']}"
     return f
+
+
+def block_rules(style):
+    """The area rules that depend on the size of the block: build.py measures it for these."""
+    return [e for e in style["areas"] if "block from" in e or "block under" in e]
 
 
 def styled_tags(style):
@@ -91,7 +87,7 @@ def used_keys(style):
     def walk(x):
         if isinstance(x, dict):
             for k, v in x.items():
-                if k in ("tags", "when", "unless"):
+                if k in ("tags", "when", "unless", "leave out") and v:
                     keys.update(key for key, _ in parse_tags(v))
                 else:
                     walk(v)
@@ -106,9 +102,17 @@ def used_keys(style):
 # --------------------------------------------------------------------------
 # the project
 # --------------------------------------------------------------------------
-def make_project(style):
+def start_qgis():
+    from qgis.core import QgsApplication
+    if QgsApplication.instance() is None:
+        start_qgis.app = QgsApplication([], False)      # kept alive until the script ends
+        start_qgis.app.initQgis()
+
+
+def make_project(chart):
+    """chart: a Map from maps.py"""
     from qgis.core import (
-        Qgis, QgsApplication, QgsBilinearRasterResampler, QgsCentroidFillSymbolLayer, QgsColorRampShader,
+        Qgis, QgsBilinearRasterResampler, QgsCentroidFillSymbolLayer, QgsColorRampShader,
         QgsCoordinateReferenceSystem, QgsExpression, QgsFillSymbol, QgsGeometryGeneratorSymbolLayer,
         QgsLayoutItemLabel, QgsLayoutItemLegend, QgsLayoutItemMap, QgsLayoutItemMapGrid, QgsLayoutItemScaleBar,
         QgsLayoutMeasurement, QgsLayoutPoint, QgsLayoutSize, QgsLegendRenderer, QgsLegendStyle,
@@ -117,18 +121,16 @@ def make_project(style):
         QgsReferencedRectangle, QgsRuleBasedLabeling, QgsRuleBasedRenderer, QgsSimpleFillSymbolLayer,
         QgsSimpleLineSymbolLayer, QgsSimpleMarkerSymbolLayer, QgsSingleBandPseudoColorRenderer, QgsSvgMarkerSymbolLayer, QgsSVGFillSymbolLayer,
         QgsSymbolLayer, QgsTextBackgroundSettings, QgsTextBufferSettings, QgsTextFormat, QgsVectorLayer)
-    from qgis.PyQt.QtCore import QSizeF, Qt
-    from qgis.PyQt.QtGui import QColor, QFont
+    from qgis.PyQt.QtCore import QT_VERSION, QSizeF, Qt
+    from qgis.PyQt.QtGui import QColor, QFont, QFontDatabase
 
-    app = QgsApplication.instance()
-    if app is None:
-        app = make_project.app = QgsApplication([], False)      # kept alive until the script ends
-        app.initQgis()
+    start_qgis()
+    style, gpkg = chart.style, chart.gpkg
     project = QgsProject.instance()
     project.clear()
-    project.setFileName(str(PROJECT))
+    project.setFileName(str(chart.project))
     project.setTitle(style["poster"]["title"]["text"].title())
-    project.setCrs(QgsCoordinateReferenceSystem("EPSG:3857"))     # game metres
+    project.setCrs(QgsCoordinateReferenceSystem(chart.crs))
     project.setEllipsoid("NONE")
 
     FLAT, ROUND = Qt.PenCapStyle.FlatCap, Qt.PenCapStyle.RoundCap
@@ -140,7 +142,7 @@ def make_project(style):
     def colour(c, opacity=1.0):
         q = QColor(style["colours"].get(c, c))
         if not q.isValid():
-            sys.exit(f"{STYLE.name}: unknown colour '{c}'")
+            sys.exit(f"Style: unknown colour '{c}'")
         q.setAlphaF(opacity)
         return q
 
@@ -178,6 +180,8 @@ def make_project(style):
         """rules: [(name, filter or None for everything else, symbol)]"""
         root = QgsRuleBasedRenderer.Rule(None)
         for name, flt, symbol in rules:
+            if flt is None and not chart.show_unstyled:
+                continue
             r = QgsRuleBasedRenderer.Rule(symbol, 0, 0, expression(flt) if flt else "", name)
             if flt is None:             # setIsElse(False) would erase the filter
                 r.setIsElse(True)
@@ -190,17 +194,20 @@ def make_project(style):
         for e in style[section]:
             if e["name"] == name:
                 return e
-        sys.exit(f"{STYLE.name}: there is no '{name}' in {section}")
+        sys.exit(f"Style: there is no '{name}' in {section}")
 
     # ---- layers
-    areas = vector_layer(f"{GPKG}|layername=multipolygons", "Areas")
-    area_icons = vector_layer(f"{GPKG}|layername=multipolygons", "Symbols of areas")
-    lines = vector_layer(f"{GPKG}|layername=lines", "Lines")
-    bridges = vector_layer(f"{GPKG}|layername=lines|subset=\"bridge\" = 'yes'", "Bridges")
-    points = vector_layer(f"{GPKG}|layername=points", "Symbols")
+    areas = vector_layer(f"{gpkg}|layername=multipolygons", "Areas")
+    area_icons = vector_layer(f"{gpkg}|layername=multipolygons", "Symbols of areas")
+    lines = vector_layer(f"{gpkg}|layername=lines", "Lines")
+    bridges = vector_layer(f"{gpkg}|layername=lines|subset=\"bridge\" = 'yes'", "Bridges")
+    points = vector_layer(f"{gpkg}|layername=points", "Symbols")
 
     # boundary relations arrive as areas, not as lines
-    boundaries = vector_layer(f"{GPKG}|layername=multipolygons|subset={ADMIN}", "Boundaries")
+    boundaries = vector_layer(f"{gpkg}|layername=multipolygons|subset={ADMIN}", "Boundaries")
+
+    if block_rules(style) and areas.fields().indexOf("block_area") < 0:
+        sys.exit(f"{gpkg.name} doesn't have the size of the blocks yet: run feuille build without --style-only.")
 
     def covered_by(area_name):
         """All areas of that kind that touch the object, in one piece. buffer(0) repairs overlaps."""
@@ -235,7 +242,7 @@ def make_project(style):
             p = e["pattern"]
             svg = HERE / "patterns" / f"{p['svg']}.svg"
             if not svg.is_file():
-                sys.exit(f"{STYLE.name}: {e['name']} wants {svg.relative_to(HERE)}, which doesn't exist")
+                sys.exit(f"Style: {e['name']} wants {svg.relative_to(HERE)}, which doesn't exist")
             s = QgsSVGFillSymbolLayer(str(svg), p["size"])
             s.setSvgFillColor(colour(p["colour"]))
             s.setSvgStrokeColor(colour(p["colour"]))
@@ -260,10 +267,15 @@ def make_project(style):
 
     # ---- icons, for points and areas alike
     icons = style["icons"]
+    try:            # from the project's folder, so the two can be moved together
+        to_icons = "@project_folder || '/" + Path(os.path.relpath(HERE / "icons", chart.folder)).as_posix()
+    except ValueError:                                          # on another Windows drive
+        to_icons = "'" + (HERE / "icons").as_posix()
     icon_file = ("array_first(array_filter(array_foreach(array(" + ", ".join(f"'{k}'" for k in icons["keys"]) + "), "
-                 "@project_folder || '/icons/' || @element || '/' || coalesce(attribute(@feature, @element), '')"
+                 f"{to_icons}/' || @element || '/' || coalesce(attribute(@feature, @element), '')"
                  " || '.svg'), file_exists(@element)))")
-    has_icon = f"{icon_file} IS NOT NULL"
+    left_out = f"coalesce({tag_filter(icons['leave out'])}, false)" if icons.get("leave out") else "false"
+    has_icon = f"({icon_file} IS NOT NULL AND NOT {left_out})"
 
     def icon_symbol():
         def choose(what, show):
@@ -289,6 +301,7 @@ def make_project(style):
         [(e["name"], rule_filter(e), area_symbol(e)) for e in style["areas"]]
         + [("Site with an icon", has_icon, QgsFillSymbol([fill(None, 29, {"colour": "#888888", "width": 0.12})])),
            ("Boundary relation", ADMIN, QgsFillSymbol([fill(None, 0)])),    # drawn by its own layer
+           ("Left out", left_out, QgsFillSymbol([fill(None, 0)])),
            ("NOT STYLED YET", None, QgsFillSymbol([fill("#ffb3e0", 90, {"colour": PINK, "width": 0.4})]))]))
 
     centroid = QgsCentroidFillSymbolLayer()
@@ -315,8 +328,8 @@ def make_project(style):
 
     def road_bridge(e, rank):
         dark, w = e.get("edge colour", "#000000"), e["width"]
-        return QgsLineSymbol([stroke(dark, w + 0.65, 30, cap="flat"), stroke("#ffffff", w + 0.35, 31, cap="flat"),
-                              stroke(dark, w + 0.2, 32, cap="flat"), stroke(e["colour"], w, 40 + rank)])
+        return QgsLineSymbol([stroke(dark, w + 0.7, 30, cap="flat"), stroke("#ffffff", w + 0.42, 31, cap="flat"),
+                              stroke(dark, w + e["edge"], 32, cap="flat"), stroke(e["colour"], w, 40 + rank)])
 
     def route_strokes(e, level=None):
         """In the colours of the route relations. Where lines with different colours share a way,
@@ -345,6 +358,8 @@ def make_project(style):
         return QgsLineSymbol(parts)
 
     def line_symbol(e):
+        if e.get("hidden"):
+            return no_line()
         if "alternate" in e:
             return route_strokes(e)
         parts = [stroke(s["colour"], s["width"], s["level"], s.get("dash"), s.get("cap"), s.get("opacity", 1.0))
@@ -377,7 +392,7 @@ def make_project(style):
         + [("NOT STYLED YET", None, QgsLineSymbol([stroke(PINK, 0.8, 90)]))]))
     bridges.setRenderer(rule_renderer(
         [(e["name"], rule_filter(e), road_bridge(e, rank)) for e, rank in roads]
-        + [(e["name"], tag_filter(e["tags"]), line_bridge(e)) for e in style["lines"] if "bridge" in e]))
+        + [(e["name"], tag_filter(e["tags"]), line_bridge(e)) for e in style["lines"] if "bridge" in e and not e.get("hidden")]))
 
     # ---- points
     def dot(e):
@@ -395,12 +410,23 @@ def make_project(style):
     not_plain = f" AND NOT coalesce({plain}, false)" if plain else ""
     points.setRenderer(rule_renderer(
         [("Icon", has_icon + not_plain, icon_symbol())]
-        + [(e["name"], rule_filter(e), dot(e)) for e in style["points"]]
+        + [(e["name"], f"({rule_filter(e)}) AND NOT {left_out}", dot(e)) for e in style["points"]]
+        + [("Left out", left_out, dot({"hidden": True}))]
         + [("NOT STYLED YET", None, dot({"colour": PINK, "size": 2.5}))]))
 
     # ---- text
+    def font_family(name):
+        """The first font of the list in the style that this computer has."""
+        wanted = style["fonts"][name]
+        wanted = wanted if isinstance(wanted, list) else [wanted]
+        return next((f for f in wanted if f in installed), wanted[-1])
+
+    installed = set(QFontDatabase.families() if QT_VERSION >= 0x060000 else QFontDatabase().families())
+    if font_family("names") not in installed:
+        print(f"The font {font_family('names')} isn't installed, so the names will look different.")
+
     def text_format(size, col="ink", font="sans", bold=False, italic=False, halo=0.0, halo_opacity=0.92, spacing=0.0):
-        f = QFont(style["fonts"][font])
+        f = QFont(font_family(font))
         f.setBold(bold)
         f.setItalic(italic)
         if spacing:
@@ -421,7 +447,7 @@ def make_project(style):
     def label(e):
         size, by_area = e["size"], isinstance(e["size"], list)
         s = QgsPalLayerSettings()
-        t = text_format(size[0] if by_area else size, e.get("colour", "ink"), e.get("font", "sans"),
+        t = text_format(size[0] if by_area else size, e.get("colour", "ink"), e.get("font", "names"),
                         e.get("bold", False), e.get("italic", False), e.get("halo", 0), spacing=e.get("spacing", 0))
         text = f'"{e.get("text", "name")}"'
         if e.get("upper"):
@@ -434,7 +460,7 @@ def make_project(style):
         props.setProperty(QgsPalLayerSettings.Property.Priority, QgsProperty.fromExpression(str(e["priority"])))
         if by_area:
             props.setProperty(QgsPalLayerSettings.Property.Size, QgsProperty.fromExpression(expression(
-                "scale_linear(ln(area(transform($geometry, 'EPSG:4326', 'EPSG:3857'))), 9, 16, "
+                f"scale_linear(ln(area(transform($geometry, 'EPSG:4326', '{chart.crs}'))), 9, 16, "
                 f"{size[0]}, {size[1]})")))
         elif "exceptions" in e:
             cases = " ".join("WHEN \"name\" = {} THEN {}".format(QgsExpression.quotedString(n), v)
@@ -476,7 +502,7 @@ def make_project(style):
                 "outline_width": "0.15"}))
             t.setBackground(b)
         else:
-            sys.exit(f"{STYLE.name}: label '{e['name']}': place can be over, around, inside or along, not '{place}'")
+            sys.exit(f"Style: label '{e['name']}': place can be over, around, inside or along, not '{place}'")
         s.setLineSettings(on_line)
         if place in ("over", "around", "inside"):
             s.autoWrapLength = 16
@@ -489,14 +515,23 @@ def make_project(style):
             if e.get("others"):
                 flt = f"NOT coalesce({' OR '.join(seen)}, false)"
             else:
-                flt = rule_filter(e)
-                seen.append(f"({flt})")
+                flt = f"({rule_filter(e)}) AND NOT coalesce({never or 'false'}, false)"
+                seen.append(f"({rule_filter(e)})")
             root.appendChild(QgsRuleBasedLabeling.Rule(label(e), 0, 0, expression(flt), e["name"]))
         layer.setLabeling(QgsRuleBasedLabeling(root))
         layer.setLabelsEnabled(True)
 
-    set_labels(points, style["labels"]["points"], never=plain)
-    set_labels(areas, style["labels"]["areas"], never=ADMIN)
+    def nameless(section, *more):
+        """What gets no name: left out, "names: no", or without any rule while those are hidden."""
+        out = [f"({x})" for x in more if x] + [left_out]
+        out += [f"(({rule_filter(e)}) AND NOT {has_icon})" for e in style[section] if e.get("names") is False]
+        if not chart.show_unstyled:
+            known = " OR ".join([has_icon, *(f"({rule_filter(e)})" for e in style[section])])
+            out.append(f"NOT coalesce({known}, false)")
+        return " OR ".join(out)
+
+    set_labels(points, style["labels"]["points"], never=nameless("points", plain))
+    set_labels(areas, style["labels"]["areas"], never=nameless("areas", ADMIN))
     set_labels(lines, style["labels"]["lines"])
 
     # ---- relief
@@ -516,7 +551,7 @@ def make_project(style):
         layer.setLabelsEnabled(True)
 
     relief = []
-    contour_file, shade_file = HERE / "relief" / "contours.gpkg", HERE / "relief" / "hillshade.tif"
+    contour_file, shade_file = chart.relief / "contours.gpkg", chart.relief / "hillshade.tif"
     contours = None
     if contour_file.exists() and shade_file.exists():
         c = style["relief"]["contours"]
@@ -540,13 +575,13 @@ def make_project(style):
         shade.resampleFilter().setZoomedInResampler(QgsBilinearRasterResampler())
         shade.resampleFilter().setZoomedOutResampler(QgsBilinearRasterResampler())
         relief = [shade, contours]
-    else:
-        print("No relief yet: run relief.py once, then this again.")
+    elif chart.elevation:
+        print("No relief yet: run feuille relief once, then this again.")
 
     # ---- the sea, under the areas: so the traced coastline cuts it off, not the coarse grid
     sea, open_sea = [], "sea"
-    depth_file = HERE / "relief" / "depth.gpkg"
-    if depth_file.exists():
+    depth_file = chart.relief / "depth.gpkg"
+    if chart.seabed and depth_file.exists():
         d = style["relief"]["depth"]
         tints = sorted(d["tints"], key=lambda t: t["from"])
         open_sea = tints[-1]["colour"]
@@ -570,8 +605,8 @@ def make_project(style):
               QgsLineSymbol([stroke(ln["colour"], ln["width"], opacity=ln["opacity"])]))], levels=False))
         label_contours(depths, d["label"], at(d["label"]["depths"]), "Depths")
         sea = [bands, depths]
-    else:
-        print("No sea depths yet: run relief.py again, then this.")
+    elif chart.seabed:
+        print("No sea depths yet: run feuille relief, then this again.")
 
     for layer in [*sea, areas, *relief, lines, bridges, boundaries, area_icons, points]:       # bottom to top
         project.addMapLayer(layer)
@@ -592,10 +627,9 @@ def make_project(style):
             item.attemptResize(QgsLayoutSize(w, h, MM))
         return item
 
-    frame, scale = poster["map"], poster["scale"] / 1000
+    frame = poster["map"]
     m = put(QgsLayoutItemMap(layout), "Map", frame["x"], frame["y"], frame["width"], frame["height"])
-    (cx, cy), w, h = poster["centre"], frame["width"] * scale, frame["height"] * scale
-    extent = QgsRectangle(cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2)
+    extent = QgsRectangle(*chart.extent())
     m.setExtent(extent)
     m.setBackgroundColor(colour(open_sea))
     m.setFrameEnabled(True)
@@ -652,8 +686,8 @@ def make_project(style):
     legend.setAutoUpdateModel(False)
     root = legend.model().rootGroup()
     root.clear()
-    hidden = {"NOT STYLED YET", "Site with an icon", "Boundary relation"} | {
-        e["name"] for s in ("areas", "roads", "lines") for e in style[s] if e.get("legend") is False}
+    hidden = {"NOT STYLED YET", "Site with an icon", "Boundary relation", "Left out"} | {
+        e["name"] for s in ("areas", "roads", "lines") for e in style[s] if e.get("legend") is False or e.get("hidden")}
     for layer in [lines, boundaries, *([contours] if contours else []), *reversed(sea), areas]:
         node = root.addLayer(layer)
         QgsLegendRenderer.setNodeLegendStyle(node, part.Hidden)
@@ -677,12 +711,8 @@ def make_project(style):
 
     # ---- save
     project.setFilePathStorage(Qgis.FilePathType.Relative)
-    if PROJECT.exists():
-        shutil.copyfile(PROJECT, PREVIOUS)
+    if chart.project.exists():
+        shutil.copyfile(chart.project, chart.previous)
     if not project.write():
-        sys.exit(f"Can't write {PROJECT.name}: {project.error()}")
-    print(f"{PROJECT.name}: made from {STYLE.name}")
-
-
-if __name__ == "__main__":
-    make_project(load_style())
+        sys.exit(f"Can't write {chart.project.name}: {project.error()}")
+    print(f"{chart.project.name}: made from {chart.file.name}")
